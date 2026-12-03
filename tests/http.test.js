@@ -21,3 +21,12 @@ test('API sets cache and browser isolation headers',async()=>{
   const response=await service()(req('/api/markets'));assert.equal(response.headers.get('cache-control'),'no-store');
   assert.match(response.headers.get('content-security-policy'),/script-src 'self'/);
 });
+
+import {edgeHandler} from '../src/edge.js';
+test('edge cache preserves the observation time and isolates saved reports from live-only requests',async()=>{
+  const map=new Map();const store={match:async k=>map.get(k)?.clone(),put:async(k,v)=>map.set(k,v)};
+  let calls=0;const api=edgeHandler(async r=>{calls++;const isCapture=new URL(r.url).searchParams.get('mode')==='captured';return Response.json({...report,mode:isCapture?'captured':'live'});},'release');
+  const first=await (await api(req('/api/audit?market='+market),null,store)).json();
+  const live=await (await api(req('/api/audit?market='+market+'&mode=live'),null,store)).json();assert.deepEqual(first,live);assert.equal(calls,1);
+  assert.equal((await (await api(req('/api/audit?market='+market+'&mode=captured'),null,store)).json()).mode,'captured');assert.equal(calls,2);
+});

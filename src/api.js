@@ -32,6 +32,7 @@ export function createApi({captures = {}, queue = listMarkets, read = readMarket
     }
     throw lastError;
   };
+  const readCached = address => memoize(cache,`account:${address}`,60000,()=>readLive(address));
   const rpcOptions = () => ({fetchImpl, ...(rpcUrl ? {rpcUrl}:{})});
   return async request => {
     const url = new URL(request.url);
@@ -50,7 +51,7 @@ export function createApi({captures = {}, queue = listMarkets, read = readMarket
           const observedAt=registeredAt();
           const markets=result.markets.map(m=>marketSummary(m,Date.parse(observedAt)));
           const pinned=await Promise.all(highlights.filter(r=>!markets.some(m=>m.address===r.market.address)).map(async r=>{
-            try {return marketSummary(await readLive(r.market.address),Date.parse(observedAt));}
+            try {return marketSummary(await readCached(r.market.address),Date.parse(observedAt));}
             catch {return null;}
           }));
           markets.unshift(...pinned.filter(Boolean));
@@ -60,7 +61,7 @@ export function createApi({captures = {}, queue = listMarkets, read = readMarket
         return json(live);
       } catch (error) {
         const partial=await memoize(cache,'featured-only',20000,async()=>{
-          const records=await Promise.all(highlights.map(async r=>{try {return await readLive(r.market.address);} catch {return null;}}));
+          const records=await Promise.all(highlights.map(async r=>{try {return await readCached(r.market.address);} catch {return null;}}));
           return records.filter(Boolean);
         });
         if(partial.length) {
@@ -80,7 +81,8 @@ export function createApi({captures = {}, queue = listMarkets, read = readMarket
     const capture=captures[address];
     if(url.searchParams.get('mode')==='captured') return capture ? json(capture) : json({error:'No capture exists for this address.'},404);
     try {
-      const report=await memoize(cache,`a:${address}`,12000,async()=>auditAccount(await readLive(address),{fetchImpl}));
+      const report=await memoize(cache,`a:${address}`,12000,async()=>auditAccount(await readCached(address),{fetchImpl}));
+      if(capture && url.searchParams.get('mode')!=='live' && report.ruleStatus==='unavailable') return json(capture);
       return json(report);
     } catch (error) {
       if(capture && url.searchParams.get('mode')!=='live') return json(capture);
