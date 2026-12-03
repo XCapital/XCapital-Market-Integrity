@@ -15,8 +15,9 @@ function coinbaseMock({ exchange = rows, advanced = rows, status = 200, now = (t
   async function fetchImpl(url) {
     calls.push(url);
     const uri = new URL(url);
-    assert.equal(uri.searchParams.get('start'), String(time - 60));
-    assert.equal(uri.searchParams.get('end'), String(time + 60));
+    const fmt = t => uri.hostname==='api.exchange.coinbase.com' ? new Date(t*1000).toISOString() : String(t);
+    assert.equal(uri.searchParams.get('start'), fmt(time - 60));
+    assert.equal(uri.searchParams.get('end'), fmt(time + 60));
     if (uri.hostname === 'api.exchange.coinbase.com') {
       assert.equal(uri.pathname, '/products/SOL-USD/candles');
       assert.equal(uri.searchParams.get('granularity'), '60');
@@ -119,4 +120,13 @@ test('does not request an unfinished minute or an unsupported market', async () 
   assert.equal((await auditCoinbaseRule({ ...market, name: 'Will SOL go up?' }, io)).status, 'unbound');
   assert.equal((await auditCoinbaseRule({ ...market, winningSide: 4 }, io)).status, 'unavailable');
   assert.deepEqual(io.calls, []);
+});
+
+test('a temporary rate limit honors Retry-After and retries the same official URL',async()=>{
+  const io=coinbaseMock();let reads=0;
+  const result=await auditCoinbaseRule(market,{...io,fetchImpl:async(url,init)=>{
+    if(url.includes('exchange.coinbase.com') && ++reads===1) return new Response(null,{status:429,headers:{'Retry-After':'0'}});
+    return io.fetchImpl(url,init);
+  }});
+  assert.equal(reads,2);assert.equal(result.status,'corroborated');
 });

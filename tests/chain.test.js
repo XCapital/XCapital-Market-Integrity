@@ -94,3 +94,20 @@ test('directory uses program owner, data size, discriminator and collateral filt
   assert.equal(list.markets[0].address,raw.address);
   await assert.rejects(listMarkets({limit:101,fetchImpl}), /limit/);
 });
+
+import {listRegistry} from '../src/chain.js';
+test('full directory includes all matching collateral types and reads one compact finalized bank',async()=>{
+  const bytes=Buffer.from(info.data[0],'base64').subarray(176,379);
+  const row={pubkey:raw.address,account:{...info,space:443,data:[bytes.toString('base64'),'base64']}};
+  function transport(rows) { return mockRpc((method,params)=>{
+    if(method==='getGenesisHash') return DEVNET_GENESIS;
+    assert.equal(method,'getProgramAccounts');assert.equal(params[0],PROGRAM_ID);
+    assert.equal(params[1].commitment,'finalized');assert.equal(params[1].filters.length,2);
+    assert.deepEqual(params[1].dataSlice,{offset:176,length:203});
+    return {context:raw.accounts.context,value:rows};
+  }); }
+  const directory=await listRegistry({fetchImpl:transport([row])});
+  assert.equal(directory.total,1);assert.equal(directory.markets[0].name,'SOL up or down? 15m round');
+  assert.equal(directory.markets[0].winningSide,2);assert.equal(directory.slot,raw.accounts.context.slot);
+  await assert.rejects(listRegistry({fetchImpl:transport([row,row])}),/duplicate/);
+});

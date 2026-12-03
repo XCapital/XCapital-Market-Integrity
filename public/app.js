@@ -91,7 +91,7 @@ function renderRegistry() {
   registry.replaceChildren();
   $('more').hidden=true;
   const needle=search.value.trim().toLowerCase();
-  const matches=state.markets.filter(m=>(!filter.value || m.status===filter.value) &&
+  const matches=state.markets.filter(m=>(!$('evidence-only').checked || m.reference || m.bound) && (!filter.value || m.status===filter.value) &&
     (!needle || (m.name || '').toLowerCase().includes(needle) || m.address.toLowerCase().includes(needle)));
   for(const market of matches.slice(0,state.pageSize)) {
     const item=action('',() => { choose(market.address,'push'); if(matchMedia('(max-width:720px)').matches) panel.scrollIntoView({block:'start'}); },'queue-item');
@@ -136,7 +136,7 @@ async function loadRegistry(refresh=false) {
     $('queue-count').title='Markets reported by registry';
     const when=formatDate(data.observedAt);
     $('sync').textContent=(captureMode(data.mode)?'Captured':'Observed')+(when?' · '+when:'');
-    $('queue-scope').textContent=state.total>state.markets.length?'Search covers '+state.markets.length+' loaded accounts. Enter any full market address to inspect it.':'';
+    $('queue-scope').textContent=data.scope==='full' ? `Search all ${state.total.toLocaleString('en-US')} binary markets · finalized slot ${Number(data.slot).toLocaleString('en-US')}` : '';
     const notes=[];
     if(captureMode(data.mode)) notes.push('Captured registry'+(when?' · '+when:'')+'.');
     if(data.warning) notes.push(String(data.warning));
@@ -193,6 +193,11 @@ function headline(report) {
   foot.append(el('span','chain-meta',label.charAt(0).toUpperCase()+label.slice(1)),
     link('View on Solana Explorer','https://explorer.solana.com/address/'+encodeURIComponent(market.address)+'?cluster=devnet'));
   head.append(top,foot);
+  const comparison=initial.find(r=>r.market.address!==market.address && initial.some(c=>c.market.address===market.address));
+  if(comparison) {
+    const swap=action(comparison.verdict.status==='ambiguous'?'Compare the $72.30 threshold touch':'Compare the $100 settlement',()=>choose(comparison.market.address,'push'),'case-link');
+    head.append(swap);
+  }
   return head;
 }
 function isReference(report) {
@@ -380,6 +385,7 @@ $('refresh').addEventListener('click',()=>loadRegistry(true));
 $('more').addEventListener('click',()=>{state.pageSize+=35;renderRegistry();});
 search.addEventListener('input',()=>{state.pageSize=35;renderRegistry();});
 search.addEventListener('keydown',event=>{if(event.key==='Enter' && publicKey.test(search.value.trim())) choose(search.value.trim(),'push');});
+$('evidence-only').addEventListener('change',()=>{state.pageSize=35;renderRegistry();});
 filter.addEventListener('change',()=>{state.pageSize=35;renderRegistry();});
 window.addEventListener('popstate',()=>{const addr=getAddress() || state.markets[0]?.address;if(addr)choose(addr,'replace',true);});
 const dialog=$('method');

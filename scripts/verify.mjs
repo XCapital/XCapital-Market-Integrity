@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import { exchangeCandlesUrl } from '../src/coinbase.js';
 import { canonical, verifyEnvelope } from '../src/receipt.js';
 import { auditAccount } from '../src/audit.js';
 import { readMarket, verifyRawMarket } from '../src/chain.js';
@@ -49,7 +50,9 @@ export async function verifyReceipt(receipt) {
   const evidenceTime = instant(receipt.evidenceCheckedAt, 'evidence observation');
   const account = await verifyRawMarket(receipt.raw);
   account.verifiedAt = receipt.chain.observedAt;
-  const derived = await auditAccount(account, { fetchImpl: archivedFetch(receipt.evidence), now: evidenceTime });
+  // Preserve V4 receipts with the former epoch-seconds Exchange URL. Only the exact canonical old route qualifies.
+  const legacyExchange = receipt.rule?.kind==='coinbase-minute-range' && receipt.evidence.some(e=>e.name==='Coinbase Exchange' && e.links?.data===exchangeCandlesUrl(receipt.rule.timestamp,true));
+  const derived = await auditAccount(account, { fetchImpl: archivedFetch(receipt.evidence), now: evidenceTime, legacyExchange });
   for (const field of ['chain','market','checks','rule','ruleStatus','expected','actual','verdict','evidence']) {
     if (canonical(receipt[field]) !== canonical(derived[field])) {
       throw new Error(`Receipt ${field} does not match replayed accounts and observations.`);
@@ -63,7 +66,10 @@ export function semanticSummary(report) {
   const { address, marketId, name, authority, group, startTs, endTs, resolved, side } = report.market;
   const { genesisHash, cluster, commitment, programId, collateralMint, vaultAddress } = report.chain;
   const observations = report.evidence.filter(e => e.links).map(e => {
-    if (Object.hasOwn(e, 'candle')) return { source: e.name, venue: e.venue, url: e.links.data, previous: e.previous, candle: e.candle, error: e.error };
+    if (Object.hasOwn(e, 'candle')) {
+      const url = e.name==='Coinbase Exchange' && e.links.data===exchangeCandlesUrl(report.rule.timestamp,true) ? exchangeCandlesUrl(report.rule.timestamp) : e.links.data;
+      return {source:e.name, venue:e.venue, url, previous:e.previous, candle:e.candle, error:e.error};
+    }
     return { source: e.name, height: e.height, hash: e.hash, txCount: e.txCount, error: e.error };
   });
   return { address, marketId, name, authority, group, startTs, endTs, resolved, side,

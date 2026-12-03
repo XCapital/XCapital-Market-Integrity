@@ -38,3 +38,10 @@ test('first paint contains the genuine dated case, with market text safely encod
   const changed=structuredClone(report);changed.market.name='<example> & reference';const safe=embedCases('<!--verified-cases-->',{[market]:changed});
   assert.ok(!safe.includes('<example>'));assert.ok(!safe.includes('& reference'));
 });
+
+test('full registry survives an RPC outage as a dated snapshot and strict live requests fail explicitly',async()=>{
+  const handle=service();const res=await handle(req('/api/markets'));const directory=await res.json();
+  assert.equal(directory.scope,'full');assert.equal(directory.mode,'captured');
+  assert.equal(directory.markets.length,directory.total);assert.ok(directory.total>100);
+  assert.equal((await handle(req('/api/markets?mode=live'))).status,503);
+});

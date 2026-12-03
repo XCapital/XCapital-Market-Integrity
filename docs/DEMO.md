@@ -1,6 +1,6 @@
 # Two-minute demonstration
 
-Open the workbench. Keep the **Market queue**, the selected account and its evidence visible. The viewer can open each record by pasting its full address into **Find name or address** and pressing Enter. **Copy link** preserves that selection.
+Open the workbench. The queue searches the full binary market directory. Use **Supported outcome rules** to narrow it to questions with an implemented adapter. Use the comparison link in either featured report to switch directly between cases. Keep the **Market queue**, the selected account and its evidence visible. The viewer can open each record by pasting its full address into **Find name or address** and pressing Enter. **Copy link** preserves that selection.
 
 | Time | Show | Say |
 | --- | --- | --- |
@@ -12,8 +12,8 @@ Open the workbench. Keep the **Market queue**, the selected account and its evid
 
 ## Records for the walkthrough
 
-- **$100 at 10:47 UTC, 2 December 2026.** Enter `EhWN1Q3RqHmMG2sWtJYFUTPckbs8Xx6nMQpQEcfVWyTw`. [Solana account](https://explorer.solana.com/address/EhWN1Q3RqHmMG2sWtJYFUTPckbs8Xx6nMQpQEcfVWyTw?cluster=devnet) · [Coinbase Exchange candles](https://api.exchange.coinbase.com/products/SOL-USD/candles?start=1796208360&end=1796208480&granularity=60) · [Coinbase Advanced Trade candles](https://api.coinbase.com/api/v3/brokerage/market/products/SOL-USD/candles?start=1796208360&end=1796208480&granularity=ONE_MINUTE)
-- **$72.30 at 10:35 UTC, 2 December 2026.** Enter `8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ`. [Solana account](https://explorer.solana.com/address/8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ?cluster=devnet) · [Coinbase Exchange candles](https://api.exchange.coinbase.com/products/SOL-USD/candles?start=1796207640&end=1796207760&granularity=60) · [Coinbase Advanced Trade candles](https://api.coinbase.com/api/v3/brokerage/market/products/SOL-USD/candles?start=1796207640&end=1796207760&granularity=ONE_MINUTE)
+- **$100 at 10:47 UTC, 2 December 2026.** Enter `EhWN1Q3RqHmMG2sWtJYFUTPckbs8Xx6nMQpQEcfVWyTw`. [Solana account](https://explorer.solana.com/address/EhWN1Q3RqHmMG2sWtJYFUTPckbs8Xx6nMQpQEcfVWyTw?cluster=devnet) · [Coinbase Exchange candles](https://api.exchange.coinbase.com/products/SOL-USD/candles?start=2026-12-02T10:46:00Z&end=2026-12-02T10:48:00Z&granularity=60) · [Coinbase Advanced Trade candles](https://api.coinbase.com/api/v3/brokerage/market/products/SOL-USD/candles?start=1796208360&end=1796208480&granularity=ONE_MINUTE)
+- **$72.30 at 10:35 UTC, 2 December 2026.** Enter `8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ`. [Solana account](https://explorer.solana.com/address/8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ?cluster=devnet) · [Coinbase Exchange candles](https://api.exchange.coinbase.com/products/SOL-USD/candles?start=2026-12-02T10:34:00Z&end=2026-12-02T10:36:00Z&granularity=60) · [Coinbase Advanced Trade candles](https://api.coinbase.com/api/v3/brokerage/market/products/SOL-USD/candles?start=1796207640&end=1796207760&granularity=ONE_MINUTE)
 - **Bitcoin block 840000.** The rule under review is `XCI1:BTC:840000:TXS>3000`. Changing the threshold to 3050 evaluates to NO because equality falls below the requirement of *strictly more than*. This historical preflight has no pm-AMM account or recorded payout of its own. [mempool.space block data](https://mempool.space/api/block/0000000000000000000320283a032748cef8227873ff4872689bf23f1cda83a5) · [Blockstream block data](https://blockstream.info/api/block/0000000000000000000320283a032748cef8227873ff4872689bf23f1cda83a5)
 
 ## Reproduce the receipt

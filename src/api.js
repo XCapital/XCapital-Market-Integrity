@@ -1,39 +1,61 @@
-import {listMarkets, readMarket, RPC_URL} from './chain.js';
-import {auditAccount, marketSummary} from './audit.js';
+import directoryRelease from './directory-release.json' with {type:'json'};
+import {listRegistry, readMarket, RPC_URL} from './chain.js';
+import {auditAccount} from './audit.js';
 import {auditMarketRule, parseRule} from './rules.js';
 
+import {parseCoinbaseRule} from './coinbase.js';
+
+const providers = [RPC_URL, 'https://solana-devnet.api.onfinality.io/public'];
 const addressPattern = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 const json = (body,status=200) => Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 
-// A fresh or in-flight read is shared in one isolate. Failed reads are evicted.
-function memoize(cache, key, ageMs, load) {
-  const now=Date.now();
+// Keep only completed results in shared state. Worker request-scoped I/O must
+// finish in the request that created it, even when two users arrive together.
+async function memoize(cache, key, ageMs, load, usable = () => true) {
   const entry=cache.get(key);
-  if(entry && now < entry.until) return entry.value;
-  if(cache.size >= 100) cache.delete(cache.keys().next().value);
-  const next={until:now+ageMs,value:Promise.resolve().then(load)};
-  cache.set(key,next);
-  return next.value.catch(error=>{ if(cache.get(key)===next) cache.delete(key); throw error; });
+  if(entry && Date.now()<entry.until) return entry.value;
+  const value=await load();
+  if(usable(value)) {
+    if(cache.size>=100) cache.delete(cache.keys().next().value);
+    cache.set(key,{until:Date.now()+ageMs,value});
+  }
+  return value;
 }
 
-export function createApi({captures = {}, queue = listMarkets, read = readMarket, fetchImpl = globalThis.fetch, rpcUrl} = {}) {
+function directoryView(index,mode,featuredAddress) {
+  const time=Date.parse(index.observedAt);
+  const markets=index.markets.map(m=>({...m,
+    status:m.resolved?'Resolved':m.endTs*1000<=time?'Awaiting resolution':'Open',
+    bound:Boolean(parseRule(m.name)),reference:Boolean(parseCoinbaseRule(m.name)),
+  }));
+  const primary=markets.find(m=>m.address===featuredAddress) ?? markets[0];
+  return {mode,scope:'full',programId:index.programId,genesisHash:index.genesisHash,commitment:'finalized',
+    observedAt:index.observedAt,slot:index.slot,total:markets.length,markets,featuredAddress:primary?.address??null};
+}
+
+export function createApi({captures = {}, queue = listRegistry, read = readMarket, fetchImpl = globalThis.fetch, rpcUrl} = {}) {
   const cache = new Map();
-  const capturedMarkets = Object.values(captures).filter(r=>r?.market?.address && r.mode==='captured');
-  const highlights = capturedMarkets.filter(r=>r.market.bound || r.market.reference)
-    .sort((a,b)=>Number(b.verdict.status==='corroborated')-Number(a.verdict.status==='corroborated'));
-  const featured = highlights[0] ?? capturedMarkets[0];
-  const registeredAt = () => new Date().toISOString();
-  // A read belongs to one RPC provider from genesis validation through account fetch.
-  const readLive = async address => {
+  const featured=Object.values(captures).find(r=>r?.verdict?.status==='corroborated')?.market.address;
+  let lastDirectory=directoryRelease;
+  // Genesis and the account read must come from the same provider. Each fallback
+  // repeats the complete operation; there is no cross-provider page aggregation.
+  async function fromProviders(operation, endpoints) {
     let lastError;
-    for (const endpoint of rpcUrl ? [rpcUrl] : [RPC_URL,'https://solana-devnet.gateway.tatum.io']) {
-      try { return await read(address,{fetchImpl,rpcUrl:endpoint}); }
-      catch (error) { lastError=error; }
+    const failures=[];
+    for (const endpoint of rpcUrl ? [rpcUrl] : endpoints) {
+      try { return await operation({fetchImpl,rpcUrl:endpoint}); }
+      catch (error) {
+        lastError=error;
+        const reason=String(error?.message ?? '');
+        const match=reason.match(/^Devnet RPC (getGenesisHash|getProgramAccounts|getMultipleAccounts): HTTP (\d{3})$/);
+        failures.push(match ? `${match[1]} HTTP ${match[2]}` : error?.name==='TimeoutError' ? 'RPC timeout' : 'RPC response or account validation failed');
+      }
     }
+    lastError.providerFailures=failures;
     throw lastError;
-  };
-  const readCached = address => memoize(cache,`account:${address}`,60000,()=>readLive(address));
-  const rpcOptions = () => ({fetchImpl, ...(rpcUrl ? {rpcUrl}:{})});
+  }
+  const readCached = address => memoize(cache,`account:${address}`,45000,()=>fromProviders(
+    options=>read(address,options),[...providers,'https://solana-devnet.gateway.tatum.io']));
   return async request => {
     const url = new URL(request.url);
     if(request.method!=='GET') return json({error:'Use GET for this read-only API.'},405);
@@ -45,34 +67,20 @@ export function createApi({captures = {}, queue = listMarkets, read = readMarket
       } catch { return json({error:'The Bitcoin evidence request could not be completed.'},503); }
     }
     if(url.pathname==='/api/markets') {
+      const mode=url.searchParams.get('mode');
+      if(mode==='captured') return json(directoryView(directoryRelease,'captured',featured));
       try {
-        const live=await memoize(cache,'queue',30000,async()=>{
-          const result=await queue({...rpcOptions(),limit:100});
-          const observedAt=registeredAt();
-          const markets=result.markets.map(m=>marketSummary(m,Date.parse(observedAt)));
-          const pinned=await Promise.all(highlights.filter(r=>!markets.some(m=>m.address===r.market.address)).map(async r=>{
-            try {return marketSummary(await readCached(r.market.address),Date.parse(observedAt));}
-            catch {return null;}
-          }));
-          markets.unshift(...pinned.filter(Boolean));
-          const first=markets.find(m=>m.address===featured?.market.address) ?? markets.find(m=>m.bound || m.reference) ?? markets[0];
-          return {mode:'live',observedAt,total:result.total,slot:result.slot,markets,featuredAddress:first?.address ?? null};
+        const live=await memoize(cache,'queue',120000,async()=>{
+          const index=await fromProviders(queue,providers);
+          if(index.markets.length!==index.total) throw new Error('RPC returned an incomplete registry.');
+          lastDirectory=index;
+          return directoryView(index,'live',featured);
         });
         return json(live);
       } catch (error) {
-        const partial=await memoize(cache,'featured-only',20000,async()=>{
-          const records=await Promise.all(highlights.map(async r=>{try {return await readCached(r.market.address);} catch {return null;}}));
-          return records.filter(Boolean);
-        });
-        if(partial.length) {
-          const time=Date.now();
-          return json({mode:'live',scope:'featured',observedAt:new Date(time).toISOString(),total:partial.length,
-            markets:partial.map(r=>marketSummary(r,time)),featuredAddress:partial[0].address,
-            warning:'Full registry unavailable. Showing individually verified live accounts. You can also inspect another market by address.'});
-        }
-        if(!capturedMarkets.length) return json({error:'Solana devnet is unavailable. Try again shortly.'},503);
-        return json({mode:'captured',observedAt:featured.chain.observedAt,total:capturedMarkets.length,slot:featured.chain.slot,
-          markets:capturedMarkets.map(r=>r.market),featuredAddress:featured.market.address,warning:'The live registry could not be read. Showing previously captured, finalized accounts.'});
+        if(mode==='live') return json({error:'A complete finalized live directory is temporarily unavailable.',diagnostics:error.providerFailures},503);
+        return json({...directoryView(lastDirectory,'captured',featured),
+          warning:'Live registry temporarily unavailable. The entire directory below is from the displayed finalized slot.'});
       }
     }
     if(url.pathname!=='/api/audit') return json({error:'Unknown API route.'},404);
@@ -81,7 +89,7 @@ export function createApi({captures = {}, queue = listMarkets, read = readMarket
     const capture=captures[address];
     if(url.searchParams.get('mode')==='captured') return capture ? json(capture) : json({error:'No capture exists for this address.'},404);
     try {
-      const report=await memoize(cache,`a:${address}`,12000,async()=>auditAccount(await readCached(address),{fetchImpl}));
+      const report=await memoize(cache,`a:${address}`,12000,async()=>auditAccount(await readCached(address),{fetchImpl}),r=>r.ruleStatus!=='unavailable');
       if(capture && url.searchParams.get('mode')!=='live' && report.ruleStatus==='unavailable') return json(capture);
       return json(report);
     } catch (error) {

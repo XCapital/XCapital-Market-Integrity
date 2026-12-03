@@ -170,6 +170,34 @@ export async function listMarkets(options = {}) {
   return { slot, total: index.length, skipped: list.value.length - index.length, markets };
 }
 
+// A single finalized bank supplies the directory for all collateral mints. The listing
+// needs only the lifetime, resolution flags and name. Full custody checks run on inspection.
+export async function listRegistry(options = {}) {
+  const rpc = rpcClient(options);
+  const [genesis, list] = await Promise.all([rpc('getGenesisHash'), rpc('getProgramAccounts', [PROGRAM_ID, {
+    commitment: 'finalized', withContext: true, encoding: 'base64', filters: [
+      {dataSize: MARKET_SIZE}, {memcmp:{offset:0,bytes:base58(DISCRIMINATOR)}},
+    ], dataSlice:{offset:176,length:203},
+  }])]);
+  checkGenesis(genesis);
+  const slot = readSlot(list);
+  if (!Array.isArray(list.value)) throw new Error('RPC omitted the market directory.');
+  const addresses = new Set();
+  const markets = list.value.map(({pubkey:address,account}) => {
+    if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(address) || addresses.has(address) || (account.space !== undefined && account.space !== MARKET_SIZE)) {
+      throw new Error('Invalid or duplicate market in the RPC directory.');
+    }
+    addresses.add(address);
+    const bytes=accountBytes(account,PROGRAM_ID,203,'Directory row');
+    const data=view(bytes);
+    if(bytes[136]>1 || bytes[137]>2) throw new Error('Unsupported market resolution encoding.');
+    return {address, name:decoder.decode(bytes.subarray(139)).replace(/\0+$/u,''),
+      startTs:timestamp(data,0),endTs:timestamp(data,8),resolved:bytes[136]===1,winningSide:bytes[137]};
+  });
+  markets.sort((a,b)=>b.startTs-a.startTs || a.address.localeCompare(b.address));
+  return {genesisHash:genesis,programId:PROGRAM_ID,slot,observedAt:new Date().toISOString(),markets,total:markets.length};
+}
+
 function mintEvidence(info, market, label) {
   const bytes = accountBytes(info, TOKEN_PROGRAM, 82, label);
   return { valid: view(bytes).getUint32(0, true) === 1 && base58At(bytes, 4) === market && bytes[45] === 1 && bytes[44] === 6,
