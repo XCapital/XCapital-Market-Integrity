@@ -174,12 +174,13 @@ export async function listMarkets(options = {}) {
 // needs only the lifetime, resolution flags and name. Full custody checks run on inspection.
 export async function listRegistry(options = {}) {
   const rpc = rpcClient(options);
-  const [genesis, list] = await Promise.all([rpc('getGenesisHash'), rpc('getProgramAccounts', [PROGRAM_ID, {
+  const genesis=await rpc('getGenesisHash');
+  checkGenesis(genesis);
+  const list=await rpc('getProgramAccounts', [PROGRAM_ID, {
     commitment: 'finalized', withContext: true, encoding: 'base64', filters: [
       {dataSize: MARKET_SIZE}, {memcmp:{offset:0,bytes:base58(DISCRIMINATOR)}},
     ], dataSlice:{offset:176,length:203},
-  }])]);
-  checkGenesis(genesis);
+  }]);
   const slot = readSlot(list);
   if (!Array.isArray(list.value)) throw new Error('RPC omitted the market directory.');
   const addresses = new Set();

@@ -15,7 +15,7 @@ function coinbaseMock({ exchange = rows, advanced = rows, status = 200, now = (t
   async function fetchImpl(url) {
     calls.push(url);
     const uri = new URL(url);
-    const fmt = t => uri.hostname==='api.exchange.coinbase.com' ? new Date(t*1000).toISOString() : String(t);
+    const fmt = t => uri.hostname==='api.exchange.coinbase.com' ? new Date(t*1000).toISOString().replace('.000Z','Z') : String(t);
     assert.equal(uri.searchParams.get('start'), fmt(time - 60));
     assert.equal(uri.searchParams.get('end'), fmt(time + 60));
     if (uri.hostname === 'api.exchange.coinbase.com') {

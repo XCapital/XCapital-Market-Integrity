@@ -5,7 +5,7 @@ import {auditMarketRule, parseRule} from './rules.js';
 
 import {parseCoinbaseRule} from './coinbase.js';
 
-const providers = [RPC_URL, 'https://solana-devnet.api.onfinality.io/public'];
+const providers = [RPC_URL, 'https://solana-devnet.api.onfinality.io/public', 'https://solana-devnet.g.alchemy.com/v2/demo'];
 const addressPattern = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 const json = (body,status=200) => Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 

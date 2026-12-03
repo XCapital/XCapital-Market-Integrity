@@ -26,16 +26,20 @@ export function parseCoinbaseRule(name) {
   };
 }
 
-export function exchangeCandlesUrl(timestamp, legacy = false) {
-  const format = seconds => legacy ? String(seconds) : new Date(seconds * 1000).toISOString();
-  return `https://api.exchange.coinbase.com/products/SOL-USD/candles?start=${format(timestamp - 60)}&end=${format(timestamp + 60)}&granularity=60`;
+export function exchangeCandlesUrl(timestamp, format='iso') {
+  const utc = n => new Date(n*1000).toISOString();
+  const base='https://api.exchange.coinbase.com/products/SOL-USD/candles?';
+  if(format==='epoch') return `${base}start=${timestamp-60}&end=${timestamp+60}&granularity=60`;
+  if(format==='milliseconds') return `${base}start=${utc(timestamp-60)}&end=${utc(timestamp+60)}&granularity=60`;
+  const query=new URLSearchParams({start:utc(timestamp-60).replace('.000Z','Z'),end:utc(timestamp+60).replace('.000Z','Z'),granularity:'60'});
+  return base+query;
 }
 
-function sourceConfigs(timestamp, legacy) {
+function sourceConfigs(timestamp, exchangeFormat) {
   const range = `start=${timestamp - 60}&end=${timestamp + 60}`;
   return [
     { name: 'Coinbase Exchange', format: 'exchange',
-      url: exchangeCandlesUrl(timestamp, legacy),
+      url: exchangeCandlesUrl(timestamp, exchangeFormat),
       documentation: 'https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles' },
     { name: 'Coinbase Advanced Trade', format: 'advanced',
       url: `https://api.coinbase.com/api/v3/brokerage/market/products/SOL-USD/candles?${range}&granularity=ONE_MINUTE`,
@@ -84,7 +88,15 @@ async function observe(config, timestamp, fetchImpl, signal) {
         response=await read();
       }
     }
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if (!response.ok) {
+      let detail='';
+      try {
+        const body=await response.json();
+        const message=body?.message ?? body?.error_response?.message;
+        if(typeof message==='string' && /^[\w .,:/()'-]{1,140}$/.test(message)) detail=` (${message})`;
+      } catch { /* Keep the status when the public service provides no JSON error. */ }
+      throw new Error(`HTTP ${response.status}${detail}`);
+    }
     const data = await response.json();
     const rows = config.format === 'exchange' ? data : data?.candles;
     if (!Array.isArray(rows)) throw new Error('Invalid candle response');
@@ -99,7 +111,7 @@ async function observe(config, timestamp, fetchImpl, signal) {
   return source;
 }
 
-export async function auditCoinbaseRule(market, { fetchImpl = globalThis.fetch, signal, now = Date.now(), legacyExchange = false } = {}) {
+export async function auditCoinbaseRule(market, { fetchImpl = globalThis.fetch, signal, now = Date.now(), exchangeFormat = 'iso' } = {}) {
   const rule = parseCoinbaseRule(market?.name);
   const side = market?.winningSide;
   const yes = side === 1 || side === 'YES';
@@ -122,7 +134,7 @@ export async function auditCoinbaseRule(market, { fetchImpl = globalThis.fetch, 
 
   const timeout = AbortSignal.timeout(18000);
   const requestSignal = signal ? AbortSignal.any([signal, timeout]) : timeout;
-  report.sources = await Promise.all(sourceConfigs(rule.timestamp, legacyExchange).map(config => observe(config, rule.timestamp, fetchImpl, requestSignal)));
+  report.sources = await Promise.all(sourceConfigs(rule.timestamp, exchangeFormat).map(config => observe(config, rule.timestamp, fetchImpl, requestSignal)));
   if (signal?.aborted) signal.throwIfAborted();
 
   const [first, second] = report.sources;

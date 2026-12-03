@@ -51,8 +51,9 @@ export async function verifyReceipt(receipt) {
   const account = await verifyRawMarket(receipt.raw);
   account.verifiedAt = receipt.chain.observedAt;
   // Preserve V4 receipts with the former epoch-seconds Exchange URL. Only the exact canonical old route qualifies.
-  const legacyExchange = receipt.rule?.kind==='coinbase-minute-range' && receipt.evidence.some(e=>e.name==='Coinbase Exchange' && e.links?.data===exchangeCandlesUrl(receipt.rule.timestamp,true));
-  const derived = await auditAccount(account, { fetchImpl: archivedFetch(receipt.evidence), now: evidenceTime, legacyExchange });
+  const exchangeFormat = receipt.rule?.kind==='coinbase-minute-range'
+    ? ['iso','epoch','milliseconds'].find(format=>receipt.evidence.some(e=>e.name==='Coinbase Exchange' && e.links?.data===exchangeCandlesUrl(receipt.rule.timestamp,format))) : undefined;
+  const derived = await auditAccount(account, {fetchImpl:archivedFetch(receipt.evidence),now:evidenceTime,exchangeFormat});
   for (const field of ['chain','market','checks','rule','ruleStatus','expected','actual','verdict','evidence']) {
     if (canonical(receipt[field]) !== canonical(derived[field])) {
       throw new Error(`Receipt ${field} does not match replayed accounts and observations.`);
@@ -67,7 +68,7 @@ export function semanticSummary(report) {
   const { genesisHash, cluster, commitment, programId, collateralMint, vaultAddress } = report.chain;
   const observations = report.evidence.filter(e => e.links).map(e => {
     if (Object.hasOwn(e, 'candle')) {
-      const url = e.name==='Coinbase Exchange' && e.links.data===exchangeCandlesUrl(report.rule.timestamp,true) ? exchangeCandlesUrl(report.rule.timestamp) : e.links.data;
+      const url = e.name==='Coinbase Exchange' && ['epoch','milliseconds'].some(format=>e.links.data===exchangeCandlesUrl(report.rule.timestamp,format)) ? exchangeCandlesUrl(report.rule.timestamp) : e.links.data;
       return {source:e.name, venue:e.venue, url, previous:e.previous, candle:e.candle, error:e.error};
     }
     return { source: e.name, height: e.height, hash: e.hash, txCount: e.txCount, error: e.error };
