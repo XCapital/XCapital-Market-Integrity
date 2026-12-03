@@ -108,6 +108,14 @@ export async function* readPublicAssets(projectRoot) {
   }
 }
 
+export async function* readReviewerGuides(projectRoot) {
+  for(const name of ['DEMO.md','SUBMISSION.md']) {
+    for await(const file of approvedFiles(await fs.realpath(projectRoot),'docs/'+name)) {
+      yield {route:'/'+file.relative,data:file.bytes};
+    }
+  }
+}
+
 async function copyGitFiles(work, destination) {
   const data = path.join(work, '.git');
   const packs = await fs.readdir(path.join(data, 'objects/pack'));

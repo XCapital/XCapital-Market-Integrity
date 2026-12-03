@@ -2,7 +2,7 @@ import {createServer} from 'node:http';
 import {readFile,readdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {resolve,extname,sep} from 'node:path';
-import {readPublicAssets} from './public-source.mjs';
+import {readPublicAssets,readReviewerGuides} from './public-source.mjs';
 import {browserRegistryModule} from './browser-registry.mjs';
 import {embedCases} from '../src/initial.js';
 import {createApi} from '../src/api.js';
@@ -16,11 +16,12 @@ for(const name of reports.filter(n=>/^report-[\w-]+\.json$/.test(n))){
 }
 const staticFiles=new Map([['/registry-client.js',await browserRegistryModule(root)]]);
 for await(const {route,data} of readPublicAssets(root)) staticFiles.set(route,data);
+for await(const {route,data} of readReviewerGuides(root)) staticFiles.set(route,data);
 staticFiles.set('/index.html',Buffer.from(embedCases(staticFiles.get('/index.html').toString('utf8'),captures)));
 const api=createApi({captures,rpcUrl:process.env.SOLANA_DEVNET_RPC_URL});
 const handle=createHandler({api, readAsset:async name=>{
   if(staticFiles.has(name)) return {body:staticFiles.get(name),type:contentType(name)};
-  if(!name.startsWith('/source.git/') && name!=='/xcapital-market-integrity.zip')return null;
+  if(!name.startsWith('/source.git/') && !['/xcapital-market-integrity.zip','/release.json'].includes(name))return null;
   const dir=resolve(root,'dist','download');
   const path=resolve(dir,'.'+name);
   if(!path.startsWith(dir+sep)) return null;

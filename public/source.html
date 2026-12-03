@@ -1,4 +1,23 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Source and verification · XCapital</title><link rel="stylesheet" href="/guide.css"><script type="module" src="/source.js"></script></head><body><header><div><a href="/"><strong>XCapital</strong> Market Integrity</a><a href="/">Workbench</a></div></header><main><h1>Source &amp; verification.</h1><p>Inspect the settlement checks, run the tests and reproduce a report with your own connection to Solana devnet. This repository contains the submitted product and its English documentation.</p><section class="panel"><h2>Get the source</h2><pre id="clone">git clone ./source.git xcapital-market-integrity</pre><a class="action" href="/xcapital-market-integrity.zip" download>Download source ZIP</a></section><section class="panel"><h2>Verify a downloaded report</h2><p>The first command checks the file’s SHA-256 checksum. The live replay independently reads the account and compares its settlement with current source evidence.</p><pre>npm ci
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source and verification · XCapital</title><link rel="stylesheet" href="/guide.css"><script type="module" src="/source.js"></script></head>
+<body><header><div><a href="/"><strong>XCapital</strong> Market Integrity</a><a href="/">Workbench</a></div></header>
+<main><h1>Source &amp; verification.</h1>
+<p>Inspect the settlement checks, run the tests and reproduce a report with your own connection to Solana devnet.</p>
+<section class="panel"><h2>Get the source</h2>
+<pre id="clone">git clone ./source.git xcapital-market-integrity</pre>
+<a class="action" href="/xcapital-market-integrity.zip" download>Download source ZIP</a>
+<p><a href="/release.json">Release manifest</a></p><pre id="release-details" hidden></pre>
+</section>
+<section class="panel"><h2>Judge’s guide</h2>
+<p>Follow two real settlements on Solana devnet. The first can be corroborated. In the second, the price touched the exact threshold and the market leaves the choice of tick open.</p>
+<ul><li><a href="/docs/DEMO.md">Two-minute demo script</a></li><li><a href="/docs/SUBMISSION.md">Project description and evidence</a></li></ul>
+</section>
+<section class="panel"><h2>Verify a downloaded report</h2>
+<p>Run the checks from your checkout. The live replay reads the account and compares the recorded settlement with source evidence.</p>
+<pre>npm ci
 npm test
 npm run verify -- /path/to/report.json
-npm run verify -- /path/to/report.json --live</pre><p>A checksum can be recalculated by anyone. The live replay and the linked chain accounts establish the provenance of the observations.</p></section><footer><a href="/">Open the market workbench</a></footer></main></body></html>
+npm run verify -- /path/to/report.json --live</pre>
+<p>The checksum detects changes to the exported fields. Use the live replay and the linked chain accounts to establish where the observations came from.</p></section>
+<footer><a href="/">Open the market workbench</a></footer></main></body></html>

@@ -1,8 +1,9 @@
-import {readFile,readdir,mkdir,rm,copyFile} from 'node:fs/promises';
+import {readFile,readdir,mkdir,rm,copyFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {resolve,relative} from 'node:path';
 import {build} from 'esbuild';
-import {buildPublicSource,readPublicAssets} from './public-source.mjs';
+import {buildPublicSource,readPublicAssets,readReviewerGuides} from './public-source.mjs';
 import {browserRegistryModule} from './browser-registry.mjs';
 import {embedCases} from '../src/initial.js';
 import {verifyReceipt} from './verify.mjs';
@@ -11,6 +12,11 @@ const dist=resolve(root,'dist');
 await rm(dist,{recursive:true,force:true});
 await mkdir(resolve(dist,'server'),{recursive:true});
 const {commit: release}=await buildPublicSource(root,resolve(dist,'download'));
+const {version}=JSON.parse(await readFile(resolve(root,'package.json'),'utf8'));
+const archive=await readFile(resolve(dist,'download','xcapital-market-integrity.zip'));
+const manifest={version,publicCommit:release,archive:'/xcapital-market-integrity.zip',
+  bytes:archive.length,sha256:createHash('sha256').update(archive).digest('hex')};
+await writeFile(resolve(dist,'download','release.json'),JSON.stringify(manifest)+'\n');
 const assets={'/registry-client.js':(await browserRegistryModule(root)).toString('base64')},captures={};
 async function scan(dir,base=dir) {
   for(const entry of await readdir(dir,{withFileTypes:true})) {
@@ -30,6 +36,7 @@ for await(const {route,data} of readPublicAssets(root)) {
     captures[report.market.address]=report;
   }
 }
+for await(const {route,data} of readReviewerGuides(root)) assets[route]=data.toString('base64');
 assets['/index.html']=Buffer.from(embedCases(Buffer.from(assets['/index.html'],'base64').toString('utf8'),captures)).toString('base64');
 await scan(resolve(dist,'download'));
 const worker=`import {createApi} from './src/api.js';import {createHandler,contentType} from './src/http.js';import {edgeHandler} from './src/edge.js';
