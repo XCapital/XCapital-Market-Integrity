@@ -100,8 +100,7 @@ function decodeMarket(address, info) {
 }
 
 function rpcClient({ rpcUrl = RPC_URL, fetchImpl = globalThis.fetch, signal } = {}) {
-  const timeout = AbortSignal.timeout(20000);
-  const requestSignal = signal ? AbortSignal.any([signal, timeout]) : timeout;
+  const requestSignal = signal ?? AbortSignal.timeout(10000);
   return async (method, params = []) => {
     const response = await fetchImpl(rpcUrl, { method: 'POST', signal: requestSignal,
       headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });

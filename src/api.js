@@ -1,4 +1,4 @@
-import {listMarkets, readMarket} from './chain.js';
+import {listMarkets, readMarket, RPC_URL} from './chain.js';
 import {auditAccount, marketSummary} from './audit.js';
 import {auditMarketRule, parseRule} from './rules.js';
 
@@ -23,7 +23,16 @@ export function createApi({captures = {}, queue = listMarkets, read = readMarket
     .sort((a,b)=>Number(b.verdict.status==='corroborated')-Number(a.verdict.status==='corroborated'));
   const featured = highlights[0] ?? capturedMarkets[0];
   const registeredAt = () => new Date().toISOString();
-  const rpcOptions = () => ({fetchImpl, ...(rpcUrl ? {rpcUrl}:{}),signal:AbortSignal.timeout(18000)});
+  // A read belongs to one RPC provider from genesis validation through account fetch.
+  const readLive = async address => {
+    let lastError;
+    for (const endpoint of rpcUrl ? [rpcUrl] : [RPC_URL,'https://solana-devnet.gateway.tatum.io']) {
+      try { return await read(address,{fetchImpl,rpcUrl:endpoint}); }
+      catch (error) { lastError=error; }
+    }
+    throw lastError;
+  };
+  const rpcOptions = () => ({fetchImpl, ...(rpcUrl ? {rpcUrl}:{})});
   return async request => {
     const url = new URL(request.url);
     if(request.method!=='GET') return json({error:'Use GET for this read-only API.'},405);
@@ -41,7 +50,7 @@ export function createApi({captures = {}, queue = listMarkets, read = readMarket
           const observedAt=registeredAt();
           const markets=result.markets.map(m=>marketSummary(m,Date.parse(observedAt)));
           const pinned=await Promise.all(highlights.filter(r=>!markets.some(m=>m.address===r.market.address)).map(async r=>{
-            try {return marketSummary(await read(r.market.address,rpcOptions()),Date.parse(observedAt));}
+            try {return marketSummary(await readLive(r.market.address),Date.parse(observedAt));}
             catch {return null;}
           }));
           markets.unshift(...pinned.filter(Boolean));
@@ -49,7 +58,17 @@ export function createApi({captures = {}, queue = listMarkets, read = readMarket
           return {mode:'live',observedAt,total:result.total,slot:result.slot,markets,featuredAddress:first?.address ?? null};
         });
         return json(live);
-      } catch {
+      } catch (error) {
+        const partial=await memoize(cache,'featured-only',20000,async()=>{
+          const records=await Promise.all(highlights.map(async r=>{try {return await readLive(r.market.address);} catch {return null;}}));
+          return records.filter(Boolean);
+        });
+        if(partial.length) {
+          const time=Date.now();
+          return json({mode:'live',scope:'featured',observedAt:new Date(time).toISOString(),total:partial.length,
+            markets:partial.map(r=>marketSummary(r,time)),featuredAddress:partial[0].address,
+            warning:'Full registry unavailable. Showing individually verified live accounts. You can also inspect another market by address.'});
+        }
         if(!capturedMarkets.length) return json({error:'Solana devnet is unavailable. Try again shortly.'},503);
         return json({mode:'captured',observedAt:featured.chain.observedAt,total:capturedMarkets.length,slot:featured.chain.slot,
           markets:capturedMarkets.map(r=>r.market),featuredAddress:featured.market.address,warning:'The live registry could not be read. Showing previously captured, finalized accounts.'});
@@ -61,12 +80,14 @@ export function createApi({captures = {}, queue = listMarkets, read = readMarket
     const capture=captures[address];
     if(url.searchParams.get('mode')==='captured') return capture ? json(capture) : json({error:'No capture exists for this address.'},404);
     try {
-      const report=await memoize(cache,`a:${address}`,12000,async()=>auditAccount(await read(address,rpcOptions()),{fetchImpl}));
+      const report=await memoize(cache,`a:${address}`,12000,async()=>auditAccount(await readLive(address),{fetchImpl}));
       return json(report);
     } catch (error) {
       if(capture && url.searchParams.get('mode')!=='live') return json(capture);
+      const upstream = String(error?.message ?? '').match(/Devnet RPC (getGenesisHash|getMultipleAccounts): HTTP (\d{3})/);
+      const diagnostics = upstream ? {stage:upstream[1],upstreamStatus:Number(upstream[2])} : {stage: 'account verification'};
       const missing = error?.code==='NOT_FOUND' || /not found|does not exist|not a pm-AMM|invalid address|missing market|invalid.*public key/i.test(error?.message ?? '');
-      return json({error:missing ? 'No supported pm-AMM market was found at this devnet address.' : 'The live market account could not be verified. No current verdict is available.'},missing ? 404 : 503);
+      return json({diagnostics,error:missing ? 'No supported pm-AMM market was found at this devnet address.' : 'The live market account could not be verified. No current verdict is available.'},missing ? 404 : 503);
     }
   };
 }
