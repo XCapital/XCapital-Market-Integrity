@@ -75,7 +75,7 @@ async function observe(config, timestamp, fetchImpl, signal) {
     }, detail: '', previous: null, candle: null, error: null,
   };
   try {
-    const read=()=>fetchImpl(config.url,{signal,headers:{Accept:'application/json'},
+    const read=()=>fetchImpl(config.url,{signal,headers:{Accept:'application/json','User-Agent':'XCapital-Market-Integrity/8.0 (+https://xcapital-market-integrity.skyguyeth.chatgpt.site/source)'},
       cf:{cacheEverything:true,cacheTtlByStatus:{'200-299':120,'400-599':0}}});
     let response=await read();
     if ([429,502,503,504].includes(response.status)) {

@@ -12,8 +12,9 @@ const rows = [
 
 function coinbaseMock({ exchange = rows, advanced = rows, status = 200, now = (time + 60) * 1000 } = {}) {
   const calls = [];
-  async function fetchImpl(url) {
+  async function fetchImpl(url,init) {
     calls.push(url);
+    assert.match(new Headers(init.headers).get('User-Agent'), /^XCapital-Market-Integrity\//);
     const uri = new URL(url);
     const fmt = t => uri.hostname==='api.exchange.coinbase.com' ? new Date(t*1000).toISOString().replace('.000Z','Z') : String(t);
     assert.equal(uri.searchParams.get('start'), fmt(time - 60));
@@ -129,4 +130,20 @@ test('a temporary rate limit honors Retry-After and retries the same official UR
     return io.fetchImpl(url,init);
   }});
   assert.equal(reads,2);assert.equal(result.status,'corroborated');
+});
+
+test('Exchange requires an explicit product User-Agent on the original request and on retry', async () => {
+  const io=coinbaseMock(); const attempts=[];
+  const fetchImpl=async (url,init)=>{
+    if(new URL(url).hostname==='api.exchange.coinbase.com'){
+      const ua=new Headers(init.headers).get('User-Agent');
+      attempts.push(ua);
+      if(!ua) return Response.json({message:'User-Agent header is required.'},{status:400});
+      if(attempts.length===1) return new Response(null,{status:503,headers:{'Retry-After':'0'}});
+    }
+    return io.fetchImpl(url,init);
+  };
+  const report=await auditCoinbaseRule(market,{...io,fetchImpl});
+  assert.equal(report.status,'corroborated');assert.equal(attempts.length,2);
+  assert.match(attempts[0],/^XCapital-Market-Integrity\//);assert.equal(attempts[1],attempts[0]);
 });
