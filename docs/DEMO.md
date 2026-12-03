@@ -1,6 +1,6 @@
 # Two-minute demonstration
 
-Open the workbench. The queue searches the full binary market directory. Use **Supported outcome rules** to narrow it to questions with an implemented adapter. Use the comparison link in either featured report to switch directly between cases. Keep the **Market queue**, the selected account and its evidence visible. The viewer can open each record by pasting its full address into **Find name or address** and pressing Enter. **Copy link** preserves that selection.
+Open the workbench. The queue searches the full binary market directory. Read the observation time and finalized slot above it. “Live · browser RPC” means the visitor obtained the directory directly from the official Solana devnet endpoint. A captured directory shows its own observation time. Use **Supported outcome rules** to narrow it to questions with an implemented adapter. Use the comparison link in either featured report to switch directly between cases. Keep the **Market queue**, the selected account and its evidence visible. The viewer can open each record by pasting its full address into **Find name or address** and pressing Enter. **Copy link** preserves that selection.
 
 | Time | Show | Say |
 | --- | --- | --- |

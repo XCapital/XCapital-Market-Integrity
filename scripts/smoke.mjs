@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { verifyReceipt } from './verify.mjs';
 
 // With no URL, exercise the deployable Worker directly. A URL verifies a running release.
-const origin=process.argv[2];
+const workbench=process.argv.includes('--workbench');
+const origin=process.argv.slice(2).find(arg=>arg!=='--workbench');
 const worker=origin ? null : (await import('../dist/server/index.js')).default;
 const get=path => origin ? fetch(new URL(path, origin)) : worker.fetch(new Request('https://audit.test'+path),{});
 for (const path of ['/', '/rulebook','/source','/source.git/HEAD','/xcapital-market-integrity.zip']) {
@@ -11,14 +12,33 @@ for (const path of ['/', '/rulebook','/source','/source.git/HEAD','/xcapital-mar
   else assert.ok((await res.text()).length>10,path);
 }
 const addresses=[['EhWN1Q3RqHmMG2sWtJYFUTPckbs8Xx6nMQpQEcfVWyTw','corroborated'],['8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ','ambiguous']];
-const response=await get('/api/markets?mode=live');assert.equal(response.status,200,'Full live directory required');
-const registry=await response.json();assert.equal(registry.mode,'live');assert.equal(registry.scope,'full');
+let registry;
+if(workbench) {
+  // Exercise the actual browser bundle served by this release. Pin its bytes to the
+  // locally built module before executing any code from a supplied URL.
+  const {createHash}=await import('node:crypto');
+  const {browserRegistryModule}=await import('./browser-registry.mjs');
+  const {fileURLToPath}=await import('node:url');
+  const expected=await browserRegistryModule(fileURLToPath(new URL('../',import.meta.url)));
+  const response=await get('/registry-client.js');assert.equal(response.status,200);
+  const bytes=Buffer.from(await response.arrayBuffer());
+  const digest=b=>createHash('sha256').update(b).digest('hex');
+  assert.equal(digest(bytes),digest(expected),'Published workbench module differs from checkout');
+  const {workbenchDirectory}=await import('data:text/javascript;base64,'+expected.toString('base64'));
+  registry=await workbenchDirectory(async()=>{
+    const res=await get('/api/markets'); assert.equal(res.status,200);return res.json();
+  });
+} else {
+  const response=await get('/api/markets?mode=live');assert.equal(response.status,200,'Full live directory required from the server');
+  registry=await response.json();
+}
+assert.equal(registry.mode,'live');assert.equal(registry.scope,'full');
 assert.equal(registry.genesisHash,'EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG');
 assert.ok(Math.abs(Date.now()-Date.parse(registry.observedAt))<360000,'Registry observation must be recent');
 assert.equal(registry.total,registry.markets.length);assert.equal(new Set(registry.markets.map(m=>m.address)).size,registry.total);
 assert.ok(registry.total>100,'A limited page or featured-only directory cannot pass this check');
 assert.ok(addresses.every(([address])=>registry.markets.some(m=>m.address===address)));
-console.log(`Full live registry: ${registry.total} distinct binary markets at finalized slot ${registry.slot}`);
+console.log(`Full live registry: ${registry.total} distinct binary markets at finalized slot ${registry.slot} via ${registry.transport || 'server'}`);
 for (const [address,outcome] of addresses) {
   const res=await get(`/api/audit?mode=live&market=${address}`);assert.equal(res.status,200);
   const report=await res.json(); assert.equal(report.mode,'live'); assert.ok(Math.abs(Date.now()-Date.parse(report.chain.observedAt))<420000,'Account observation must be recent');

@@ -3,6 +3,7 @@ import {fileURLToPath} from 'node:url';
 import {resolve,relative} from 'node:path';
 import {build} from 'esbuild';
 import {buildPublicSource,readPublicAssets} from './public-source.mjs';
+import {browserRegistryModule} from './browser-registry.mjs';
 import {embedCases} from '../src/initial.js';
 import {verifyReceipt} from './verify.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -10,7 +11,7 @@ const dist=resolve(root,'dist');
 await rm(dist,{recursive:true,force:true});
 await mkdir(resolve(dist,'server'),{recursive:true});
 const {commit: release}=await buildPublicSource(root,resolve(dist,'download'));
-const assets={},captures={};
+const assets={'/registry-client.js':(await browserRegistryModule(root)).toString('base64')},captures={};
 async function scan(dir,base=dir) {
   for(const entry of await readdir(dir,{withFileTypes:true})) {
     const path=resolve(dir,entry.name);

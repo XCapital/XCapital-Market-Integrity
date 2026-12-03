@@ -116,32 +116,42 @@ function renderRegistry() {
   $('more').hidden=matches.length<=state.pageSize;
   $('more').textContent='Show more markets ('+Math.max(0,matches.length-state.pageSize)+')';
 }
+function showRegistry(data) {
+  if(!Array.isArray(data.markets)) throw new Error('The registry response did not contain a market list.');
+  state.markets=data.markets.filter(m=>m && typeof m.address==='string' && publicKey.test(m.address));
+  state.total=Number.isSafeInteger(data.total)?data.total:state.markets.length;
+  state.featured=data.featuredAddress;
+  const featuredIndex=state.markets.findIndex(m=>m.address===state.featured);
+  if(featuredIndex>0) state.markets.unshift(state.markets.splice(featuredIndex,1)[0]);
+  state.mode=data.mode;
+  state.queueError=null;
+  $('queue-count').hidden=false; $('queue-count').textContent=String(state.total);
+  $('queue-count').title='Markets reported by registry';
+  const when=formatDate(data.observedAt);
+  $('sync').textContent=(captureMode(data.mode)?'Captured':data.transport==='browser-rpc'?'Live · browser RPC':'Live · server RPC')+(when?' · '+when:'');
+  $('queue-scope').textContent=data.scope==='full' ? `Search all ${state.total.toLocaleString('en-US')} binary markets · finalized slot ${Number(data.slot).toLocaleString('en-US')}` : '';
+  const notes=[];
+  if(captureMode(data.mode)) notes.push('Captured registry'+(when?' · '+when:'')+'.');
+  if(data.warning) notes.push(String(data.warning));
+  $('queue-notice').replaceChildren(...(notes.length?[el('p','notice',notes.join(' '))]:[]));
+  updateFilters(); renderRegistry();
+}
 async function loadRegistry(refresh=false) {
   const id=++state.queueRequest;
   queueController?.abort(); queueController=new AbortController();
   $('refresh').disabled=true; $('sync').textContent='Reading registry…';
   let nextAddress=getAddress() || state.selected;
   try {
-    const data=await request('/api/markets',queueController.signal);
+    const signal=queueController.signal;
+    const {workbenchDirectory}=await import('./registry-client.js');
+    const data=await workbenchDirectory(()=>request('/api/markets',signal),{signal,onCapture:capture=>{
+      if(id===state.queueRequest) {
+        showRegistry(capture);
+        $('sync').textContent='Checking live Solana RPC…';
+      }
+    }});
     if(id!==state.queueRequest) return;
-    if(!Array.isArray(data.markets)) throw new Error('The registry response did not contain a market list.');
-    state.markets=data.markets.filter(m=>m && typeof m.address==='string' && publicKey.test(m.address));
-    state.total=Number.isSafeInteger(data.total)?data.total:state.markets.length;
-    state.featured=data.featuredAddress;
-    const featuredIndex=state.markets.findIndex(m=>m.address===state.featured);
-    if(featuredIndex>0) state.markets.unshift(state.markets.splice(featuredIndex,1)[0]);
-    state.mode=data.mode;
-    state.queueError=null;
-    $('queue-count').hidden=false; $('queue-count').textContent=String(state.total);
-    $('queue-count').title='Markets reported by registry';
-    const when=formatDate(data.observedAt);
-    $('sync').textContent=(captureMode(data.mode)?'Captured':'Observed')+(when?' · '+when:'');
-    $('queue-scope').textContent=data.scope==='full' ? `Search all ${state.total.toLocaleString('en-US')} binary markets · finalized slot ${Number(data.slot).toLocaleString('en-US')}` : '';
-    const notes=[];
-    if(captureMode(data.mode)) notes.push('Captured registry'+(when?' · '+when:'')+'.');
-    if(data.warning) notes.push(String(data.warning));
-    $('queue-notice').replaceChildren(...(notes.length?[el('p','notice',notes.join(' '))]:[]));
-    updateFilters(); renderRegistry();
+    showRegistry(data);
     nextAddress=nextAddress || data.featuredAddress || state.markets[0]?.address;
     if(!nextAddress) {
       panel.setAttribute('aria-busy','false');

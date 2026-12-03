@@ -3,7 +3,7 @@ import {listRegistry, readMarket, RPC_URL} from './chain.js';
 import {auditAccount} from './audit.js';
 import {auditMarketRule, parseRule} from './rules.js';
 
-import {parseCoinbaseRule} from './coinbase.js';
+import {directoryView} from './directory-view.js';
 
 const providers = [RPC_URL, 'https://solana-devnet.api.onfinality.io/public', 'https://solana-devnet.g.alchemy.com/v2/demo'];
 const addressPattern = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
@@ -20,17 +20,6 @@ async function memoize(cache, key, ageMs, load, usable = () => true) {
     cache.set(key,{until:Date.now()+ageMs,value});
   }
   return value;
-}
-
-function directoryView(index,mode,featuredAddress) {
-  const time=Date.parse(index.observedAt);
-  const markets=index.markets.map(m=>({...m,
-    status:m.resolved?'Resolved':m.endTs*1000<=time?'Awaiting resolution':'Open',
-    bound:Boolean(parseRule(m.name)),reference:Boolean(parseCoinbaseRule(m.name)),
-  }));
-  const primary=markets.find(m=>m.address===featuredAddress) ?? markets[0];
-  return {mode,scope:'full',programId:index.programId,genesisHash:index.genesisHash,commitment:'finalized',
-    observedAt:index.observedAt,slot:index.slot,total:markets.length,markets,featuredAddress:primary?.address??null};
 }
 
 export function createApi({captures = {}, queue = listRegistry, read = readMarket, fetchImpl = globalThis.fetch, rpcUrl} = {}) {
