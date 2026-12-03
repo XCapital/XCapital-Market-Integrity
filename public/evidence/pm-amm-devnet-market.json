@@ -1,0 +1,77 @@
+{
+  "schema": "xcapital.pm-amm.raw/1",
+  "mode": "archived",
+  "observedAt": "2026-12-02T17:05:46.700Z",
+  "rpcUrl": "https://api.devnet.solana.com",
+  "commitment": "finalized",
+  "sources": {
+    "market": "https://explorer.solana.com/address/12jZkit4iy84jjxX9PSbre6dY1kv4iKYZeiNfuxmqM7n?cluster=devnet",
+    "idl": "https://github.com/sparkfun-labs/pm-amm/blob/d5b407b6dbb83272e7dcd5b767270d5fd64786f1/idl/pm_amm.json",
+    "layout": "https://github.com/sparkfun-labs/pm-amm/blob/d5b407b6dbb83272e7dcd5b767270d5fd64786f1/anchor/programs/pm_amm/src/state.rs",
+    "seeds": "https://github.com/sparkfun-labs/pm-amm/blob/d5b407b6dbb83272e7dcd5b767270d5fd64786f1/packages/sdk/src/pda.ts",
+    "mint": "https://predict-pm-amm.dev/llms.txt",
+    "tokenLayout": "https://docs.rs/spl-token/latest/spl_token/state/struct.Account.html"
+  },
+  "raw": {
+    "address": "12jZkit4iy84jjxX9PSbre6dY1kv4iKYZeiNfuxmqM7n",
+    "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+    "keys": [
+      "12jZkit4iy84jjxX9PSbre6dY1kv4iKYZeiNfuxmqM7n",
+      "At1QET492BoMvM39E9VjjCuMy47cPHYP36ut589cFUZ2",
+      "9E8oBH73DkgKDKhgMHQk99Gbu6d1zB31JYR8oNt6Kn3j",
+      "55FiB2B5ej6F7bPupRsfc2Y6NEUjaJMXuK57oej9AQr9"
+    ],
+    "accounts": {
+      "context": {
+        "apiVersion": "4.5.0-rc.1",
+        "slot": 528733753
+      },
+      "value": [
+        {
+          "data": [
+            "277VNwDjxpqO/uBgUqh0BOM6mvxB1K9cw1E62IDNwlmMxRo2NFkPKrHWzDKnagAAJT9fnCWGmj5XTTzCQISc02i1qqi5w/e8E4Qvh8D7MZZ6OtxvT5XzqMozzZrBxa9IZMP55xu48e4lmulUUSdYMjyFtBVXbLO/vr24RAxkWRVMUtZXGTQxv6lKVJpZOtnGkspBqi4jU1pZuU9vMYpe6nIiq4DXO+qvM+GZ7a4BQy0nABBrAAAAAKsDEGsAAAAAqakHStTIMb8/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAqwMQawAAAAC9gfL///8AAAAAAAAAAAAA////////AAAAAAAAAAAAAH/w+gIAAAAAf/D6AgAAAAAAAAAAAACA8PoCAAAAAAAAAQL/U09MIHVwIG9yIGRvd24/IDE1bSByb3VuZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIgTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "base64"
+          ],
+          "executable": false,
+          "lamports": 1470325,
+          "owner": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
+          "rentEpoch": 18446744073709552000,
+          "space": 443
+        },
+        {
+          "data": [
+            "JT9fnCWGmj5XTTzCQISc02i1qqi5w/e8E4Qvh8D7MZYAcbV5/uf0osQF1Gg2QBLStpg3tF8QJ2kpg9Ny7iiq+YDw+gIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "base64"
+          ],
+          "executable": false,
+          "lamports": 754475,
+          "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "rentEpoch": 18446744073709552000,
+          "space": 165
+        },
+        {
+          "data": [
+            "AQAAAABxtXn+5/SixAXUaDZAEtK2mDe0XxAnaSmD03LuKKr5AAAAAAAAAAAGAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+            "base64"
+          ],
+          "executable": false,
+          "lamports": 540750,
+          "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "rentEpoch": 18446744073709552000,
+          "space": 82
+        },
+        {
+          "data": [
+            "AQAAAABxtXn+5/SixAXUaDZAEtK2mDe0XxAnaSmD03LuKKr5AAAAAAAAAAAGAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+            "base64"
+          ],
+          "executable": false,
+          "lamports": 540750,
+          "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "rentEpoch": 18446744073709552000,
+          "space": 82
+        }
+      ]
+    }
+  }
+}

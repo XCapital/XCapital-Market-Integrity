@@ -1,0 +1,390 @@
+import { drawFingerprint } from './fingerprint.js';
+
+const $ = id => document.getElementById(id);
+const registry = $('queue-items');
+const panel = $('inspection');
+const search = $('search');
+const filter = $('status-filter');
+const publicKey = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+const program = 'GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y';
+const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle:'medium', timeStyle:'medium', timeZone:'UTC' });
+const state = { markets:[], total:null, featured:null, selected:null, pageSize:35, report:null, mode:null, queueRequest:0, reportRequest:0 };
+let reportController;
+let queueController;
+
+function el(tag, className, content) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (content !== undefined && content !== null) node.textContent = String(content);
+  return node;
+}
+function safeUrl(input) {
+  try {
+    const url = new URL(input);
+    return url.protocol === 'https:' && !url.username && !url.password ? url.href : null;
+  } catch { return null; }
+}
+function link(label, target, className='text-link') {
+  const node = el('a', className, label);
+  if (target.startsWith('/') && !target.startsWith('//')) node.href = target;
+  else if (safeUrl(target)) {
+    node.href = safeUrl(target);
+    node.target = '_blank';
+    node.rel = 'noopener noreferrer';
+  }
+  return node;
+}
+function action(label, handler, className='btn') {
+  const node = el('button', className, label);
+  node.type = 'button';
+  node.addEventListener('click', handler);
+  return node;
+}
+function formatDate(value) {
+  if (value === undefined || value === null || value === '') return null;
+  const time = typeof value === 'number' && value < 100000000000 ? value * 1000 : value;
+  const date = new Date(time);
+  return Number.isNaN(date.valueOf()) ? null : dateFormat.format(date) + ' UTC';
+}
+function shortKey(key) { return key && key.length > 15 ? key.slice(0,6) + '…' + key.slice(-6) : key; }
+function mark(text) { $('announce').textContent = text; }
+function captureMode(value) { return Boolean(value && !['live','rpc'].includes(String(value).toLowerCase())); }
+function getAddress() { return new URL(location.href).searchParams.get('market'); }
+function setAddress(address, mode) {
+  const url = new URL(location.href);
+  if (url.searchParams.get('market') === address) return;
+  if (mode==='push') url.searchParams.delete('mode');
+  if (address) url.searchParams.set('market', address);
+  else url.searchParams.delete('market');
+  history[mode === 'push' ? 'pushState' : 'replaceState']({},'',url);
+}
+async function request(path, signal) {
+  const timeout = AbortSignal.timeout(60000);
+  const response = await fetch(path,{signal:signal ? AbortSignal.any([signal,timeout]) : timeout, cache:'no-store', headers:{Accept:'application/json'}});
+  let result;
+  try { result = await response.json(); } catch { throw new Error('The service returned an unreadable response.'); }
+  if (!response.ok) throw new Error(typeof result.error === 'string' ? result.error : result.error?.message || 'The audit service returned HTTP ' + response.status + '.');
+  return result;
+}
+function box(title, message, retry) {
+  const node = el('div','panel idle');
+  const icon = el('span','idle-icon','◎'); icon.setAttribute('aria-hidden','true');
+  node.append(icon,el('h2','',title),el('p','',message));
+  if (retry) node.append(action('Try again',retry));
+  return node;
+}
+function guide() {
+  const box = el('section','panel guide');
+  const copy = el('div');
+  copy.append(el('h3','','Bitcoin rulebook'),el('p','','Preflight a block-height condition against two Bitcoin indexers before binding it to a market.'));
+  box.append(copy,link('Open rulebook','/rulebook','btn'));
+  return box;
+}
+function updateFilters() {
+  const current=filter.value;
+  filter.replaceChildren(new Option('All states',''));
+  const statuses=[...new Set(state.markets.map(m => m.status).filter(Boolean))].sort();
+  for(const status of statuses) filter.add(new Option(status,status));
+  if(statuses.includes(current)) filter.value=current;
+}
+function renderRegistry() {
+  registry.replaceChildren();
+  $('more').hidden=true;
+  const needle=search.value.trim().toLowerCase();
+  const matches=state.markets.filter(m=>(!filter.value || m.status===filter.value) &&
+    (!needle || (m.name || '').toLowerCase().includes(needle) || m.address.toLowerCase().includes(needle)));
+  for(const market of matches.slice(0,state.pageSize)) {
+    const item=action('',() => { choose(market.address,'push'); if(matchMedia('(max-width:720px)').matches) panel.scrollIntoView({block:'start'}); },'queue-item');
+    item.setAttribute('aria-pressed',String(market.address===state.selected));
+    item.append(el('span','queue-name',market.name || 'Unnamed market'));
+    const meta=el('span','queue-meta');
+    if(market.status) { const dot=el('i','state-dot'+(market.resolved?' resolved':'')); dot.setAttribute('aria-hidden','true'); meta.append(dot,el('span','',market.status)); }
+    meta.append(el('span','',shortKey(market.address)));
+    if(market.name?.startsWith('XCI1:BTC:') && market.bound) meta.append(el('span','badge','XCI1'));
+    if(market.address===state.featured) meta.append(el('span','featured-label','Featured audit'));
+    item.append(meta); registry.append(item);
+  }
+  if(!matches.length) {
+    if(publicKey.test(search.value.trim())) {
+      const row=el('div','queue-empty');
+      row.append(action('Inspect this address',() => choose(search.value.trim(),'push')));
+      registry.append(row);
+    } else {
+      registry.append(el('p','queue-empty', needle || filter.value ? 'No matching market in this registry.' : state.queueError ? 'Enter a market address above to request its account directly.' : state.total===null ? 'Requesting registry…':'The registry returned no markets.'));
+    }
+  }
+  $('more').hidden=matches.length<=state.pageSize;
+  $('more').textContent='Show more markets ('+Math.max(0,matches.length-state.pageSize)+')';
+}
+async function loadRegistry(refresh=false) {
+  const id=++state.queueRequest;
+  queueController?.abort(); queueController=new AbortController();
+  $('refresh').disabled=true; $('sync').textContent='Reading registry…';
+  let nextAddress=getAddress() || state.selected;
+  try {
+    const data=await request('/api/markets',queueController.signal);
+    if(id!==state.queueRequest) return;
+    if(!Array.isArray(data.markets)) throw new Error('The registry response did not contain a market list.');
+    state.markets=data.markets.filter(m=>m && typeof m.address==='string' && publicKey.test(m.address));
+    state.total=Number.isSafeInteger(data.total)?data.total:state.markets.length;
+    state.featured=data.featuredAddress;
+    const featuredIndex=state.markets.findIndex(m=>m.address===state.featured);
+    if(featuredIndex>0) state.markets.unshift(state.markets.splice(featuredIndex,1)[0]);
+    state.mode=data.mode;
+    state.queueError=null;
+    $('queue-count').hidden=false; $('queue-count').textContent=String(state.total);
+    $('queue-count').title='Markets reported by registry';
+    const when=formatDate(data.observedAt);
+    $('sync').textContent=(captureMode(data.mode)?'Captured':'Observed')+(when?' · '+when:'');
+    $('queue-scope').textContent=state.total>state.markets.length?'Search covers '+state.markets.length+' loaded accounts. Enter any full market address to inspect it.':'';
+    const notes=[];
+    if(captureMode(data.mode)) notes.push('Captured registry'+(when?' · '+when:'')+'.');
+    if(data.warning) notes.push(String(data.warning));
+    $('queue-notice').replaceChildren(...(notes.length?[el('p','notice',notes.join(' '))]:[]));
+    updateFilters(); renderRegistry();
+    nextAddress=nextAddress || data.featuredAddress || state.markets[0]?.address;
+    if(!nextAddress) {
+      panel.setAttribute('aria-busy','false');
+      panel.replaceChildren(box('No markets returned','Try refreshing the registry, or inspect a known pm-AMM market address.'),guide());
+    }
+  } catch(error) {
+    if(id!==state.queueRequest || error.name==='AbortError') return;
+    state.queueError=error.message;
+    $('sync').textContent='Registry unavailable';
+    $('queue-notice').replaceChildren(el('p','notice',state.markets.length?'Refresh failed. Showing the last registry loaded in this session.':'Registry unavailable. '+error.message));
+    renderRegistry();
+    if(!nextAddress) {
+      panel.setAttribute('aria-busy','false');
+      panel.replaceChildren(box('Registry unavailable','The service could not read the market list. You can retry or inspect a known address.',() => loadRegistry(true)),guide());
+    }
+  } finally { if(id===state.queueRequest) $('refresh').disabled=false; }
+  // An explicit choice made while refreshing must take precedence.
+  if(nextAddress) await choose(getAddress() || nextAddress,'replace',refresh || !state.report);
+}
+function factList(entries) {
+  const dl=el('dl','fact-list');
+  for(const [name,value] of entries) {
+    if(value===null || value===undefined || value==='') continue;
+    const row=el('div','fact'); row.append(el('dt','',name),el('dd','',value)); dl.append(row);
+  }
+  return dl;
+}
+function section(title,count) {
+  const outer=el('section','panel card-inner');
+  const header=el('div','card-heading'); header.append(el('h3','',title));
+  if(Number.isFinite(count)) header.append(el('span','count',count));
+  outer.append(header); return outer;
+}
+function headline(report) {
+  const {market,chain}=report;
+  const head=el('header','panel report-head');
+  const top=el('div','report-top');
+  const heading=el('div');
+  heading.append(el('p','eyebrow section-code','Inspection report'),el('h2','',market.name || 'Unnamed market'));
+  const meta=el('div','market-meta');
+  if(market.status) meta.append(el('span','badge',market.status));
+  if(market.marketId!=null) meta.append(el('span','', 'Market '+market.marketId));
+  heading.append(meta);
+  const actions=el('div','actions');
+  actions.append(action('Copy link',share),action('Export JSON',download,'btn accent'));
+  top.append(heading,actions);
+  const foot=el('div','report-foot');
+  const label=chain.slot!=null?(chain.commitment||'Observed')+' slot '+Number(chain.slot).toLocaleString('en-US'):'Slot unavailable';
+  foot.append(el('span','chain-meta',label.charAt(0).toUpperCase()+label.slice(1)),
+    link('View on Solana Explorer','https://explorer.solana.com/address/'+encodeURIComponent(market.address)+'?cluster=devnet'));
+  head.append(top,foot);
+  return head;
+}
+function isReference(report) {
+  return report.rule?.kind==='coinbase-minute-range' || ['corroborated','contradicted','ambiguous'].includes(report.verdict.status);
+}
+function conclusion(report) {
+  const verdict=report.verdict;
+  const severity=['pass','warn','fail'].includes(verdict.severity)?verdict.severity:'unknown';
+  const block=el('section','verdict '+severity);
+  block.append(el('p','eyebrow',isReference(report)?'Reference-price assessment':'Resolution verdict'),el('h3','',verdict.label || 'Verdict unavailable'),el('p','',verdict.detail));
+  if(report.rule || report.actual || report.market.side) {
+    const outcomes=el('div','outcomes');
+    for(const [label,value] of [['Reference outcome',report.expected ?? 'Undetermined'],['Recorded winner',report.actual ?? report.market.side ?? 'Unrecorded']]) {
+      const cell=el('div','outcome'); cell.append(el('span','',label),el('strong','',value)); outcomes.append(cell);
+    }
+    block.append(outcomes);
+  }
+  return block;
+}
+const statusLabels={pass:['✓','Pass'],warn:['!','Review'],fail:['×','Fail'],unknown:['?','Unknown']};
+function checksCard(report) {
+  const items=Array.isArray(report.checks)?report.checks:[];
+  const card=section('Integrity checks',items.length);
+  const ul=el('ul','check-list');
+  for(const item of items) {
+    const status=Object.hasOwn(statusLabels,item.status)?item.status:'unknown';
+    const [char,label]=statusLabels[status];
+    const row=el('li'); const icon=el('span','signal '+status,char);icon.setAttribute('aria-hidden','true');
+    const body=el('div'); body.append(el('div','check-title',item.label),el('p','check-copy',item.detail));
+    row.append(icon,body,el('span','pill '+status,label));ul.append(row);
+  }
+  card.append(ul);
+  if(!items.length) card.append(el('p','detail-note','This report contains no checks.'));
+  return card;
+}
+function evidenceCard(report) {
+  const sources=Array.isArray(report.evidence)?report.evidence:[];
+  const card=section('Evidence sources',sources.length);
+  const ul=el('ul','source-list');
+  for(const source of sources) {
+    const row=el('li');const url=safeUrl(source.url);
+    row.append(url?link(source.source || source.name || 'Source',url,'source-link'):el('div','source-name',source.source || 'Source'));
+    if(url) row.append(el('span','source-domain',new URL(url).hostname));
+    if(source.detail) row.append(el('p','source-detail',source.detail));
+    ul.append(row);
+  }
+  card.append(ul);
+  if(!sources.length) card.append(el('p','detail-note','No source links were supplied.'));
+  return card;
+}
+function provenanceCard(report) {
+  const {market,chain}=report;const card=section('Chain record');
+  card.append(factList([['Network',chain.cluster],['Observed',formatDate(chain.observedAt)],['Market address',market.address],['Authority',market.authority],['Market deadline',formatDate(market.endTs)],['Program',chain.programId]]));
+  return card;
+}
+function ruleCard(report) {
+  const reference=isReference(report);
+  const card=section(reference?'Coinbase reference method':'Settlement rule');
+  card.append(el('p','detail-note standalone', report.rule.description || report.rule.name));
+  if(reference) {
+    const prices=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:6});
+    const price=x=>Number.isFinite(x)?prices.format(x):'Unavailable';
+    const observations=(report.evidence || []).filter(s=>s.venue==='Coinbase SOL-USD spot');
+    if(observations.length) {
+      const region=el('div','table-region');
+      const table=el('table','reference-table');
+      const cap=el('caption','','SOL-USD spot · inclusive threshold '+price(report.rule.threshold));
+      const head=el('thead'); const labels=el('tr');
+      for(const name of ['Endpoint','Prior close','Minute low','Minute high']) {
+        const th=el('th','',name);th.scope='col';labels.append(th);
+      }
+      head.append(labels);
+      const body=el('tbody');
+      for(const source of observations) {
+        const tr=el('tr');const th=el('th','',source.name || source.source);th.scope='row';tr.append(th);
+        tr.append(el('td','',price(source.previous?.close)),el('td','',price(source.candle?.low)),el('td','',price(source.candle?.high)));
+        body.append(tr);
+      }
+      table.append(cap,head,body);region.append(table);card.append(region);
+    }
+    card.append(el('p','reference-note','Exchange and Advanced Trade report prices from one venue. The previous close and the named minute’s traded range constrain the reference outcome.'));
+  }
+  if(report.rule.name && !reference) card.append(el('p','rule-line',report.rule.name));
+  card.append(factList([['Confirmation policy',report.rule.requiredConfirmations != null?report.rule.requiredConfirmations+' Bitcoin blocks':null],['Evidence observed',formatDate(report.evidenceCheckedAt)]]));
+  return card;
+}
+let settlementArchive;
+async function addSettlementProof(report, anchor) {
+  // Historical receipts are additional evidence, separate from a fresh audit.
+  // Show them only when their identity and outcome agree with this live record.
+  if (!report.market.resolved || !report.actual) return;
+  try {
+    settlementArchive ??= request('/evidence/settlement-transaction.json');
+    const archive=await settlementArchive;
+    if (state.report!==report || !anchor.isConnected || archive.cluster!=='devnet' ||
+      archive.genesisHash!==report.chain.genesisHash || archive.commitment!=='finalized') return;
+    const entry=archive.cases?.map(c=>c.proof).find(proof=>proof &&
+      proof.market===report.market.address && proof.authority===report.market.authority &&
+      proof.programId===report.chain.programId && proof.winningSide===report.actual &&
+      proof.instruction==='resolve_market' && Number.isSafeInteger(proof.slot) && proof.slot<=report.chain.slot &&
+      typeof proof.signature==='string' && /^[1-9A-HJ-NP-Za-km-z]{64,88}$/.test(proof.signature));
+    if(!entry) return;
+    const node=section('Settlement transaction');
+    const detail=el('p','detail-note standalone',
+      'The pm-AMM resolve_market instruction recorded '+entry.winningSide+' at slot '+entry.slot.toLocaleString('en-US')+'.');
+    const row=el('div','report-foot');
+    row.append(el('span','chain-meta',formatDate(entry.blockTime)),
+      link('Open finalized transaction','https://explorer.solana.com/tx/'+entry.signature+'?cluster=devnet'));
+    node.append(detail,row);anchor.replaceChildren(node);
+  } catch {
+    // An unavailable optional archive has no bearing on the report verdict.
+    settlementArchive=null;
+  }
+}
+function renderReport(report,warning) {
+  state.report=report;
+  const pieces=[];
+  if(captureMode(report.mode) || warning) pieces.push(el('p','mode-note',[captureMode(report.mode)?'Captured audit · '+(formatDate(report.chain.observedAt)||'observation time unavailable')+'.':'',warning||''].filter(Boolean).join(' ')));
+  pieces.push(headline(report),conclusion(report));
+  if(report.rule) pieces.push(ruleCard(report));
+  pieces.push(checksCard(report));
+  const grid=el('div','metadata-grid');grid.append(evidenceCard(report),provenanceCard(report));pieces.push(grid);
+  const proof=el('div','proof-mount');pieces.push(proof);
+  const receipt=el('details','panel raw');receipt.append(el('summary','','Audit receipt'));
+  receipt.append(factList([['Schema',report.schema],['SHA-256',report.digest]]));
+  receipt.append(el('pre','',JSON.stringify(report,null,2)));pieces.push(receipt,guide());
+  panel.replaceChildren(...pieces);panel.setAttribute('aria-busy','false');
+  addSettlementProof(report,proof);
+  drawFingerprint(report.market.address,'Market address visualization · '+shortKey(report.market.address));
+  mark('Loaded audit. '+(report.verdict.label || ''));
+}
+async function choose(address,mode='push',force=false) {
+  if(state.selected===address && state.report && !force) return;
+  const id=++state.reportRequest;
+  reportController?.abort(); reportController=new AbortController();
+  state.selected=address;state.report=null;
+  setAddress(address,mode);renderRegistry();
+  panel.setAttribute('aria-busy','true');
+  if(!address || !publicKey.test(address)) {
+    panel.setAttribute('aria-busy','false');
+    panel.replaceChildren(box('Invalid market address','Use a base58 Solana account address or select a market from the registry.'),guide());
+    return;
+  }
+  panel.replaceChildren(box('Reading market account','Retrieving the pm-AMM account and its settlement evidence…'));
+  try {
+    const viewMode = new URL(location.href).searchParams.get('mode');
+    const query = new URLSearchParams({market:address});
+    if (viewMode==='captured' || viewMode==='live') query.set('mode',viewMode);
+    const data=await request('/api/audit?'+query,reportController.signal);
+    if(id!==state.reportRequest) return;
+    const report=data.report || data;
+    if(report?.market?.address!==address || !report.chain || !report.verdict) throw new Error('The receipt does not identify the requested market.');
+    renderReport(report,data.report?data.warning:null);
+  } catch(error) {
+    if(id!==state.reportRequest || error.name==='AbortError') return;
+    panel.setAttribute('aria-busy','false');
+    panel.replaceChildren(box('Audit unavailable',error.message,() => choose(address,'replace',true)),guide());
+    drawFingerprint(program,'pm-AMM program visualization');
+    mark('Audit unavailable');
+  }
+}
+function download() {
+  if(!state.report) return;
+  const blob=new Blob([JSON.stringify(state.report,null,2)+'\n'],{type:'application/json'});
+  const url=URL.createObjectURL(blob);const a=el('a');a.href=url;
+  a.download='xcapital-'+state.report.market.address+'.json';document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);mark('JSON audit exported.');
+}
+async function share(event) {
+  const node=event.currentTarget;
+  const url=new URL(location.href);
+  if(state.report?.mode==='captured') url.searchParams.set('mode','captured');
+  try {
+    await navigator.clipboard.writeText(url.href);
+    node.textContent='Copied';mark('Market link copied.');
+    setTimeout(()=>{if(node.isConnected) node.textContent='Copy link';},1500);
+  } catch {
+    const field=el('input');field.type='text';field.value=url.href;field.readOnly=true;
+    field.setAttribute('aria-label','Shareable audit URL');
+    node.replaceWith(field);field.focus();field.select();mark('Shareable URL selected.');
+  }
+}
+$('refresh').addEventListener('click',()=>loadRegistry(true));
+$('more').addEventListener('click',()=>{state.pageSize+=35;renderRegistry();});
+search.addEventListener('input',()=>{state.pageSize=35;renderRegistry();});
+search.addEventListener('keydown',event=>{if(event.key==='Enter' && publicKey.test(search.value.trim())) choose(search.value.trim(),'push');});
+filter.addEventListener('change',()=>{state.pageSize=35;renderRegistry();});
+window.addEventListener('popstate',()=>{const addr=getAddress() || state.markets[0]?.address;if(addr)choose(addr,'replace',true);});
+const dialog=$('method');
+document.querySelectorAll('[data-method]').forEach(button=>button.addEventListener('click',()=>dialog.showModal()));
+$('close-method').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',e=>{if(e.target===dialog) dialog.close();});
+drawFingerprint(program,'pm-AMM program visualization');
+renderRegistry();
+loadRegistry();

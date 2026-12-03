@@ -1,0 +1,35 @@
+import {createServer} from 'node:http';
+import {readFile,readdir} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {resolve,extname,sep} from 'node:path';
+import {readPublicAssets} from './public-source.mjs';
+import {createApi} from '../src/api.js';
+import {createHandler,contentType} from '../src/http.js';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const publicDir=resolve(root,'public');
+const reports=await readdir(resolve(publicDir,'evidence'));
+const captures={};
+for(const name of reports.filter(n=>/^report-[\w-]+\.json$/.test(n))){
+  const r=JSON.parse(await readFile(resolve(publicDir,'evidence',name),'utf8')); captures[r.market.address]=r;
+}
+const staticFiles=new Map();
+for await(const {route,data} of readPublicAssets(root)) staticFiles.set(route,data);
+const api=createApi({captures,rpcUrl:process.env.SOLANA_DEVNET_RPC_URL});
+const handle=createHandler({api, readAsset:async name=>{
+  if(staticFiles.has(name)) return {body:staticFiles.get(name),type:contentType(name)};
+  if(!name.startsWith('/source.git/') && name!=='/xcapital-market-integrity.zip')return null;
+  const dir=resolve(root,'dist','download');
+  const path=resolve(dir,'.'+name);
+  if(!path.startsWith(dir+sep)) return null;
+  try {return {body:await readFile(path), type:contentType(name)};} catch {return null;}
+}});
+const arg = name => { const i=process.argv.indexOf(name); return i<0 ? undefined : process.argv[i+1]; };
+const port=Number(arg('--port') ?? process.env.PORT ?? 3000);
+const host=arg('--host') ?? '0.0.0.0';
+createServer(async(req,res)=>{
+  try {
+    const request=new Request(new URL(req.url,'http://localhost'),{method:req.method});
+    const response=await handle(request);res.writeHead(response.status,Object.fromEntries(response.headers));
+    res.end(Buffer.from(await response.arrayBuffer()));
+  } catch {res.writeHead(500);res.end('Request failed');}
+}).listen(port,host,()=>console.log(`XCapital Market Integrity listening on ${port}`));

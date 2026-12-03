@@ -1,0 +1,263 @@
+{
+  "schema": "xcapital.integrity/1",
+  "mode": "captured",
+  "market": {
+    "address": "EhWN1Q3RqHmMG2sWtJYFUTPckbs8Xx6nMQpQEcfVWyTw",
+    "name": "Will SOL be >= $100 on Coinbase at 10:47 UTC, 2 Dec 2026?",
+    "marketId": "261868175642133",
+    "authority": "Fb5wScKZAejJq25W6miCmfwg1cfhgnRyrtBYiw5s97bW",
+    "group": null,
+    "startTs": 1796207859,
+    "endTs": 1796208420,
+    "resolved": true,
+    "side": "NO",
+    "status": "Resolved",
+    "bound": false,
+    "reference": true
+  },
+  "chain": {
+    "cluster": "devnet",
+    "commitment": "finalized",
+    "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+    "slot": 528809293,
+    "observedAt": "2026-12-02T22:08:24.209Z",
+    "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
+    "collateralMint": "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ",
+    "vaultAddress": "7Xke8wWy11w85rE8hrwLY3CUuCPKg5wMd9SaDtN4NFyd",
+    "vaultBalanceRaw": "18776311"
+  },
+  "raw": {
+    "address": "EhWN1Q3RqHmMG2sWtJYFUTPckbs8Xx6nMQpQEcfVWyTw",
+    "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+    "keys": [
+      "EhWN1Q3RqHmMG2sWtJYFUTPckbs8Xx6nMQpQEcfVWyTw",
+      "7Xke8wWy11w85rE8hrwLY3CUuCPKg5wMd9SaDtN4NFyd",
+      "FCEH7TCZrxmudgsn4ACWDpmGzoVfjf3wKX28G6oCn5aR",
+      "41rou52Fv9m6zhwoqN5BJQB7u4cumQkG4VvVUbr7zFwY"
+    ],
+    "accounts": {
+      "context": {
+        "apiVersion": "4.5.0-rc.1",
+        "slot": 528809293
+      },
+      "value": [
+        {
+          "data": [
+            "277VNwDjxprYvvLY/xiUAryQWoSRinm9NrFsH1BVWW63WkbEfG4CiRVOlu8q7gAAJT9fnCWGmj5XTTzCQISc02i1qqi5w/e8E4Qvh8D7MZbS5ATj5RDkEVpsxPvaEMshzqLQnTPCJLKuzuF8sEgNWizLYShcQj5eTpJpisePyOHFi4dHepqZmBsd1P+0HK87YQbj202ntdNH4dUTSeCNPt7vNok5Fxx8bIkoWAyJPyTz9A9rAAAAACT3D2sAAAAA/J07mx2S9ksgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJPcPawAAAAARQ5ukThABAAAAAAAAAAAAo3X1NlbwAAAAAAAAAAAAAI+dRAEAAAAA9oAeAQAAAAAAAAAAAAAALTEBAAAAAAAAAQL/V2lsbCBTT0wgYmUgPj0gJDEwMCBvbiBDb2luYmFzZSBhdCAxMDo0NyBVVEMsIDIgRGVjIDIwMjY/AAAAAAAAAIgTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "base64"
+          ],
+          "executable": false,
+          "lamports": 1470325,
+          "owner": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
+          "rentEpoch": 18446744073709552000,
+          "space": 443
+        },
+        {
+          "data": [
+            "JT9fnCWGmj5XTTzCQISc02i1qqi5w/e8E4Qvh8D7MZbLiFzCEveiit7cnNxuDSdipIGFVr6sYM0cyXfIPfNsQveAHgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "base64"
+          ],
+          "executable": false,
+          "lamports": 754475,
+          "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "rentEpoch": 18446744073709552000,
+          "space": 165
+        },
+        {
+          "data": [
+            "AQAAAMuIXMIS96KK3tyc3G4NJ2KkgYVWvqxgzRzJd8g982xCAAAAAAAAAAAGAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+            "base64"
+          ],
+          "executable": false,
+          "lamports": 540750,
+          "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "rentEpoch": 18446744073709552000,
+          "space": 82
+        },
+        {
+          "data": [
+            "AQAAAMuIXMIS96KK3tyc3G4NJ2KkgYVWvqxgzRzJd8g982xCAAAAAAAAAAAGAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+            "base64"
+          ],
+          "executable": false,
+          "lamports": 540750,
+          "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "rentEpoch": 18446744073709552000,
+          "space": 82
+        }
+      ]
+    }
+  },
+  "rule": {
+    "kind": "coinbase-minute-range",
+    "name": "Will SOL be >= $100 on Coinbase at 10:47 UTC, 2 Dec 2026?",
+    "product": "SOL-USD",
+    "threshold": 100,
+    "timestamp": 1796208420,
+    "minuteUTC": "2026-12-02T10:47:00.000Z",
+    "description": "Corroboration using Coinbase SOL-USD spot trades at 2026-12-02T10:47:00.000Z. Compare the previous minute’s final trade and the entire named minute’s traded range against the inclusive $100 threshold."
+  },
+  "ruleStatus": "corroborated",
+  "expected": "NO",
+  "actual": "NO",
+  "evidenceCheckedAt": "2026-12-02T22:08:24.411Z",
+  "verdict": {
+    "status": "corroborated",
+    "label": "Settlement corroborated",
+    "severity": "pass",
+    "detail": "The whole Coinbase SOL-USD spot range and the previous close support the recorded outcome. Both APIs report data from this one venue."
+  },
+  "checks": [
+    {
+      "id": "devnet",
+      "label": "Devnet identity",
+      "status": "pass",
+      "detail": "Genesis EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG. All four accounts share finalized slot 528809293."
+    },
+    {
+      "id": "market-owner",
+      "label": "Program and layout",
+      "status": "pass",
+      "detail": "pm-AMM owner, Market discriminator and 443-byte layout verified."
+    },
+    {
+      "id": "market-pda",
+      "label": "Market address",
+      "status": "pass",
+      "detail": "Derived canonical market PDA EhWN1Q3RqHmMG2sWtJYFUTPckbs8Xx6nMQpQEcfVWyTw from ID 261868175642133 with bump 255."
+    },
+    {
+      "id": "mint-identity",
+      "label": "Collateral mint",
+      "status": "pass",
+      "detail": "Market collateral is 3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ. Supported devnet mUSDC is 3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ."
+    },
+    {
+      "id": "vault-link",
+      "label": "Vault identity and custody",
+      "status": "pass",
+      "detail": "Derived vault 7Xke8wWy11w85rE8hrwLY3CUuCPKg5wMd9SaDtN4NFyd. SPL state 1, mint 3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ, token authority EhWN1Q3RqHmMG2sWtJYFUTPckbs8Xx6nMQpQEcfVWyTw."
+    },
+    {
+      "id": "outcome-mints",
+      "label": "Outcome tokens",
+      "status": "pass",
+      "detail": "Checked YES/NO mint PDAs, SPL ownership, six decimals, initialization and mint authority at slot 528809293."
+    },
+    {
+      "id": "side-consistency",
+      "label": "Resolution fields",
+      "status": "pass",
+      "detail": "On-chain resolved flag true, winning side 2 (0 undecided, 1 YES, 2 NO)."
+    },
+    {
+      "id": "vault-funding",
+      "label": "Collateral balance",
+      "status": "pass",
+      "detail": "18.776311 devnet mUSDC at the account-read slot. This balance alone does not establish solvency."
+    },
+    {
+      "id": "expiry",
+      "label": "Settlement window",
+      "status": "pass",
+      "detail": "Market deadline 2026-12-02T10:47:00.000Z. The on-chain state is resolved."
+    },
+    {
+      "id": "rule-binding",
+      "label": "Venue and observation window",
+      "status": "pass",
+      "detail": "Corroboration using Coinbase SOL-USD spot trades at 2026-12-02T10:47:00.000Z. Compare the previous minute’s final trade and the entire named minute’s traded range against the inclusive $100 threshold."
+    },
+    {
+      "id": "resolution",
+      "label": "Venue corroboration",
+      "status": "pass",
+      "detail": "The whole Coinbase SOL-USD spot range and the previous close support the recorded outcome. Both APIs report data from this one venue."
+    },
+    {
+      "id": "resolution-timing",
+      "label": "Resolution timing",
+      "status": "warn",
+      "detail": "The authority settled before the full reference minute closed. The full-minute comparison is retrospective."
+    }
+  ],
+  "evidence": [
+    {
+      "source": "Solana Explorer",
+      "url": "https://explorer.solana.com/address/EhWN1Q3RqHmMG2sWtJYFUTPckbs8Xx6nMQpQEcfVWyTw?cluster=devnet",
+      "detail": "pm-AMM account at finalized slot 528809293"
+    },
+    {
+      "source": "Collateral vault",
+      "url": "https://explorer.solana.com/address/7Xke8wWy11w85rE8hrwLY3CUuCPKg5wMd9SaDtN4NFyd?cluster=devnet",
+      "detail": "Devnet SPL token account"
+    },
+    {
+      "source": "Settlement transaction",
+      "url": "https://explorer.solana.com/tx/CeQ5hr2QH5DYaBHnt8MhBEpdNdLfs1sBDhtkUz3K3eKvmB8hQgMmnwLmdVHNiqCLQTk4Ke5U9EttejCspyCWepu?cluster=devnet",
+      "detail": "Finalized resolve_market at slot 528639416 · 2026-12-02T10:47:41.000Z",
+      "signature": "CeQ5hr2QH5DYaBHnt8MhBEpdNdLfs1sBDhtkUz3K3eKvmB8hQgMmnwLmdVHNiqCLQTk4Ke5U9EttejCspyCWepu",
+      "slot": 528639416,
+      "blockTime": 1796208461
+    },
+    {
+      "source": "Coinbase Exchange",
+      "url": "https://api.exchange.coinbase.com/products/SOL-USD/candles?start=1796208360&end=1796208480&granularity=60",
+      "detail": "SOL-USD spot traded $72.20–$72.23 in the named UTC minute; previous close $72.23.",
+      "name": "Coinbase Exchange",
+      "venue": "Coinbase SOL-USD spot",
+      "links": {
+        "data": "https://api.exchange.coinbase.com/products/SOL-USD/candles?start=1796208360&end=1796208480&granularity=60",
+        "product": "https://exchange.coinbase.com/trade/SOL-USD",
+        "documentation": "https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles"
+      },
+      "previous": {
+        "timestamp": 1796208360,
+        "low": 72.22,
+        "high": 72.25,
+        "open": 72.22,
+        "close": 72.23,
+        "volume": 166.97948191
+      },
+      "candle": {
+        "timestamp": 1796208420,
+        "low": 72.2,
+        "high": 72.23,
+        "open": 72.22,
+        "close": 72.2,
+        "volume": 342.58794204
+      },
+      "error": null
+    },
+    {
+      "source": "Coinbase Advanced Trade",
+      "url": "https://api.coinbase.com/api/v3/brokerage/market/products/SOL-USD/candles?start=1796208360&end=1796208480&granularity=ONE_MINUTE",
+      "detail": "SOL-USD spot traded $72.20–$72.23 in the named UTC minute; previous close $72.23.",
+      "name": "Coinbase Advanced Trade",
+      "venue": "Coinbase SOL-USD spot",
+      "links": {
+        "data": "https://api.coinbase.com/api/v3/brokerage/market/products/SOL-USD/candles?start=1796208360&end=1796208480&granularity=ONE_MINUTE",
+        "product": "https://exchange.coinbase.com/trade/SOL-USD",
+        "documentation": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/public/get-public-product-candles"
+      },
+      "previous": {
+        "timestamp": 1796208360,
+        "low": 72.22,
+        "high": 72.25,
+        "open": 72.22,
+        "close": 72.23,
+        "volume": 166.97948191
+      },
+      "candle": {
+        "timestamp": 1796208420,
+        "low": 72.2,
+        "high": 72.23,
+        "open": 72.22,
+        "close": 72.2,
+        "volume": 342.58794204
+      },
+      "error": null
+    }
+  ],
+  "digest": "4161839c32300780c98ac4ba7c6b6d0286ca52ff833215ccff49f27d3a77a135"
+}

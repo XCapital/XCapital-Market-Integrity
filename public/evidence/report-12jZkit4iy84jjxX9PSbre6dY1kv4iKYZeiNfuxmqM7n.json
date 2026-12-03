@@ -1,0 +1,177 @@
+{
+  "schema": "xcapital.integrity/1",
+  "mode": "captured",
+  "market": {
+    "address": "12jZkit4iy84jjxX9PSbre6dY1kv4iKYZeiNfuxmqM7n",
+    "name": "SOL up or down? 15m round",
+    "marketId": "117266344367793",
+    "authority": "AdCJpAaqNjydznfZHbH1vYemQghodvtQk8wW71dk1Evd",
+    "group": null,
+    "startTs": 1796210727,
+    "endTs": 1796211627,
+    "resolved": true,
+    "side": "NO",
+    "status": "Resolved",
+    "bound": false,
+    "reference": false
+  },
+  "chain": {
+    "cluster": "devnet",
+    "commitment": "finalized",
+    "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+    "slot": 528808981,
+    "observedAt": "2026-12-02T22:07:09.046Z",
+    "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
+    "collateralMint": "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ",
+    "vaultAddress": "At1QET492BoMvM39E9VjjCuMy47cPHYP36ut589cFUZ2",
+    "vaultBalanceRaw": "50000000"
+  },
+  "raw": {
+    "address": "12jZkit4iy84jjxX9PSbre6dY1kv4iKYZeiNfuxmqM7n",
+    "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+    "keys": [
+      "12jZkit4iy84jjxX9PSbre6dY1kv4iKYZeiNfuxmqM7n",
+      "At1QET492BoMvM39E9VjjCuMy47cPHYP36ut589cFUZ2",
+      "9E8oBH73DkgKDKhgMHQk99Gbu6d1zB31JYR8oNt6Kn3j",
+      "55FiB2B5ej6F7bPupRsfc2Y6NEUjaJMXuK57oej9AQr9"
+    ],
+    "accounts": {
+      "context": {
+        "apiVersion": "4.5.0-rc.1",
+        "slot": 528808981
+      },
+      "value": [
+        {
+          "data": [
+            "277VNwDjxpqO/uBgUqh0BOM6mvxB1K9cw1E62IDNwlmMxRo2NFkPKrHWzDKnagAAJT9fnCWGmj5XTTzCQISc02i1qqi5w/e8E4Qvh8D7MZZ6OtxvT5XzqMozzZrBxa9IZMP55xu48e4lmulUUSdYMjyFtBVXbLO/vr24RAxkWRVMUtZXGTQxv6lKVJpZOtnGkspBqi4jU1pZuU9vMYpe6nIiq4DXO+qvM+GZ7a4BQy0nABBrAAAAAKsDEGsAAAAAqakHStTIMb8/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAqwMQawAAAAC9gfL///8AAAAAAAAAAAAA////////AAAAAAAAAAAAAH/w+gIAAAAAf/D6AgAAAAAAAAAAAACA8PoCAAAAAAAAAQL/U09MIHVwIG9yIGRvd24/IDE1bSByb3VuZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIgTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "base64"
+          ],
+          "executable": false,
+          "lamports": 1470325,
+          "owner": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
+          "rentEpoch": 18446744073709552000,
+          "space": 443
+        },
+        {
+          "data": [
+            "JT9fnCWGmj5XTTzCQISc02i1qqi5w/e8E4Qvh8D7MZYAcbV5/uf0osQF1Gg2QBLStpg3tF8QJ2kpg9Ny7iiq+YDw+gIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "base64"
+          ],
+          "executable": false,
+          "lamports": 754475,
+          "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "rentEpoch": 18446744073709552000,
+          "space": 165
+        },
+        {
+          "data": [
+            "AQAAAABxtXn+5/SixAXUaDZAEtK2mDe0XxAnaSmD03LuKKr5AAAAAAAAAAAGAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+            "base64"
+          ],
+          "executable": false,
+          "lamports": 540750,
+          "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "rentEpoch": 18446744073709552000,
+          "space": 82
+        },
+        {
+          "data": [
+            "AQAAAABxtXn+5/SixAXUaDZAEtK2mDe0XxAnaSmD03LuKKr5AAAAAAAAAAAGAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+            "base64"
+          ],
+          "executable": false,
+          "lamports": 540750,
+          "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "rentEpoch": 18446744073709552000,
+          "space": 82
+        }
+      ]
+    }
+  },
+  "rule": null,
+  "ruleStatus": "unbound",
+  "expected": null,
+  "actual": "NO",
+  "evidenceCheckedAt": "2026-12-02T22:07:09.046Z",
+  "verdict": {
+    "status": "unbound",
+    "label": "No bound outcome rule",
+    "severity": "unknown",
+    "detail": "The on-chain name has no exact XCI1 Bitcoin rule."
+  },
+  "checks": [
+    {
+      "id": "devnet",
+      "label": "Devnet identity",
+      "status": "pass",
+      "detail": "Genesis EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG. All four accounts share finalized slot 528808981."
+    },
+    {
+      "id": "market-owner",
+      "label": "Program and layout",
+      "status": "pass",
+      "detail": "pm-AMM owner, Market discriminator and 443-byte layout verified."
+    },
+    {
+      "id": "market-pda",
+      "label": "Market address",
+      "status": "pass",
+      "detail": "Derived canonical market PDA 12jZkit4iy84jjxX9PSbre6dY1kv4iKYZeiNfuxmqM7n from ID 117266344367793 with bump 255."
+    },
+    {
+      "id": "mint-identity",
+      "label": "Collateral mint",
+      "status": "pass",
+      "detail": "Market collateral is 3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ. Supported devnet mUSDC is 3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ."
+    },
+    {
+      "id": "vault-link",
+      "label": "Vault identity and custody",
+      "status": "pass",
+      "detail": "Derived vault At1QET492BoMvM39E9VjjCuMy47cPHYP36ut589cFUZ2. SPL state 1, mint 3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ, token authority 12jZkit4iy84jjxX9PSbre6dY1kv4iKYZeiNfuxmqM7n."
+    },
+    {
+      "id": "outcome-mints",
+      "label": "Outcome tokens",
+      "status": "pass",
+      "detail": "Checked YES/NO mint PDAs, SPL ownership, six decimals, initialization and mint authority at slot 528808981."
+    },
+    {
+      "id": "side-consistency",
+      "label": "Resolution fields",
+      "status": "pass",
+      "detail": "On-chain resolved flag true, winning side 2 (0 undecided, 1 YES, 2 NO)."
+    },
+    {
+      "id": "vault-funding",
+      "label": "Collateral balance",
+      "status": "pass",
+      "detail": "50 devnet mUSDC at the account-read slot. This balance alone does not establish solvency."
+    },
+    {
+      "id": "expiry",
+      "label": "Settlement window",
+      "status": "pass",
+      "detail": "Market deadline 2026-12-02T11:40:27.000Z. The on-chain state is resolved."
+    },
+    {
+      "id": "rule-binding",
+      "label": "Settlement rule",
+      "status": "unknown",
+      "detail": "The on-chain question has no supported independent outcome check."
+    }
+  ],
+  "evidence": [
+    {
+      "source": "Solana Explorer",
+      "url": "https://explorer.solana.com/address/12jZkit4iy84jjxX9PSbre6dY1kv4iKYZeiNfuxmqM7n?cluster=devnet",
+      "detail": "pm-AMM account at finalized slot 528808981"
+    },
+    {
+      "source": "Collateral vault",
+      "url": "https://explorer.solana.com/address/At1QET492BoMvM39E9VjjCuMy47cPHYP36ut589cFUZ2?cluster=devnet",
+      "detail": "Devnet SPL token account"
+    }
+  ],
+  "digest": "a23287ba1a76b6d7da25c97d3bd47665b3a22a981045a653558914e57cec32ad"
+}

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.work/
+.env*
+*.pem
+*-keypair.json
+.DS_Store

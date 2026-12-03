@@ -1,0 +1,410 @@
+{
+  "schema": "xcapital.devnet-settlements/1",
+  "cluster": "devnet",
+  "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+  "commitment": "finalized",
+  "observedAt": "2026-12-02T22:07:37.143Z",
+  "rpc": "https://api.devnet.solana.com",
+  "cases": [
+    {
+      "proof": {
+        "market": "EhWN1Q3RqHmMG2sWtJYFUTPckbs8Xx6nMQpQEcfVWyTw",
+        "name": "Will SOL be >= $100 on Coinbase at 10:47 UTC, 2 Dec 2026?",
+        "authority": "Fb5wScKZAejJq25W6miCmfwg1cfhgnRyrtBYiw5s97bW",
+        "marketId": "261868175642133",
+        "signature": "CeQ5hr2QH5DYaBHnt8MhBEpdNdLfs1sBDhtkUz3K3eKvmB8hQgMmnwLmdVHNiqCLQTk4Ke5U9EttejCspyCWepu",
+        "slot": 528639416,
+        "blockTime": 1796208461,
+        "accountSlot": 528809099,
+        "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
+        "instruction": "resolve_market",
+        "outerInstructionIndex": 1,
+        "stackHeight": 2,
+        "dataBase58": "2yVtthFc6zZNg",
+        "winningSide": "NO",
+        "finalAccountSide": 2,
+        "explorer": "https://explorer.solana.com/tx/CeQ5hr2QH5DYaBHnt8MhBEpdNdLfs1sBDhtkUz3K3eKvmB8hQgMmnwLmdVHNiqCLQTk4Ke5U9EttejCspyCWepu?cluster=devnet"
+      },
+      "raw": {
+        "transaction": {
+          "blockTime": 1796208461,
+          "meta": {
+            "computeUnitsConsumed": 16465,
+            "costUnits": 18332,
+            "err": null,
+            "fee": 5000,
+            "innerInstructions": [
+              {
+                "index": 1,
+                "instructions": [
+                  {
+                    "accounts": [
+                      6,
+                      1
+                    ],
+                    "data": "2yVtthFc6zZNg",
+                    "programIdIndex": 7,
+                    "stackHeight": 2
+                  }
+                ]
+              }
+            ],
+            "loadedAddresses": {
+              "readonly": [],
+              "writable": []
+            },
+            "logMessages": [
+              "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+              "Program ComputeBudget111111111111111111111111111111 success",
+              "Program DUq696n6cmdxBbsggBAz83792mAwGZ3RAdEY7bj9Ss4i invoke [1]",
+              "Program log: Instruction: ResolveCuratedMarket",
+              "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [2]",
+              "Program log: Instruction: ResolveMarket",
+              "Program log: Market 261868175642133 resolved: winning_side=No",
+              "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 8926 of 392830 compute units",
+              "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y success",
+              "Program DUq696n6cmdxBbsggBAz83792mAwGZ3RAdEY7bj9Ss4i consumed 16315 of 399850 compute units",
+              "Program DUq696n6cmdxBbsggBAz83792mAwGZ3RAdEY7bj9Ss4i success"
+            ],
+            "postBalances": [
+              1831598008,
+              1470325,
+              1521825,
+              795675,
+              1,
+              422300,
+              52205475,
+              1141440
+            ],
+            "postTokenBalances": [],
+            "preBalances": [
+              1831603008,
+              1470325,
+              1521825,
+              795675,
+              1,
+              422300,
+              52205475,
+              1141440
+            ],
+            "preTokenBalances": [],
+            "rewards": [],
+            "status": {
+              "Ok": null
+            }
+          },
+          "slot": 528639416,
+          "transaction": {
+            "message": {
+              "accountKeys": [
+                "DcrXynXFRoyh1g5LHqPWHFGigXPTh2LuHYAm8ehXX29R",
+                "EhWN1Q3RqHmMG2sWtJYFUTPckbs8Xx6nMQpQEcfVWyTw",
+                "2pwebnmi3JPNqNMwuwCe9g5LGx7P2Cb8622eWc7y5bCm",
+                "9MPpzAPHScpzZETAvS2goknoeDKicFtaAf2UrpH1RQm2",
+                "ComputeBudget111111111111111111111111111111",
+                "DUq696n6cmdxBbsggBAz83792mAwGZ3RAdEY7bj9Ss4i",
+                "Fb5wScKZAejJq25W6miCmfwg1cfhgnRyrtBYiw5s97bW",
+                "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y"
+              ],
+              "header": {
+                "numReadonlySignedAccounts": 0,
+                "numReadonlyUnsignedAccounts": 6,
+                "numRequiredSignatures": 1
+              },
+              "instructions": [
+                {
+                  "accounts": [],
+                  "data": "HMypLP",
+                  "programIdIndex": 4,
+                  "stackHeight": 1
+                },
+                {
+                  "accounts": [
+                    0,
+                    2,
+                    3,
+                    6,
+                    7,
+                    1
+                  ],
+                  "data": "2UgG3bAqemB1j",
+                  "programIdIndex": 5,
+                  "stackHeight": 1
+                }
+              ],
+              "recentBlockhash": "HE9wVmw2WBGY19YCqLCyfztMf6VFW73oK6hqPi8MexNE"
+            },
+            "signatures": [
+              "CeQ5hr2QH5DYaBHnt8MhBEpdNdLfs1sBDhtkUz3K3eKvmB8hQgMmnwLmdVHNiqCLQTk4Ke5U9EttejCspyCWepu"
+            ]
+          },
+          "transactionIndex": 8,
+          "version": "legacy"
+        },
+        "wire": "AQoKwkTTDH8wRYCORl6n3zcq/4DZFK5tiv6De4L5o3GcLyqTId11Lb/ZGvA9HSZ4rpRRU5zxRIAX/Zgf9oNDMAYBAAYIu3uUcKHsTJUxKuQ1QUByWuT0GAtO9DAwSILkAsK/61zLiFzCEveiit7cnNxuDSdipIGFVr6sYM0cyXfIPfNsQhsjxqTGALWnI1eZz27lCSIKVui4sWxNN0MKrnINSG2SfBbsK+HzJDpCUsEaly1RwCkTZ/oOkinI+MUpn03f0zUDBkZv5SEXMv/srbpyw5vnvIzlu8X3EmssQ5s6QAAAALltTIbAsGvEB+eJwa2RpJxXbhocU9472taAKWnt27EH2L7y2P8YlAK8kFqEkYp5vTaxbB9QVVlut1pGxHxuAonmC9imYcd7z6er05zpPe01OSQJ2N5ncP9eIhSw5pqEwvEZpjy7lPxxgJnA0h7eOAcS3A/S5FuWVTfXk/6BVCczAgQABQKAGgYABQYAAgMGBwEJdA1CwLxXez0C",
+        "account": {
+          "address": "EhWN1Q3RqHmMG2sWtJYFUTPckbs8Xx6nMQpQEcfVWyTw",
+          "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+          "keys": [
+            "EhWN1Q3RqHmMG2sWtJYFUTPckbs8Xx6nMQpQEcfVWyTw",
+            "7Xke8wWy11w85rE8hrwLY3CUuCPKg5wMd9SaDtN4NFyd",
+            "FCEH7TCZrxmudgsn4ACWDpmGzoVfjf3wKX28G6oCn5aR",
+            "41rou52Fv9m6zhwoqN5BJQB7u4cumQkG4VvVUbr7zFwY"
+          ],
+          "accounts": {
+            "context": {
+              "apiVersion": "4.5.0-rc.1",
+              "slot": 528809099
+            },
+            "value": [
+              {
+                "data": [
+                  "277VNwDjxprYvvLY/xiUAryQWoSRinm9NrFsH1BVWW63WkbEfG4CiRVOlu8q7gAAJT9fnCWGmj5XTTzCQISc02i1qqi5w/e8E4Qvh8D7MZbS5ATj5RDkEVpsxPvaEMshzqLQnTPCJLKuzuF8sEgNWizLYShcQj5eTpJpisePyOHFi4dHepqZmBsd1P+0HK87YQbj202ntdNH4dUTSeCNPt7vNok5Fxx8bIkoWAyJPyTz9A9rAAAAACT3D2sAAAAA/J07mx2S9ksgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJPcPawAAAAARQ5ukThABAAAAAAAAAAAAo3X1NlbwAAAAAAAAAAAAAI+dRAEAAAAA9oAeAQAAAAAAAAAAAAAALTEBAAAAAAAAAQL/V2lsbCBTT0wgYmUgPj0gJDEwMCBvbiBDb2luYmFzZSBhdCAxMDo0NyBVVEMsIDIgRGVjIDIwMjY/AAAAAAAAAIgTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+                  "base64"
+                ],
+                "executable": false,
+                "lamports": 1470325,
+                "owner": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
+                "rentEpoch": 18446744073709552000,
+                "space": 443
+              },
+              {
+                "data": [
+                  "JT9fnCWGmj5XTTzCQISc02i1qqi5w/e8E4Qvh8D7MZbLiFzCEveiit7cnNxuDSdipIGFVr6sYM0cyXfIPfNsQveAHgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                  "base64"
+                ],
+                "executable": false,
+                "lamports": 754475,
+                "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+                "rentEpoch": 18446744073709552000,
+                "space": 165
+              },
+              {
+                "data": [
+                  "AQAAAMuIXMIS96KK3tyc3G4NJ2KkgYVWvqxgzRzJd8g982xCAAAAAAAAAAAGAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+                  "base64"
+                ],
+                "executable": false,
+                "lamports": 540750,
+                "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+                "rentEpoch": 18446744073709552000,
+                "space": 82
+              },
+              {
+                "data": [
+                  "AQAAAMuIXMIS96KK3tyc3G4NJ2KkgYVWvqxgzRzJd8g982xCAAAAAAAAAAAGAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+                  "base64"
+                ],
+                "executable": false,
+                "lamports": 540750,
+                "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+                "rentEpoch": 18446744073709552000,
+                "space": 82
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "proof": {
+        "market": "8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ",
+        "name": "Will SOL be >= $72.30 on Coinbase at 10:35 UTC, 2 Dec 2026?",
+        "authority": "Fb5wScKZAejJq25W6miCmfwg1cfhgnRyrtBYiw5s97bW",
+        "marketId": "3972697516781",
+        "signature": "67QqAKGEuEpdvSEky2zgbDm6kokoPsHyCEdL9W8fWQ37B3eHBSujoxR9um2nh7a2ntd9fU6BhcS26HDjiQU3F6Di",
+        "slot": 528636438,
+        "blockTime": 1796207741,
+        "accountSlot": 528809099,
+        "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
+        "instruction": "resolve_market",
+        "outerInstructionIndex": 1,
+        "stackHeight": 2,
+        "dataBase58": "2yVtthFc6zZNg",
+        "winningSide": "NO",
+        "finalAccountSide": 2,
+        "explorer": "https://explorer.solana.com/tx/67QqAKGEuEpdvSEky2zgbDm6kokoPsHyCEdL9W8fWQ37B3eHBSujoxR9um2nh7a2ntd9fU6BhcS26HDjiQU3F6Di?cluster=devnet"
+      },
+      "raw": {
+        "transaction": {
+          "blockTime": 1796207741,
+          "meta": {
+            "computeUnitsConsumed": 16447,
+            "costUnits": 18314,
+            "err": null,
+            "fee": 5000,
+            "innerInstructions": [
+              {
+                "index": 1,
+                "instructions": [
+                  {
+                    "accounts": [
+                      6,
+                      1
+                    ],
+                    "data": "2yVtthFc6zZNg",
+                    "programIdIndex": 7,
+                    "stackHeight": 2
+                  }
+                ]
+              }
+            ],
+            "loadedAddresses": {
+              "readonly": [],
+              "writable": []
+            },
+            "logMessages": [
+              "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+              "Program ComputeBudget111111111111111111111111111111 success",
+              "Program DUq696n6cmdxBbsggBAz83792mAwGZ3RAdEY7bj9Ss4i invoke [1]",
+              "Program log: Instruction: ResolveCuratedMarket",
+              "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [2]",
+              "Program log: Instruction: ResolveMarket",
+              "Program log: Market 3972697516781 resolved: winning_side=No",
+              "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 8908 of 392830 compute units",
+              "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y success",
+              "Program DUq696n6cmdxBbsggBAz83792mAwGZ3RAdEY7bj9Ss4i consumed 16297 of 399850 compute units",
+              "Program DUq696n6cmdxBbsggBAz83792mAwGZ3RAdEY7bj9Ss4i success"
+            ],
+            "postBalances": [
+              1860203208,
+              1470325,
+              1521825,
+              795675,
+              1,
+              422300,
+              52205475,
+              1141440
+            ],
+            "postTokenBalances": [],
+            "preBalances": [
+              1860208208,
+              1470325,
+              1521825,
+              795675,
+              1,
+              422300,
+              52205475,
+              1141440
+            ],
+            "preTokenBalances": [],
+            "rewards": [],
+            "status": {
+              "Ok": null
+            }
+          },
+          "slot": 528636438,
+          "transaction": {
+            "message": {
+              "accountKeys": [
+                "DcrXynXFRoyh1g5LHqPWHFGigXPTh2LuHYAm8ehXX29R",
+                "8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ",
+                "2pwebnmi3JPNqNMwuwCe9g5LGx7P2Cb8622eWc7y5bCm",
+                "8XZJkAPeknV4gorAvvvV3QVTRVWNyS9qJXJqgdohGD1e",
+                "ComputeBudget111111111111111111111111111111",
+                "DUq696n6cmdxBbsggBAz83792mAwGZ3RAdEY7bj9Ss4i",
+                "Fb5wScKZAejJq25W6miCmfwg1cfhgnRyrtBYiw5s97bW",
+                "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y"
+              ],
+              "header": {
+                "numReadonlySignedAccounts": 0,
+                "numReadonlyUnsignedAccounts": 6,
+                "numRequiredSignatures": 1
+              },
+              "instructions": [
+                {
+                  "accounts": [],
+                  "data": "HMypLP",
+                  "programIdIndex": 4,
+                  "stackHeight": 1
+                },
+                {
+                  "accounts": [
+                    0,
+                    2,
+                    3,
+                    6,
+                    7,
+                    1
+                  ],
+                  "data": "2UgG3bAqemB1j",
+                  "programIdIndex": 5,
+                  "stackHeight": 1
+                }
+              ],
+              "recentBlockhash": "127aY24DJac2j83JBz4VLKoztpr49JbWTG46U8EnEDuk"
+            },
+            "signatures": [
+              "67QqAKGEuEpdvSEky2zgbDm6kokoPsHyCEdL9W8fWQ37B3eHBSujoxR9um2nh7a2ntd9fU6BhcS26HDjiQU3F6Di"
+            ]
+          },
+          "transactionIndex": 12,
+          "version": "legacy"
+        },
+        "wire": "Af+dDRxCKBTcxtsrDXhl+QitCD0nH9IX6ck3fDdEbL9VnB2/c0WUbFnhHAsIKVU6IG2+kUaMgNu3+dBU1B0zTQUBAAYIu3uUcKHsTJUxKuQ1QUByWuT0GAtO9DAwSILkAsK/61xzfWY07BJpHIUIZAtbmKx7uEl6066SR0Lb1sAaTYKLgRsjxqTGALWnI1eZz27lCSIKVui4sWxNN0MKrnINSG2Sb9XC3Ya5jmiG4arX35RLdT82fbsWfkxQCanZtZaft+0DBkZv5SEXMv/srbpyw5vnvIzlu8X3EmssQ5s6QAAAALltTIbAsGvEB+eJwa2RpJxXbhocU9472taAKWnt27EH2L7y2P8YlAK8kFqEkYp5vTaxbB9QVVlut1pGxHxuAonmC9imYcd7z6er05zpPe01OSQJ2N5ncP9eIhSw5pqEwgBJBM9ICqnK6ORKGovrLCyhma7TfhndvY5tiTNaoxjbAgQABQKAGgYABQYAAgMGBwEJdA1CwLxXez0C",
+        "account": {
+          "address": "8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ",
+          "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+          "keys": [
+            "8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ",
+            "BZbYix3qmgGxSQSMVZGmssBwdrnocAnh6rkTvp7rCjw3",
+            "DFNB6ZoA43Dzdve8QqSftJh1d8jMGi9degwqPGZbMXRX",
+            "BdbGJrGrxx4fbjp8hijdYNGnhydJxFCfdRXYNueiFhBs"
+          ],
+          "accounts": {
+            "context": {
+              "apiVersion": "4.5.0-rc.1",
+              "slot": 528809099
+            },
+            "value": [
+              {
+                "data": [
+                  "277VNwDjxprYvvLY/xiUAryQWoSRinm9NrFsH1BVWW63WkbEfG4Cie1qOfecAwAAJT9fnCWGmj5XTTzCQISc02i1qqi5w/e8E4Qvh8D7MZa1+lDn5p/uhCAVxokBQGc9wTFxjM6FzJevZ9ZwPxFfxp30hU7vTcrk4kWLI5/VlUQXIfTnK75f7n+wPOYLtQJ2nO6EfA6Gp6Jdq077oSwM9HfT8dRc7hiBeJxuKlPqC+6n6Q9rAAAAAFT0D2sAAAAAisHIE8zQqylJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVPQPawAAAACKxEIVIPoAAAAAAAAAAAAAe0UP9vgFAQAAAAAAAAAAAPTc0gUAAAAAUXoZBgAAAAAAAAAAAAAA4fUFAAAAAAAAAQL/V2lsbCBTT0wgYmUgPj0gJDcyLjMwIG9uIENvaW5iYXNlIGF0IDEwOjM1IFVUQywgMiBEZWMgMjAyNj8AAAAAAIgTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+                  "base64"
+                ],
+                "executable": false,
+                "lamports": 1470325,
+                "owner": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
+                "rentEpoch": 18446744073709552000,
+                "space": 443
+              },
+              {
+                "data": [
+                  "JT9fnCWGmj5XTTzCQISc02i1qqi5w/e8E4Qvh8D7MZZzfWY07BJpHIUIZAtbmKx7uEl6066SR0Lb1sAaTYKLgVJ6GQYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                  "base64"
+                ],
+                "executable": false,
+                "lamports": 754475,
+                "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+                "rentEpoch": 18446744073709552000,
+                "space": 165
+              },
+              {
+                "data": [
+                  "AQAAAHN9ZjTsEmkchQhkC1uYrHu4SXrTrpJHQtvWwBpNgouBAAAAAAAAAAAGAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+                  "base64"
+                ],
+                "executable": false,
+                "lamports": 540750,
+                "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+                "rentEpoch": 18446744073709552000,
+                "space": 82
+              },
+              {
+                "data": [
+                  "AQAAAHN9ZjTsEmkchQhkC1uYrHu4SXrTrpJHQtvWwBpNgouBAAAAAAAAAAAGAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+                  "base64"
+                ],
+                "executable": false,
+                "lamports": 540750,
+                "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+                "rentEpoch": 18446744073709552000,
+                "space": 82
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
