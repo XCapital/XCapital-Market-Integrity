@@ -3,6 +3,7 @@ import {fileURLToPath} from 'node:url';
 import {resolve,relative} from 'node:path';
 import {build} from 'esbuild';
 import {buildPublicSource,readPublicAssets} from './public-source.mjs';
+import {embedCases} from '../src/initial.js';
 import {verifyReceipt} from './verify.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const dist=resolve(root,'dist');
@@ -28,6 +29,7 @@ for await(const {route,data} of readPublicAssets(root)) {
     captures[report.market.address]=report;
   }
 }
+assets['/index.html']=Buffer.from(embedCases(Buffer.from(assets['/index.html'],'base64').toString('utf8'),captures)).toString('base64');
 await scan(resolve(dist,'download'));
 const worker=`import {createApi} from './src/api.js';import {createHandler,contentType} from './src/http.js';import {edgeHandler} from './src/edge.js';
 const assets=${JSON.stringify(assets)};const captures=${JSON.stringify(captures)};let handler;

@@ -3,6 +3,7 @@ import {readFile,readdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {resolve,extname,sep} from 'node:path';
 import {readPublicAssets} from './public-source.mjs';
+import {embedCases} from '../src/initial.js';
 import {createApi} from '../src/api.js';
 import {createHandler,contentType} from '../src/http.js';
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -14,6 +15,7 @@ for(const name of reports.filter(n=>/^report-[\w-]+\.json$/.test(n))){
 }
 const staticFiles=new Map();
 for await(const {route,data} of readPublicAssets(root)) staticFiles.set(route,data);
+staticFiles.set('/index.html',Buffer.from(embedCases(staticFiles.get('/index.html').toString('utf8'),captures)));
 const api=createApi({captures,rpcUrl:process.env.SOLANA_DEVNET_RPC_URL});
 const handle=createHandler({api, readAsset:async name=>{
   if(staticFiles.has(name)) return {body:staticFiles.get(name),type:contentType(name)};

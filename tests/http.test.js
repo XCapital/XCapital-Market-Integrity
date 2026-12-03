@@ -30,3 +30,11 @@ test('edge cache preserves the observation time and isolates saved reports from 
   const live=await (await api(req('/api/audit?market='+market+'&mode=live'),null,store)).json();assert.deepEqual(first,live);assert.equal(calls,1);
   assert.equal((await (await api(req('/api/audit?market='+market+'&mode=captured'),null,store)).json()).mode,'captured');assert.equal(calls,2);
 });
+
+import {embedCases} from '../src/initial.js';
+test('first paint contains the genuine dated case, with market text safely encoded as inert data',()=>{
+  const encoded=embedCases('<!--verified-cases-->',{[market]:report});const payload=encoded.match(/<template[^>]*>(.*)<\/template>/s)[1];
+  assert.deepEqual(JSON.parse(payload)[0],report);
+  const changed=structuredClone(report);changed.market.name='<example> & reference';const safe=embedCases('<!--verified-cases-->',{[market]:changed});
+  assert.ok(!safe.includes('<example>'));assert.ok(!safe.includes('& reference'));
+});

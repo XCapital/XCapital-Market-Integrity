@@ -328,7 +328,8 @@ async function choose(address,mode='push',force=false) {
   if(state.selected===address && state.report && !force) return;
   const id=++state.reportRequest;
   reportController?.abort(); reportController=new AbortController();
-  state.selected=address;state.report=null;
+  const previous = state.report?.market.address===address ? state.report : null;
+  state.selected=address;state.report=previous;
   setAddress(address,mode);renderRegistry();
   panel.setAttribute('aria-busy','true');
   if(!address || !publicKey.test(address)) {
@@ -336,7 +337,7 @@ async function choose(address,mode='push',force=false) {
     panel.replaceChildren(box('Invalid market address','Use a base58 Solana account address or select a market from the registry.'),guide());
     return;
   }
-  panel.replaceChildren(box('Reading market account','Retrieving the pm-AMM account and its settlement evidence…'));
+  if(!previous) panel.replaceChildren(box('Reading market account','Retrieving the pm-AMM account and its settlement evidence…'));
   try {
     const viewMode = new URL(location.href).searchParams.get('mode');
     const query = new URLSearchParams({market:address});
@@ -386,5 +387,13 @@ document.querySelectorAll('[data-method]').forEach(button=>button.addEventListen
 $('close-method').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog) dialog.close();});
 drawFingerprint(program,'pm-AMM program visualization');
+const initial=JSON.parse(document.getElementById('verified-cases')?.content.textContent || '[]');
+const selected=initial.find(r=>r.market.address===getAddress()) || (!getAddress() ? initial[0] : null);
+if(initial.length) {
+  state.markets=initial.map(r=>r.market); state.total=initial.length; state.featured=initial[0].market.address;
+}
+if(selected && new URL(location.href).searchParams.get('mode')!=='live') {
+  state.selected=selected.market.address; setAddress(state.selected,'replace'); renderReport(selected);
+}
 renderRegistry();
-loadRegistry();
+loadRegistry(true);
