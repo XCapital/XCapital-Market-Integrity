@@ -15,12 +15,20 @@
     "verify": "node --use-env-proxy scripts/verify.mjs",
     "smoke": "node --use-env-proxy scripts/smoke.mjs",
     "smoke:workbench": "node --use-env-proxy scripts/smoke.mjs --workbench",
-    "smoke:coinbase": "node --use-env-proxy scripts/coinbase-live.mjs"
+    "smoke:coinbase": "node --use-env-proxy scripts/coinbase-live.mjs",
+    "lifecycle": "node --use-env-proxy scripts/lifecycle/run.cjs",
+    "verify:lifecycle": "node --use-env-proxy scripts/lifecycle/verify.mjs"
   },
   "devDependencies": {
-    "esbuild": "0.28.2"
+    "esbuild": "0.28.2",
+    "@solana/web3.js": "1.99.0",
+    "bs58": "4.0.1"
   },
   "dependencies": {
     "@noble/curves": "1.9.7"
+  },
+  "overrides": {
+    "uuid": "11.1.1",
+    "stream-json": "3.9.0"
   }
 }

@@ -1,5 +1,7 @@
 # Two-minute demonstration
 
+Start on [Market lifecycle](https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle). Open the claim transaction and show the winning token burn and mUSDC payout. Select **Inspect the live market** to verify its rule against both Bitcoin sources. This market used one operator and a historical outcome; its purpose is to demonstrate settlement from end to end.
+
 Open the workbench. The queue searches the full binary market directory. Read the observation time and finalized slot above it. “Live · browser RPC” means the visitor obtained the directory directly from the official Solana devnet endpoint. A captured directory shows its own observation time. Use **Supported outcome rules** to narrow it to questions with an implemented adapter. Use the comparison link in either featured report to switch directly between cases. Keep the **Market queue**, the selected account and its evidence visible. The viewer can open each record by pasting its full address into **Find name or address** and pressing Enter. **Copy link** preserves that selection.
 
 | Time | Show | Say |

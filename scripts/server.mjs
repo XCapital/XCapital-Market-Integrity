@@ -3,6 +3,7 @@ import {readFile,readdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {resolve,extname,sep} from 'node:path';
 import {readPublicAssets,readReviewerGuides} from './public-source.mjs';
+import {renderLifecycle} from './lifecycle/page.mjs';
 import {browserRegistryModule} from './browser-registry.mjs';
 import {embedCases} from '../src/initial.js';
 import {createApi} from '../src/api.js';
@@ -17,6 +18,7 @@ for(const name of reports.filter(n=>/^report-[\w-]+\.json$/.test(n))){
 const staticFiles=new Map([['/registry-client.js',await browserRegistryModule(root)]]);
 for await(const {route,data} of readPublicAssets(root)) staticFiles.set(route,data);
 for await(const {route,data} of readReviewerGuides(root)) staticFiles.set(route,data);
+staticFiles.set('/lifecycle.html',Buffer.from(await renderLifecycle(staticFiles.get('/lifecycle.html').toString('utf8'),JSON.parse(staticFiles.get('/evidence/lifecycle.json')))));
 staticFiles.set('/index.html',Buffer.from(embedCases(staticFiles.get('/index.html').toString('utf8'),captures)));
 const api=createApi({captures,rpcUrl:process.env.SOLANA_DEVNET_RPC_URL});
 const handle=createHandler({api, readAsset:async name=>{

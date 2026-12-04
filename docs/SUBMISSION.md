@@ -13,6 +13,10 @@ Two existing contracts show where that matters. On 2 December 2026 a market aske
 
 A creator can prevent a similar ambiguity with the Bitcoin rule preflight. It specifies a block height, a strict transaction-count threshold and a six-confirmation policy. The workbench recognizes that rule when the exact machine-readable name appears in the verified pm-AMM account. The historical preflight can also run on its own.
 
+## A market of our own
+
+XCapital also created and funded a binary pm-AMM market on devnet, bought YES, resolved it against two Bitcoin explorers and redeemed the winning tokens. The public page links each stage to its signed transaction. One operator controlled this demonstration, using mock collateral and a historical block. [Open the verified lifecycle](https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle)
+
 ## Why pm-AMM
 
 The evidence starts with the protocol's native binary market identity, its settlement fields and its linked vault and mints. They let a reviewer connect one external observation with the specific outcome tokens whose payout is in question. Reviewing a price feed alone would miss the identity and authority checks. The application reads accounts without requesting a wallet or transaction signature. Settlement permissions stay with the protocol authority. [Protocol reference](https://predict-pm-amm.dev/llms.txt)

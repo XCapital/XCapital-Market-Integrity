@@ -3,6 +3,7 @@ import {listRegistry, readMarket, RPC_URL} from './chain.js';
 import {auditAccount} from './audit.js';
 import {auditMarketRule, parseRule} from './rules.js';
 
+import {candleCache} from './candle-cache.js';
 import {directoryView} from './directory-view.js';
 
 const providers = [RPC_URL, 'https://solana-devnet.api.onfinality.io/public', 'https://solana-devnet.g.alchemy.com/v2/demo'];
@@ -24,6 +25,7 @@ async function memoize(cache, key, ageMs, load, usable = () => true) {
 
 export function createApi({captures = {}, queue = listRegistry, read = readMarket, fetchImpl = globalThis.fetch, rpcUrl} = {}) {
   const cache = new Map();
+  const candles = new Map();
   const featured=Object.values(captures).find(r=>r?.verdict?.status==='corroborated')?.market.address;
   let lastDirectory=directoryRelease;
   // Genesis and the account read must come from the same provider. Each fallback
@@ -78,7 +80,7 @@ export function createApi({captures = {}, queue = listRegistry, read = readMarke
     const capture=captures[address];
     if(url.searchParams.get('mode')==='captured') return capture ? json(capture) : json({error:'No capture exists for this address.'},404);
     try {
-      const report=await memoize(cache,`a:${address}`,12000,async()=>auditAccount(await readCached(address),{fetchImpl}),r=>r.ruleStatus!=='unavailable');
+      const report=await memoize(cache,`a:${address}`,12000,async()=>auditAccount(await readCached(address),{fetchImpl,candles:candleCache(candles,url.origin)}),r=>r.ruleStatus!=='unavailable');
       if(capture && url.searchParams.get('mode')!=='live' && report.ruleStatus==='unavailable') return json(capture);
       return json(report);
     } catch (error) {

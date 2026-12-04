@@ -1,0 +1,227 @@
+{
+  "schema": "xcapital.integrity/1",
+  "mode": "captured",
+  "market": {
+    "address": "XoUEPy1BbPF274K34qiQn4BcEPi4511XDq6NpJF8izg",
+    "name": "XCI1:BTC:840000:TXS>3000",
+    "marketId": "68785734712565",
+    "authority": "6yfJGf8yiDgeXjg7TYrdYPgUfsWB91b2b3cbtYmzSaJn",
+    "group": null,
+    "startTs": 1796332767,
+    "endTs": 1796333126,
+    "resolved": true,
+    "side": "YES",
+    "status": "Resolved",
+    "bound": true,
+    "reference": false
+  },
+  "chain": {
+    "cluster": "devnet",
+    "commitment": "finalized",
+    "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+    "slot": 529470985,
+    "observedAt": "2026-12-04T18:17:13.337Z",
+    "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
+    "collateralMint": "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ",
+    "vaultAddress": "36srnfV3E1xP2ogBFNXjyZd5A463DpeqZtnk2pLudLqq",
+    "vaultBalanceRaw": "45389011"
+  },
+  "raw": {
+    "address": "XoUEPy1BbPF274K34qiQn4BcEPi4511XDq6NpJF8izg",
+    "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+    "keys": [
+      "XoUEPy1BbPF274K34qiQn4BcEPi4511XDq6NpJF8izg",
+      "36srnfV3E1xP2ogBFNXjyZd5A463DpeqZtnk2pLudLqq",
+      "GD8vkz9Sbdiqa7MKKcuhWFBNYLeT93wcmeNahPK4kCB",
+      "AXMpKAhhpPpxLLAAf47PcHRYLyRWKCfMhd5icnmqa4bB"
+    ],
+    "accounts": {
+      "context": {
+        "apiVersion": "4.5.0-rc.1",
+        "slot": 529470985
+      },
+      "value": [
+        {
+          "data": [
+            "277VNwDjxppYzkNrF+TBBNwz8ohsVvjA04BqoxIlRUaX+1Gu9q904/V8SG2PPgAAJT9fnCWGmj5XTTzCQISc02i1qqi5w/e8E4Qvh8D7MZYD5W9jjY9rmsEyYIPNDUaIeo+JpLk2Idxmbe6Q3mQAbI2AJJ7GGr/ZLXoc+qnVFRgX+gCzS2u2LNW2Itau0OKSHzjInwIr9et2iPsl4DZemlq3GkxwhRY4vFoYg0SODbzf3BFrAAAAAEbeEWsAAAAAy7LeXBED0+5kAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARt4RawAAAAB1/Z5IZOgAAAAAAAAAAAAACwIrhxYZAQAAAAAAAAAAANGUtAIAAAAAH7VFAwAAAAAAAAAAAACA8PoCAAAAAAAAAQH/WENJMTpCVEM6ODQwMDAwOlRYUz4zMDAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIgTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "base64"
+          ],
+          "executable": false,
+          "lamports": 1470325,
+          "owner": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
+          "rentEpoch": 18446744073709552000,
+          "space": 443
+        },
+        {
+          "data": [
+            "JT9fnCWGmj5XTTzCQISc02i1qqi5w/e8E4Qvh8D7MZYH4/euQjS6oaCSoa+MBZmWASsiErvwtmFWKkD+Gd3srdOUtAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "base64"
+          ],
+          "executable": false,
+          "lamports": 754475,
+          "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "rentEpoch": 18446744073709552000,
+          "space": 165
+        },
+        {
+          "data": [
+            "AQAAAAfj965CNLqhoJKhr4wFmZYBKyISu/C2YVYqQP4Z3eytAAAAAAAAAAAGAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+            "base64"
+          ],
+          "executable": false,
+          "lamports": 540750,
+          "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "rentEpoch": 18446744073709552000,
+          "space": 82
+        },
+        {
+          "data": [
+            "AQAAAAfj965CNLqhoJKhr4wFmZYBKyISu/C2YVYqQP4Z3eytAAAAAAAAAAAGAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+            "base64"
+          ],
+          "executable": false,
+          "lamports": 540750,
+          "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "rentEpoch": 18446744073709552000,
+          "space": 82
+        }
+      ]
+    }
+  },
+  "rule": {
+    "version": "XCI1",
+    "name": "XCI1:BTC:840000:TXS>3000",
+    "network": "bitcoin-mainnet",
+    "height": 840000,
+    "threshold": 3000,
+    "requiredConfirmations": 6,
+    "description": "YES if Bitcoin mainnet block 840000 contains more than 3000 transactions, including its coinbase transaction; otherwise NO."
+  },
+  "ruleStatus": "match",
+  "expected": "YES",
+  "actual": "YES",
+  "evidenceCheckedAt": "2026-12-04T18:17:16.893Z",
+  "verdict": {
+    "status": "match",
+    "label": "Settlement matched",
+    "severity": "pass",
+    "detail": "The recorded Solana outcome agrees with the Bitcoin rule."
+  },
+  "checks": [
+    {
+      "id": "devnet",
+      "label": "Devnet identity",
+      "status": "pass",
+      "detail": "Genesis EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG. All four accounts share finalized slot 529470985."
+    },
+    {
+      "id": "market-owner",
+      "label": "Program and layout",
+      "status": "pass",
+      "detail": "pm-AMM owner, Market discriminator and 443-byte layout verified."
+    },
+    {
+      "id": "market-pda",
+      "label": "Market address",
+      "status": "pass",
+      "detail": "Derived canonical market PDA XoUEPy1BbPF274K34qiQn4BcEPi4511XDq6NpJF8izg from ID 68785734712565 with bump 255."
+    },
+    {
+      "id": "mint-identity",
+      "label": "Collateral mint",
+      "status": "pass",
+      "detail": "Market collateral is 3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ. Supported devnet mUSDC is 3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ."
+    },
+    {
+      "id": "vault-link",
+      "label": "Vault identity and custody",
+      "status": "pass",
+      "detail": "Derived vault 36srnfV3E1xP2ogBFNXjyZd5A463DpeqZtnk2pLudLqq. SPL state 1, mint 3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ, token authority XoUEPy1BbPF274K34qiQn4BcEPi4511XDq6NpJF8izg."
+    },
+    {
+      "id": "outcome-mints",
+      "label": "Outcome tokens",
+      "status": "pass",
+      "detail": "Checked YES/NO mint PDAs, SPL ownership, six decimals, initialization and mint authority at slot 529470985."
+    },
+    {
+      "id": "side-consistency",
+      "label": "Resolution fields",
+      "status": "pass",
+      "detail": "On-chain resolved flag true, winning side 1 (0 undecided, 1 YES, 2 NO)."
+    },
+    {
+      "id": "vault-funding",
+      "label": "Collateral balance",
+      "status": "pass",
+      "detail": "45.389011 devnet mUSDC at the account-read slot. This balance alone does not establish solvency."
+    },
+    {
+      "id": "expiry",
+      "label": "Settlement window",
+      "status": "pass",
+      "detail": "Market deadline 2026-12-03T21:25:26.000Z. The on-chain state is resolved."
+    },
+    {
+      "id": "rule-binding",
+      "label": "Settlement rule",
+      "status": "pass",
+      "detail": "YES if Bitcoin mainnet block 840000 contains more than 3000 transactions, including its coinbase transaction; otherwise NO."
+    },
+    {
+      "id": "resolution",
+      "label": "Independent outcome check",
+      "status": "pass",
+      "detail": "The recorded Solana outcome agrees with the Bitcoin rule."
+    }
+  ],
+  "evidence": [
+    {
+      "source": "Solana Explorer",
+      "url": "https://explorer.solana.com/address/XoUEPy1BbPF274K34qiQn4BcEPi4511XDq6NpJF8izg?cluster=devnet",
+      "detail": "pm-AMM account at finalized slot 529470985"
+    },
+    {
+      "source": "Collateral vault",
+      "url": "https://explorer.solana.com/address/36srnfV3E1xP2ogBFNXjyZd5A463DpeqZtnk2pLudLqq?cluster=devnet",
+      "detail": "Devnet SPL token account"
+    },
+    {
+      "source": "mempool.space",
+      "url": "https://mempool.space/api/block/0000000000000000000320283a032748cef8227873ff4872689bf23f1cda83a5",
+      "detail": "3050 transactions · 138777 confirmations",
+      "name": "mempool.space",
+      "height": 840000,
+      "tip": 978776,
+      "confirmations": 138777,
+      "hash": "0000000000000000000320283a032748cef8227873ff4872689bf23f1cda83a5",
+      "txCount": 3050,
+      "links": {
+        "tip": "https://mempool.space/api/blocks/tip/height",
+        "height": "https://mempool.space/api/block-height/840000",
+        "data": "https://mempool.space/api/block/0000000000000000000320283a032748cef8227873ff4872689bf23f1cda83a5",
+        "block": "https://mempool.space/block/0000000000000000000320283a032748cef8227873ff4872689bf23f1cda83a5"
+      },
+      "error": null
+    },
+    {
+      "source": "Blockstream",
+      "url": "https://blockstream.info/api/block/0000000000000000000320283a032748cef8227873ff4872689bf23f1cda83a5",
+      "detail": "3050 transactions · 138777 confirmations",
+      "name": "Blockstream",
+      "height": 840000,
+      "tip": 978776,
+      "confirmations": 138777,
+      "hash": "0000000000000000000320283a032748cef8227873ff4872689bf23f1cda83a5",
+      "txCount": 3050,
+      "links": {
+        "tip": "https://blockstream.info/api/blocks/tip/height",
+        "height": "https://blockstream.info/api/block-height/840000",
+        "data": "https://blockstream.info/api/block/0000000000000000000320283a032748cef8227873ff4872689bf23f1cda83a5",
+        "block": "https://blockstream.info/block/0000000000000000000320283a032748cef8227873ff4872689bf23f1cda83a5"
+      },
+      "error": null
+    }
+  ],
+  "digest": "83135e46813ad33ef3856493765a2f727d40ba8bf5a5ab8bc5186e9dffc5adad"
+}

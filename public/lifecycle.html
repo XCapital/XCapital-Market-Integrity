@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Follow an XCapital-owned Solana devnet prediction market from funding to the winning token payout.">
+<title>Market lifecycle · XCapital Market Integrity</title><link rel="icon" href="/icon.ico"><link rel="stylesheet" href="/guide.css"><link rel="stylesheet" href="/lifecycle.css"></head>
+<body><header><div><a href="/"><strong>XCapital</strong> Market Integrity</a><a href="/">Workbench</a></div></header>
+<main><p class="network">Solana devnet · PREDICT pm-AMM</p><h1>From market creation<br>to the winning payout.</h1>
+<p class="intro">XCapital opened a binary market, supplied its collateral, bought YES, resolved the outcome and redeemed the winning tokens. Each stage has a finalized transaction signed by the demo authority.</p>
+<!--lifecycle-record-->
+<section class="panel"><h2>Why this market settled YES</h2>
+<p>The on-chain rule asks whether Bitcoin block 840,000 contained more than 3,000 transactions. Both public explorers counted 3,050. This historical result was known when the market opened. The same test wallet supplied liquidity and traded, so the activity measures the protocol workflow.</p>
+<p><a href="<!--bitcoin-block-url-->">Bitcoin block on mempool.space</a> · <a href="/rulebook">Replay the rule</a></p></section>
+<section class="panel"><h2>Reproduce the evidence</h2>
+<p>The receipt contains the signed transactions, recorded token balances and final market account. The live verifier independently re-reads Solana devnet and the two Bitcoin explorers.</p>
+<pre>npm ci
+npm run verify:lifecycle
+npm run verify:lifecycle -- --live</pre><a href="/evidence/lifecycle.json" download>Download the evidence JSON</a> · <a href="/docs/LIFECYCLE.md">Operator guide</a></section>
+<footer><a href="/source">Source code and release checksum</a></footer></main></body></html>

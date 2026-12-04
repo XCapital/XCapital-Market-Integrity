@@ -24,11 +24,11 @@ const disallowedContent = [
 
 const staticAssets = new Set([
   'app.js', 'fingerprint.js', 'guide.css', 'icon.ico', 'index.html', 'rulebook.html',
-  'rulebook.js', 'source.html', 'source.js', 'styles.css',
+  'lifecycle.html', 'lifecycle.css', 'rulebook.js', 'source.html', 'source.js', 'styles.css',
 ]);
 // The only binary asset approved for distribution. A replacement gets a new review.
 const iconHash = '19043596cbc09bacec96708f0b6e86db47b79a36b2e88b3ce0d49e217d117ea8';
-const evidencePath = /^evidence\/(?:pm-amm-devnet-market|settlement-transaction|(?:raw|report)-[A-Za-z0-9][A-Za-z0-9-]{0,80})\.json$/;
+const evidencePath = /^evidence\/(?:lifecycle|pm-amm-devnet-market|settlement-transaction|(?:raw|report)-[A-Za-z0-9][A-Za-z0-9-]{0,80})\.json$/;
 
 const fixedDate = '2000-01-01T00:00:00Z';
 const gitEnvironment = {
@@ -109,7 +109,7 @@ export async function* readPublicAssets(projectRoot) {
 }
 
 export async function* readReviewerGuides(projectRoot) {
-  for(const name of ['DEMO.md','SUBMISSION.md']) {
+  for(const name of ['DEMO.md','SUBMISSION.md','LIFECYCLE.md']) {
     for await(const file of approvedFiles(await fs.realpath(projectRoot),'docs/'+name)) {
       yield {route:'/'+file.relative,data:file.bytes};
     }

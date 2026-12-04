@@ -4,6 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {resolve,relative} from 'node:path';
 import {build} from 'esbuild';
 import {buildPublicSource,readPublicAssets,readReviewerGuides} from './public-source.mjs';
+import {renderLifecycle} from './lifecycle/page.mjs';
 import {browserRegistryModule} from './browser-registry.mjs';
 import {embedCases} from '../src/initial.js';
 import {verifyReceipt} from './verify.mjs';
@@ -37,6 +38,8 @@ for await(const {route,data} of readPublicAssets(root)) {
   }
 }
 for await(const {route,data} of readReviewerGuides(root)) assets[route]=data.toString('base64');
+assets['/lifecycle.html']=Buffer.from(await renderLifecycle(Buffer.from(assets['/lifecycle.html'],'base64').toString('utf8'),
+  JSON.parse(Buffer.from(assets['/evidence/lifecycle.json'],'base64').toString('utf8')))).toString('base64');
 assets['/index.html']=Buffer.from(embedCases(Buffer.from(assets['/index.html'],'base64').toString('utf8'),captures)).toString('base64');
 await scan(resolve(dist,'download'));
 const worker=`import {createApi} from './src/api.js';import {createHandler,contentType} from './src/http.js';import {edgeHandler} from './src/edge.js';

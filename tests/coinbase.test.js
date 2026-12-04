@@ -147,3 +147,14 @@ test('Exchange requires an explicit product User-Agent on the original request a
   assert.equal(report.status,'corroborated');assert.equal(attempts.length,2);
   assert.match(attempts[0],/^XCapital-Market-Integrity\//);assert.equal(attempts[1],attempts[0]);
 });
+
+test('completed historical observations retain their original response time through reuse',async()=>{
+  const {candleCache}=await import('../src/candle-cache.js');
+  const candles=candleCache(new Map(),'https://audit.test',null);
+  const io=coinbaseMock();const date='Wed, 02 Dec 2026 10:50:00 GMT';
+  const fetchImpl=async(url,init)=>{const response=await io.fetchImpl(url,init);response.headers.set('Date',date);return response;};
+  const first=await auditCoinbaseRule(market,{...io,fetchImpl,candles});
+  const second=await auditCoinbaseRule(market,{...io,fetchImpl:()=>{throw Error('Network unavailable');},candles});
+  assert.equal(first.status,'corroborated');assert.deepEqual(first.sources,second.sources);
+  assert.equal(second.sources[0].responseDate,'2026-12-02T10:50:00.000Z');assert.equal(io.calls.length,2);
+});

@@ -252,6 +252,7 @@ function evidenceCard(report) {
     row.append(url?link(source.source || source.name || 'Source',url,'source-link'):el('div','source-name',source.source || 'Source'));
     if(url) row.append(el('span','source-domain',new URL(url).hostname));
     if(source.detail) row.append(el('p','source-detail',source.detail));
+    if(source.responseDate) row.append(el('p','source-detail','Source response · '+formatDate(source.responseDate)));
     ul.append(row);
   }
   card.append(ul);

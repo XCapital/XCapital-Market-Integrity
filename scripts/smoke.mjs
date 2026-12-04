@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {inspectProof} from './lifecycle/verify.mjs';
 import { verifyReceipt } from './verify.mjs';
 
 // With no URL, exercise the deployable Worker directly. A URL verifies a running release.
@@ -10,7 +11,7 @@ const get=path => origin ? fetch(new URL(path, origin)) : worker.fetch(new Reque
 const manifestResponse=await get('/release.json');assert.equal(manifestResponse.status,200);
 const manifest=await manifestResponse.json();assert.match(manifest.publicCommit,/^[a-f0-9]{40}$/);
 const ref=await get('/source.git/refs/heads/main');assert.equal((await ref.text()).trim(),manifest.publicCommit);
-for (const path of ['/', '/rulebook','/source','/docs/DEMO.md','/docs/SUBMISSION.md','/source.git/HEAD','/xcapital-market-integrity.zip']) {
+for (const path of ['/', '/rulebook','/source','/lifecycle','/docs/LIFECYCLE.md','/docs/DEMO.md','/docs/SUBMISSION.md','/source.git/HEAD','/xcapital-market-integrity.zip']) {
   const res=await get(path); assert.equal(res.status,200,path);
   if(path.endsWith('.zip')) {
     const bytes=Buffer.from(await res.arrayBuffer());assert.equal(bytes.readUInt32BE(),0x504b0304);
@@ -54,3 +55,11 @@ for (const [address,outcome] of addresses) {
 const preflight=await (await get('/api/rule?name='+encodeURIComponent('XCI1:BTC:840000:TXS>3000'))).json();
 assert.equal(preflight.expected,'YES');assert.equal(preflight.sources[0].txCount,3050);
 console.log('Bitcoin preflight verified at both sources.');
+
+const lifecycleResponse=await get('/evidence/lifecycle.json');assert.equal(lifecycleResponse.status,200);
+const lifecycle=await lifecycleResponse.json();const {claimRaw}=await inspectProof(lifecycle);
+const ownResponse=await get('/api/audit?mode=live&market='+lifecycle.market);assert.equal(ownResponse.status,200);
+const own=await ownResponse.json();await verifyReceipt(own);
+assert.equal(own.mode,'live');assert.equal(own.market.authority,lifecycle.authority);
+assert.equal(own.verdict.status,'match');assert.equal(own.actual,'YES');assert.ok(own.chain.slot>=lifecycle.steps.claim.slot);
+console.log('Verified owned market, four finalized transactions and '+claimRaw+' raw mUSDC payout.');

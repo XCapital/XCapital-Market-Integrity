@@ -68,7 +68,10 @@ function normalizedCandle(rows, timestamp, format) {
   return { timestamp, low, high, open, close, volume };
 }
 
-async function observe(config, timestamp, fetchImpl, signal) {
+async function observe(config, timestamp, fetchImpl, signal, candles) {
+  const prior=await candles?.get(config.url);
+  if(prior) return prior;
+  const ttl=Date.now()/1000-timestamp>3600?3600:60;
   const source = {
     name: config.name, venue: 'Coinbase SOL-USD spot', links: {
       data: config.url, product: 'https://exchange.coinbase.com/trade/SOL-USD', documentation: config.documentation,
@@ -76,17 +79,17 @@ async function observe(config, timestamp, fetchImpl, signal) {
   };
   try {
     const read=()=>fetchImpl(config.url,{signal,headers:{Accept:'application/json','User-Agent':'XCapital-Market-Integrity/8.0 (+https://xcapital-market-integrity.skyguyeth.chatgpt.site/source)'},
-      cf:{cacheEverything:true,cacheTtlByStatus:{'200-299':120,'400-599':0}}});
+      cf:{cacheEverything:true,cacheTtlByStatus:{'200-299':ttl,'400-599':0}}});
     let response=await read();
-    if ([429,502,503,504].includes(response.status)) {
+    for(let attempt=0;attempt<2 && [429,502,503,504].includes(response.status);attempt++){
       const after=response.headers.get('Retry-After');
-      const waitMs=after==null?1000:/^\d+$/.test(after)?Number(after)*1000:Date.parse(after)-Date.now();
-      if(Number.isFinite(waitMs) && waitMs<=2500) {
+      const waitMs=after==null?1000*(attempt+1):/^\d+$/.test(after)?Number(after)*1000:Date.parse(after)-Date.now();
+      if(Number.isFinite(waitMs) && waitMs<=6000) {
         await response.body?.cancel();
         await new Promise(resolve=>setTimeout(resolve,Math.max(0,waitMs)));
         signal.throwIfAborted();
         response=await read();
-      }
+      }else break;
     }
     if (!response.ok) {
       let detail='';
@@ -104,6 +107,12 @@ async function observe(config, timestamp, fetchImpl, signal) {
     source.candle = normalizedCandle(rows, timestamp, config.format);
     const range = `$${source.candle.low.toFixed(2)}–$${source.candle.high.toFixed(2)}`;
     source.detail = `SOL-USD spot traded ${range} in the named UTC minute; previous close $${source.previous.close.toFixed(2)}.`;
+    const httpDate=Date.parse(response.headers.get('Date'));
+    if(Number.isFinite(httpDate))source.responseDate=new Date(httpDate).toISOString();
+    if(candles){
+      source.responseDate??=new Date(Math.floor(Date.now()/1000)*1000).toISOString();
+      await candles.put(config.url,source,ttl);
+    }
   } catch (error) {
     source.error = error instanceof Error ? error.message : 'Coinbase request failed';
     source.detail = source.error;
@@ -111,7 +120,7 @@ async function observe(config, timestamp, fetchImpl, signal) {
   return source;
 }
 
-export async function auditCoinbaseRule(market, { fetchImpl = globalThis.fetch, signal, now = Date.now(), exchangeFormat = 'iso' } = {}) {
+export async function auditCoinbaseRule(market, { fetchImpl = globalThis.fetch, signal, now = Date.now(), exchangeFormat = 'iso', candles } = {}) {
   const rule = parseCoinbaseRule(market?.name);
   const side = market?.winningSide;
   const yes = side === 1 || side === 'YES';
@@ -134,7 +143,7 @@ export async function auditCoinbaseRule(market, { fetchImpl = globalThis.fetch, 
 
   const timeout = AbortSignal.timeout(18000);
   const requestSignal = signal ? AbortSignal.any([signal, timeout]) : timeout;
-  report.sources = await Promise.all(sourceConfigs(rule.timestamp, exchangeFormat).map(config => observe(config, rule.timestamp, fetchImpl, requestSignal)));
+  report.sources = await Promise.all(sourceConfigs(rule.timestamp, exchangeFormat).map(config => observe(config, rule.timestamp, fetchImpl, requestSignal, candles)));
   if (signal?.aborted) signal.throwIfAborted();
 
   const [first, second] = report.sources;

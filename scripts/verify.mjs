@@ -27,10 +27,11 @@ function archivedFetch(sources) {
       if (source.previous && !source.candle && source.error === 'Invalid traded range or volume') {
         rows.push({ timestamp: source.previous.timestamp + 60 });
       }
+      const init=source.responseDate ? {headers:{Date:new Date(instant(source.responseDate,'source response')).toUTCString()}} : undefined;
       if (source.name === 'Coinbase Exchange') {
-        return Response.json(rows.map(r => [r.timestamp, r.low, r.high, r.open, r.close, r.volume]));
+        return Response.json(rows.map(r => [r.timestamp, r.low, r.high, r.open, r.close, r.volume]),init);
       }
-      return Response.json({candles: rows.map(r => ({start: r.timestamp, low: r.low, high: r.high, open: r.open, close: r.close, volume: r.volume}))});
+      return Response.json({candles: rows.map(r => ({start: r.timestamp, low: r.low, high: r.high, open: r.open, close: r.close, volume: r.volume}))},init);
     }
     throw new Error('URL has no observation in the supplied receipt');
   };
