@@ -103,15 +103,26 @@ function decodeMarket(address, info) {
 function rpcClient({ rpcUrl = RPC_URL, fetchImpl = globalThis.fetch, signal } = {}) {
   const requestSignal = signal ?? AbortSignal.timeout(10000);
   return async (method, params = []) => {
-    const response = await fetchImpl(rpcUrl, { method: 'POST', signal: requestSignal, redirect: 'error',
-      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
+    let response;
+    try {
+      response = await fetchImpl(rpcUrl, { method: 'POST', signal: requestSignal, redirect: 'manual',
+        headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
+    } catch (error) {
+      requestSignal.throwIfAborted();
+      throw new Error(`Devnet RPC ${method}: network request failed`,{cause:error});
+    }
     if (!response.ok) {
       const error=new Error(`Devnet RPC ${method}: HTTP ${response.status}`);
       error.status=response.status;error.retryAfterMs=retryDelay(response.headers.get('Retry-After'));
       throw error;
     }
     const packet = await response.json();
-    if (packet.error) throw new Error(`Devnet RPC ${method}: ${packet.error.message ?? packet.error.code}`);
+    if (packet.error) {
+      const error=new Error(`Devnet RPC ${method}: ${packet.error.message ?? packet.error.code}`);
+      error.rpcMethod=method;
+      if(Number.isInteger(packet.error.code))error.rpcCode=packet.error.code;
+      throw error;
+    }
     if (packet.jsonrpc !== '2.0' || packet.id !== 1 || !Object.hasOwn(packet, 'result')) throw new Error(`Malformed devnet RPC response for ${method}.`);
     return packet.result;
   };

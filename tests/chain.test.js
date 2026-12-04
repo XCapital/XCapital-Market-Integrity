@@ -112,3 +112,13 @@ test('full directory includes all matching collateral types and reads one compac
   await assert.rejects(listRegistry({fetchImpl:transport([row,row])}),/duplicate/);
   await assert.rejects(listRegistry({fetchImpl:transport([{...row,pubkey:[row.pubkey]}])}),/Invalid/);
 });
+
+test('RPC requests work with Worker redirect semantics and never follow a provider redirect',async()=>{
+  let calls=0;
+  const fetchImpl=async(url,options)=>{
+    calls++;assert.equal(options.redirect,'manual');
+    return new Response(null,{status:307,headers:{Location:'https://other.invalid/'}});
+  };
+  await assert.rejects(listRegistry({fetchImpl}),/getGenesisHash: HTTP 307/);
+  assert.equal(calls,1);
+});

@@ -63,7 +63,10 @@ export function createApi({captures = {}, queue = listRegistry, read = readMarke
         lastError=error;
         const reason=String(error?.message ?? '');
         const match=reason.match(/^Devnet RPC (getGenesisHash|getProgramAccounts|getMultipleAccounts): HTTP (\d{3})$/);
-        const reasonLabel=match ? `${match[1]} HTTP ${match[2]}` : error?.name==='TimeoutError' ? 'RPC timeout' : 'RPC response or account validation failed';
+        const network=reason.match(/^Devnet RPC (getGenesisHash|getProgramAccounts|getMultipleAccounts): network request failed$/);
+        const reasonLabel=match ? `${match[1]} HTTP ${match[2]}` : network ? `${network[1]} network request failed`
+          : Number.isInteger(error.rpcCode) ? `${error.rpcMethod} RPC error ${error.rpcCode}`
+          : error?.name==='TimeoutError' ? 'RPC timeout' : 'RPC response or account validation failed';
         failures.push(reasonLabel);
         if([403,429,503].includes(error.status)){
           const hold=error.retryAfterMs ?? (error.status===403?300000:30000);

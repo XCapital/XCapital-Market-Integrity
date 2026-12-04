@@ -17,9 +17,9 @@ npm run verify:lifecycle -- --live
 
 Compare the ZIP hash and checkout commit with the [release manifest](https://xcapital-market-integrity.skyguyeth.chatgpt.site/release.json). The supplied archive has one neutral public Git snapshot. The build rejects unapproved binaries, symlinks, credential-shaped material and keypair arrays. The captioned video and icon are individually hash-pinned. Private development files, hosting configuration and signer state are outside the public release.
 
-## Verification of the 9.2 release candidate
+## Verification of the 9.2.1 release candidate
 
-The release checkout passed 83 automated tests. The dependency audit reported zero known advisories. Offline replay reproduced all four exported market reports. Read-only devnet replay matched the four previously recorded transactions, the Bitcoin evidence and the redemption of 9.510989 test mUSDC. These results cover the tested version and the observations at test time.
+The release checkout passed 84 automated tests. The dependency audit reported zero known advisories. Offline replay reproduced all four exported market reports. Read-only devnet replay matched the four previously recorded transactions, the Bitcoin evidence and the redemption of 9.510989 test mUSDC. These results cover the tested version and the observations at test time.
 
 ## Public service checks
 

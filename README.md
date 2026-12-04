@@ -4,7 +4,7 @@ A support operator reviewing a prediction-market payout can start with one Solan
 
 [Open the workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [English submission description](docs/SUBMISSION.md) · [34-second video](https://xcapital-market-integrity.skyguyeth.chatgpt.site/walkthrough.mp4) · [English video scripts](docs/DEMO.md) · [Devnet transaction evidence](docs/DEVNET-RECEIPTS.md)
 
-Version 9.2 opens the operator-owned market. Select **Trace the winning payout** to inspect all four finalized transactions. Use **Open saved audit** to review a verified release receipt without external providers, or **Run live audit** to request a current account observation. Every report names its mode and observation time. The release registry contains 7,244 distinct binary markets at finalized slot 529,551,819 on 4 December 2026 (UTC). Its live count changes as devnet markets open or close.
+Version 9.2.1 opens the operator-owned market. Select **Trace the winning payout** to inspect all four finalized transactions. Use **Open saved audit** to review a verified release receipt without external providers, or **Run live audit** to request a current account observation. Every report names its mode and observation time. The release registry contains 7,244 distinct binary markets at finalized slot 529,551,819 on 4 December 2026 (UTC). Its live count changes as devnet markets open or close.
 
 For an operator handoff, select **Compare the $72.30 threshold touch**. Read the recorded side, reference outcome and candle range. **Download review note** gives the resolution authority the exact question to answer. Attach **Export JSON** from the same observation. The note includes its slot, timestamp, source links and receipt digest.
 

@@ -32,7 +32,7 @@ test('unavailable origin can be recovered by a direct verified read',async()=>{
 test('wrong-chain or unavailable responses cannot certify the release snapshot as live',async()=>{
   const listing=await workbenchDirectory(async()=>captured,{fetchImpl:rpc('wrong cluster')});
   assert.equal(listing.mode,'captured');assert.equal(listing.slot,1);
-  await assert.rejects(workbenchDirectory(async()=>({...captured,mode:'live',total:3}),{fetchImpl:offline}),/offline/);
+  await assert.rejects(workbenchDirectory(async()=>({...captured,mode:'live',total:3}),{fetchImpl:offline}),error=>error.message==='Devnet RPC getGenesisHash: network request failed' && error.cause.message==='RPC offline');
 });
 test('aborted refresh cannot start another RPC or substitute captured data',async()=>{
   const controller=new AbortController();controller.abort();
