@@ -383,11 +383,15 @@ async function choose(address,mode='push',force=false) {
   try {
     const query = new URLSearchParams({market:address});
     if (viewMode==='captured' || viewMode==='live') query.set('mode',viewMode);
-    const data=await request('/api/audit?'+query,reportController.signal);
+    const signal=reportController.signal;
+    const {workbenchAudit}=await import('./registry-client.js');
+    const remote=()=>request('/api/audit?'+query,signal);
+    const data=viewMode==='captured'?{report:await remote(),transport:'saved'}:await workbenchAudit(address,remote,{origin:location.origin,signal});
+
     if(id!==state.reportRequest) return;
     const report=data.report || data;
     if(report?.market?.address!==address || !report.chain || !report.verdict) throw new Error('The receipt does not identify the requested market.');
-    renderReport(report,data.report?data.warning:report.mode==='captured' && viewMode!=='captured'?'Live sources are temporarily unavailable.':null);
+    renderReport(report,data.transport==='browser-rpc'?'Account read directly from Solana devnet.':report.mode==='captured' && viewMode!=='captured'?'Live sources are temporarily unavailable.':null);
   } catch(error) {
     if(id!==state.reportRequest || error.name==='AbortError') return;
     panel.setAttribute('aria-busy','false');

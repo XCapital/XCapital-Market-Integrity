@@ -123,6 +123,12 @@ async function observe(config, timestamp, fetchImpl, signal, candles) {
   return source;
 }
 
+// Serve only this fixed public venue and minute; callers cannot supply a URL.
+export function readAdvancedMinute(timestamp,fetchImpl,candles){
+  const advanced=sourceConfigs(timestamp,'iso').find(config=>config.format==='advanced');
+  return observe(advanced,timestamp,fetchImpl,AbortSignal.timeout(18000),candles);
+}
+
 export async function auditCoinbaseRule(market, { fetchImpl = globalThis.fetch, signal, now = Date.now(), exchangeFormat = 'iso', candles } = {}) {
   const rule = parseCoinbaseRule(market?.name);
   const side = market?.winningSide;

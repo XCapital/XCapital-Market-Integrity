@@ -30,3 +30,5 @@ export async function workbenchDirectory(getDirectory,{signal,fetchImpl=globalTh
     return {...captured,warning:'Both live registry reads are unavailable. Showing the complete directory from the displayed slot.'};
   }
 }
+
+export {workbenchAudit} from './workbench-audit.js';

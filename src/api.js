@@ -1,8 +1,9 @@
 import directoryRelease from './directory-release.json' with {type:'json'};
-import {listRegistry, readMarket, RPC_URL} from './chain.js';
+import {listRegistry, readMarket, RPC_URL, DEVNET_GENESIS} from './chain.js';
 import {auditAccount} from './audit.js';
 import {auditMarketRule, parseRule} from './rules.js';
 
+import {readAdvancedMinute} from './coinbase.js';
 import {OWNED_MARKET} from './review-case.js';
 import {candleCache} from './candle-cache.js';
 import {directoryView} from './directory-view.js';
@@ -43,7 +44,18 @@ export function createApi({captures = {}, queue = listRegistry, read = readMarke
       }
       const remaining=deadline-Date.now();
       if(remaining<=0){lastError??=new Error('RPC deadline exceeded');break;}
-      try {return await operation({fetchImpl,rpcUrl:endpoint,signal:AbortSignal.timeout(Math.min(remaining,6000))});}
+      try {
+        const nodeFetch=async(target,options)=>{
+          const hashCall=JSON.parse(options.body).method==='getGenesisHash';
+          if(hashCall && genesis.get(endpoint)>Date.now())return Response.json({jsonrpc:'2.0',id:1,result:DEVNET_GENESIS});
+          const response=await fetchImpl(target,options);
+          if(hashCall && response.ok){
+            const packet=await response.clone().json();
+            if(packet.jsonrpc==='2.0' && packet.id===1 && packet.result===DEVNET_GENESIS)genesis.set(endpoint,Date.now()+60000);
+          }
+          return response;
+        };
+        return await operation({fetchImpl:nodeFetch,rpcUrl:endpoint,signal:AbortSignal.timeout(Math.min(remaining,6000))});}
       catch (error) {
         lastError=error;
         const reason=String(error?.message ?? '');
@@ -59,11 +71,20 @@ export function createApi({captures = {}, queue = listRegistry, read = readMarke
     lastError.providerFailures=failures;
     throw lastError;
   }
+  const genesis=new Map();
   const readCached = address => memoize(cache,`account:${address}`,45000,()=>fromProviders(
     options=>read(address,options),[...providers,'https://solana-devnet.gateway.tatum.io']));
   return async request => {
     const url = new URL(request.url);
     if(request.method!=='GET') return json({error:'Use GET for this read-only API.'},405);
+    if(url.pathname==='/api/coinbase/advanced') {
+      const minute=url.searchParams.get('minute');
+      if(!/^\d{9,10}$/.test(minute??'') || Number(minute)%60!==0 || Number(minute)+60>Date.now()/1000) return json({error:'Expected a completed UTC minute.'},400);
+      const source=await readAdvancedMinute(Number(minute),fetchImpl,candleCache(candles,url.origin));
+      if(source.error)return json({error:source.error},503);
+      const rows=[source.previous,source.candle].map(c=>({start:c.timestamp,low:c.low,high:c.high,open:c.open,close:c.close,volume:c.volume}));
+      return Response.json({candles:rows},{headers:{'Cache-Control':'no-store','Date':new Date(source.responseDate).toUTCString()}});
+    }
     if(url.pathname==='/api/rule') {
       const name=url.searchParams.get('name') ?? '';
       if(!parseRule(name)) return json({error:'Enter an exact XCI1 Bitcoin block transaction-count rule.'},400);

@@ -20,7 +20,7 @@ for (const path of ['/', '/rulebook','/source','/lifecycle','/docs/LIFECYCLE.md'
   else assert.ok((await res.text()).length>10,path);
 }
 const addresses=[['EhWN1Q3RqHmMG2sWtJYFUTPckbs8Xx6nMQpQEcfVWyTw','corroborated'],['8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ','ambiguous']];
-let registry;
+let registry,workbenchAudit;
 if(workbench) {
   // Exercise the actual browser bundle served by this release. Pin its bytes to the
   // locally built module before executing any code from a supplied URL.
@@ -31,7 +31,8 @@ if(workbench) {
   const bytes=Buffer.from(await response.arrayBuffer());
   const digest=b=>createHash('sha256').update(b).digest('hex');
   assert.equal(digest(bytes),digest(expected),'Published workbench module differs from checkout');
-  const {workbenchDirectory}=await import('data:text/javascript;base64,'+expected.toString('base64'));
+  const client=await import('data:text/javascript;base64,'+expected.toString('base64'));
+  const {workbenchDirectory}=client;workbenchAudit=client.workbenchAudit;
   registry=await workbenchDirectory(async()=>{
     const res=await get('/api/markets'); assert.equal(res.status,200);return res.json();
   });
@@ -46,9 +47,18 @@ assert.equal(registry.total,registry.markets.length);assert.equal(new Set(regist
 assert.ok(registry.total>100,'A limited page or featured-only directory cannot pass this check');
 assert.ok(addresses.every(([address])=>registry.markets.some(m=>m.address===address)));
 console.log(`Full live registry: ${registry.total} distinct binary markets at finalized slot ${registry.slot} via ${registry.transport || 'server'}`);
+async function liveAudit(address){
+  const serverRead=async()=>{
+    const res=await get('/api/audit?mode=live&market='+address);assert.equal(res.status,200);return res.json();
+  };
+  if(!workbenchAudit)return serverRead();
+  const base=origin || 'https://audit.test';
+  const fetchImpl=(url,options)=>!origin && new URL(url).origin===base?get(new URL(url).pathname+new URL(url).search):fetch(url,options);
+  const result=await workbenchAudit(address,serverRead,{origin:base,fetchImpl});console.log('Account transport:',result.transport);
+  return result.report;
+}
 for (const [address,outcome] of addresses) {
-  const res=await get(`/api/audit?mode=live&market=${address}`);assert.equal(res.status,200);
-  const report=await res.json(); assert.equal(report.mode,'live'); assert.ok(Math.abs(Date.now()-Date.parse(report.chain.observedAt))<420000,'Account observation must be recent');
+  const report=await liveAudit(address); assert.equal(report.mode,'live'); assert.ok(Math.abs(Date.now()-Date.parse(report.chain.observedAt))<420000,'Account observation must be recent');
   await verifyReceipt(report); assert.equal(report.verdict.status,outcome);
   console.log(`${report.mode} ${report.verdict.status} at slot ${report.chain.slot}`);
 }
@@ -58,8 +68,7 @@ console.log('Bitcoin preflight verified at both sources.');
 
 const lifecycleResponse=await get('/evidence/lifecycle.json');assert.equal(lifecycleResponse.status,200);
 const lifecycle=await lifecycleResponse.json();const {claimRaw}=await inspectProof(lifecycle);
-const ownResponse=await get('/api/audit?mode=live&market='+lifecycle.market);assert.equal(ownResponse.status,200);
-const own=await ownResponse.json();await verifyReceipt(own);
+const own=await liveAudit(lifecycle.market);await verifyReceipt(own);
 assert.equal(own.mode,'live');assert.equal(own.market.authority,lifecycle.authority);
 assert.equal(own.verdict.status,'match');assert.equal(own.actual,'YES');assert.ok(own.chain.slot>=lifecycle.steps.claim.slot);
 console.log('Verified owned market, four finalized transactions and '+claimRaw+' raw mUSDC payout.');
