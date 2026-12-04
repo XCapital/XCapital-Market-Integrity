@@ -125,3 +125,14 @@ test('public asset routes share the source allowlist and pin the approved icon',
   await assert.rejects(names(), /Unapproved binary/);
   await assert.rejects(buildPublicSource(source, output), /Unapproved binary/);
 });
+
+test('the public screencast is pinned to the reviewed video bytes',async t=>{
+  const {source,write}=await fixture(t);
+  const file='public/walkthrough.mp4';
+  const bytes=await fs.readFile(new URL('../'+file,import.meta.url));
+  await write(file,bytes);
+  const list=async()=>{for await(const asset of readPublicAssets(source))if(asset.route==='/walkthrough.mp4')return asset.data;};
+  assert.deepEqual(await list(),bytes);
+  const changed=Buffer.from(bytes);changed[changed.length-1]^=1;await write(file,changed);
+  await assert.rejects(list(),/Unapproved binary asset/);
+});

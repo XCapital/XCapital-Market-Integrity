@@ -11,13 +11,16 @@ const get=path => origin ? fetch(new URL(path, origin)) : worker.fetch(new Reque
 const manifestResponse=await get('/release.json');assert.equal(manifestResponse.status,200);
 const manifest=await manifestResponse.json();assert.match(manifest.publicCommit,/^[a-f0-9]{40}$/);
 const ref=await get('/source.git/refs/heads/main');assert.equal((await ref.text()).trim(),manifest.publicCommit);
-for (const path of ['/', '/rulebook','/source','/lifecycle','/docs/LIFECYCLE.md','/docs/DEMO.md','/docs/SUBMISSION.md','/source.git/HEAD','/xcapital-market-integrity.zip']) {
+for (const path of ['/', '/rulebook','/source','/lifecycle','/docs/LIFECYCLE.md','/docs/COMPETITION.md','/docs/AUDIT.md','/walkthrough.mp4','/docs/DEMO.md','/docs/SUBMISSION.md','/source.git/HEAD','/xcapital-market-integrity.zip']) {
   const res=await get(path); assert.equal(res.status,200,path);
   if(path.endsWith('.zip')) {
     const bytes=Buffer.from(await res.arrayBuffer());assert.equal(bytes.readUInt32BE(),0x504b0304);
     assert.equal(bytes.length,manifest.bytes);assert.equal(createHash('sha256').update(bytes).digest('hex'),manifest.sha256);
   }
-  else assert.ok((await res.text()).length>10,path);
+  else if(path.endsWith('.mp4')) {
+    assert.equal(res.headers.get('content-type'),'video/mp4');
+    const bytes=Buffer.from(await res.arrayBuffer());assert.equal(bytes.toString('ascii',4,8),'ftyp');
+  } else assert.ok((await res.text()).length>10,path);
 }
 const addresses=[['EhWN1Q3RqHmMG2sWtJYFUTPckbs8Xx6nMQpQEcfVWyTw','corroborated'],['8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ','ambiguous']];
 let registry,workbenchAudit;

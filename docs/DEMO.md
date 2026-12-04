@@ -1,10 +1,27 @@
-# Two-minute demonstration
+# English demonstration scripts
 
-| Time | Show | What to verify |
+## 35-second product introduction
+
+| Time | On screen | Voiceover |
 | --- | --- | --- |
-| 0:00–0:25 | Open the workbench with no wallet. | XCapital’s market displays its recorded YES and the independent Bitcoin result. Read the audit mode and observation time. |
-| 0:25–1:00 | Follow **Trace the winning payout**, then open the fourth transaction. | The operator bought 9.510989 YES and redeemed them for 9.510989 test mUSDC after expiry. Each stage links to Solana Explorer. |
-| 1:00–1:30 | Open the [$72.30 market](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ). | The authority recorded NO. The high touched the inclusive threshold. The operator needs the tick-selection rule to close the review. |
-| 1:30–2:00 | Open the saved audit, then export its JSON or follow **Run live audit**. | The saved result carries its own slot and timestamp. Live mode queries the account and reports missing external evidence explicitly. |
+| 0–7 s | Open the workbench on the owned Bitcoin market. Frame the recorded and reference outcomes. | “A trader asks why YES paid. I can check the settlement from its Solana address without connecting a wallet.” |
+| 7–16 s | Open **Trace the winning payout**. Show the fourth Explorer link and redemption amount. | “Our pm-AMM market recorded YES. These four signed devnet transactions take it from funding to redemption of 9.510989 test mUSDC.” |
+| 16–27 s | Open **Review the $72.30 decision**. Show the candle high and the recorded NO. | “This other market also settled, but the high touched its inclusive threshold. Which trade did the creator mean? The minute alone cannot tell us.” |
+| 27–35 s | Select **Download review note**, then **Export JSON**. | “I send the authority that precise question. A second reviewer gets the sources, slot and receipt needed to reproduce my finding.” |
 
-The own-market demo uses a historical Bitcoin outcome and one test wallet. To repeat verification without signing transactions, run `npm run verify:lifecycle -- --live` from the public source checkout.
+The existing 34-second public recording shows the verified payout and Coinbase case in the v9.1 interface. The script above includes the new operator export. [Watch the captioned recording](https://xcapital-market-integrity.skyguyeth.chatgpt.site/walkthrough.mp4)
+
+## 105-second technical walkthrough
+
+| Time | On screen | Voiceover |
+| --- | --- | --- |
+| 0–12 s | Open the workbench. Point to the mode, observation time, slot and account address. | “Support has a payout question. I start with its actual market address. This label tells me when the account was observed and whether I am reading a saved receipt.” |
+| 12–30 s | Expand the owned market’s integrity checks. Show the two Bitcoin links. | “One finalized Solana read ties the market to the vault and both outcome mints. The on-chain name binds block 840,000 to a strict threshold of 3,000 transactions. Both indexers counted 3,050.” |
+| 30–47 s | Open the lifecycle and the fourth transaction, then return. | “The same test wallet supplied liquidity and bought YES. After expiry the authority resolved YES. The last transaction burns 9.510989 YES and returns the same amount of test collateral. The historical block was known when this demonstration started.” |
+| 47–71 s | Select **Review the $72.30 decision**. Point to the time, inclusive threshold and both source rows. | “This third-party market recorded NO. The minute ranged from 72 dollars and 23 cents to exactly 72 dollars and 30 cents. Equality qualifies. Both Coinbase interfaces describe one venue, and a minute candle cannot identify the intended tick.” |
+| 71–86 s | Download the note and JSON from this saved report. Show their matching SHA-256. | “I can hand the resolution authority a specific request for the observation second or tick rule. The slot, sources and digest travel with the review. The JSON preserves the underlying evidence.” |
+| 86–105 s | Show the source page and run the offline verification command below. Show **Run live audit** separately. | “Anyone can check the receipt locally, then request fresh readings. A live read has its own timestamp. If providers are unavailable, the saved observation retains its original date and the strict live check reports the outage.” |
+
+From a public checkout after `npm ci`, run `npm run verify -- public/evidence/report-8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ.json`. To verify the original four signed transactions against devnet use `npm run verify:lifecycle -- --live`. Both are read-only.
+
+[Open the workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [Four signed transactions](https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle) · [Independent source checkout](https://xcapital-market-integrity.skyguyeth.chatgpt.site/source)

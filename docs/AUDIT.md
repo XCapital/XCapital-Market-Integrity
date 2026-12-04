@@ -1,0 +1,41 @@
+# Release verification
+
+A reviewer can reproduce the public source checkout and the four devnet receipts using read-only commands. Install Git, npm and Node.js 24.5 or later.
+
+```sh
+git clone https://xcapital-market-integrity.skyguyeth.chatgpt.site/source.git xcapital-market-integrity
+cd xcapital-market-integrity
+git fsck --full --strict
+npm ci
+npm test
+npm audit --audit-level=low
+npm run build
+sha256sum dist/download/xcapital-market-integrity.zip
+for receipt in public/evidence/report-*.json; do npm run verify -- "$receipt" || exit 1; done
+npm run verify:lifecycle -- --live
+```
+
+Compare the ZIP hash and checkout commit with the [release manifest](https://xcapital-market-integrity.skyguyeth.chatgpt.site/release.json). The supplied archive has one neutral public Git snapshot. The build rejects unapproved binaries, symlinks, credential-shaped material and keypair arrays. The captioned video and icon are individually hash-pinned. Private development files, hosting configuration and signer state are outside the public release.
+
+## Verification of the 9.2 release candidate
+
+The release checkout passed 83 automated tests. The dependency audit reported zero known advisories. Offline replay reproduced all four exported market reports. Read-only devnet replay matched the four previously recorded transactions, the Bitcoin evidence and the redemption of 9.510989 test mUSDC. These results cover the tested version and the observations at test time.
+
+## Public service checks
+
+```sh
+base=https://xcapital-market-integrity.skyguyeth.chatgpt.site
+npm run smoke -- "$base"
+npm run smoke:workbench -- "$base"
+npm run smoke:coinbase -- "$base"
+```
+
+The first command requires the public server to enumerate a recent, complete finalized directory. The second requires a live directory through the workbench and verifies the actual published browser module. Each verifies the account verdicts, the four signed lifecycle steps and the payout. The Coinbase check separately requires recent live account reads and both named venue interfaces.
+
+## Trust boundaries and availability
+
+- The HTTP application reads public accounts and source records. No signing key, wallet connection, arbitrary RPC relay, transaction submission or writable end-user route is part of the deployed app. The separate historical lifecycle tool requires explicit local operator setup.
+- Chain identity and derived account relationships are verified. Finality, historical balances and inner instructions rely on the serving RPC. A digest detects edits to a receipt. A reviewer can independently read the sources to check its origin.
+- External HTTP targets are fixed by the adapters. Market and source text is inserted as text. A same-origin content security policy limits scripts, frames and connections. The review-note download accepts HTTPS links from the five cited evidence hosts and removes control characters from human-readable source text.
+- Shared RPCs can deny or throttle server egress. The server honors provider cooldowns and tries a configured endpoint first. The browser has an independent read path. When both paths fail, a featured capture still carries its original mode, timestamp and slot. The strict live server endpoint returns 503 when it cannot retrieve a full directory.
+- To provision a server RPC, store a devnet URL as the production secret `SOLANA_DEVNET_RPC_URL`, with permission for `getGenesisHash`, finalized `getProgramAccounts` and `getMultipleAccounts`. Apply the runtime configuration and run the **first** public smoke command again. The URL is never required in the browser or a review note.

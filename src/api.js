@@ -10,7 +10,7 @@ import {directoryView} from './directory-view.js';
 
 const providers = [RPC_URL, 'https://solana-devnet.api.onfinality.io/public', 'https://solana-devnet.g.alchemy.com/v2/demo'];
 const addressPattern = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
-const json = (body,status=200) => Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+const json = (body,status=200,extraHeaders={}) => Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...extraHeaders}});
 
 // Keep only completed results in shared state. Worker request-scoped I/O must
 // finish in the request that created it, even when two users arrive together.
@@ -33,12 +33,15 @@ export function createApi({captures = {}, queue = listRegistry, read = readMarke
   let lastDirectory=directoryRelease;
   // Genesis and the account read must come from the same provider. Each fallback
   // repeats the complete operation; there is no cross-provider page aggregation.
-  async function fromProviders(operation, endpoints) {
+  async function fromProviders(operation, endpoints, method) {
     let lastError;
     const failures=[];
     const deadline=Date.now()+14000;
-    for (const endpoint of rpcUrl ? [rpcUrl] : endpoints) {
-      const paused=cooldowns.get(endpoint);
+    const candidates=[...new Set([rpcUrl,...endpoints].filter(Boolean))];
+    for (const endpoint of candidates) {
+      const methodKey=method+'@'+endpoint;
+      const general=cooldowns.get(endpoint);
+      const paused=general?.until>Date.now()?general:cooldowns.get(methodKey);
       if(paused?.until>Date.now()){
         failures.push(paused.reason);lastError=new Error(paused.reason);continue;
       }
@@ -64,16 +67,22 @@ export function createApi({captures = {}, queue = listRegistry, read = readMarke
         failures.push(reasonLabel);
         if([403,429,503].includes(error.status)){
           const hold=error.retryAfterMs ?? (error.status===403?300000:30000);
-          cooldowns.set(endpoint,{until:Date.now()+hold,reason:reasonLabel});
+          // A 403 for one method does not revoke access to other methods.
+          const key=error.status===403 && match?.[1]===method ? methodKey : endpoint;
+          cooldowns.set(key,{until:Date.now()+hold,reason:reasonLabel});
         }
       }
     }
+    const now=Date.now();
+    const availableAt=endpoint=>Math.max(cooldowns.get(endpoint)?.until??0,cooldowns.get(method+'@'+endpoint)?.until??0);
+    const firstRetry=Math.min(...candidates.map(availableAt));
+    if(firstRetry>now)lastError.retryInSeconds=Math.ceil((firstRetry-now)/1000);
     lastError.providerFailures=failures;
     throw lastError;
   }
   const genesis=new Map();
   const readCached = address => memoize(cache,`account:${address}`,45000,()=>fromProviders(
-    options=>read(address,options),[...providers,'https://solana-devnet.gateway.tatum.io']));
+    options=>read(address,options),['https://solana-devnet.gateway.tatum.io',...providers],'getMultipleAccounts'));
   return async request => {
     const url = new URL(request.url);
     if(request.method!=='GET') return json({error:'Use GET for this read-only API.'},405);
@@ -97,14 +106,18 @@ export function createApi({captures = {}, queue = listRegistry, read = readMarke
       if(mode==='captured') return json(directoryView(directoryRelease,'captured',featured));
       try {
         const live=await memoize(cache,'queue',120000,async()=>{
-          const index=await fromProviders(queue,providers);
-          if(index.markets.length!==index.total) throw new Error('RPC returned an incomplete registry.');
+          const index=await fromProviders(async options=>{
+            const directory=await queue(options);
+            if(!Array.isArray(directory.markets) || directory.markets.length!==directory.total) throw new Error('RPC returned an incomplete registry.');
+            return directory;
+          },providers,'getProgramAccounts');
           lastDirectory=index;
           return directoryView(index,'live',featured);
         });
         return json(live);
       } catch (error) {
-        if(mode==='live') return json({error:'A complete finalized live directory is temporarily unavailable.',diagnostics:error.providerFailures},503);
+        if(mode==='live') return json({error:'A complete finalized live directory is temporarily unavailable.',diagnostics:error.providerFailures},503,
+          error.retryInSeconds ? {'Retry-After':String(error.retryInSeconds)} : {});
         return json({...directoryView(lastDirectory,'captured',featured),
           warning:'Live registry temporarily unavailable. The entire directory below is from the displayed finalized slot.'});
       }

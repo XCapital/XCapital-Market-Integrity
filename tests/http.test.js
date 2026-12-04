@@ -49,6 +49,32 @@ test('full registry survives an RPC outage as a dated snapshot and strict live r
 test('limited RPCs are paused between requests while the full saved registry remains available',async()=>{
   let attempts=0;const api=createApi({queue:async()=>{attempts++;throw Object.assign(new Error('Devnet RPC getProgramAccounts: HTTP 429'),{status:429,retryAfterMs:60000});}});
   const a=await api(req('/api/markets?mode=live'));assert.equal(a.status,503);assert.equal(attempts,3);
+  assert.ok(Number(a.headers.get('Retry-After'))>0 && Number(a.headers.get('Retry-After'))<=60);
   const b=await (await api(req('/api/markets'))).json();assert.equal(b.mode,'captured');assert.equal(b.scope,'full');
   assert.equal(attempts,3);
+});
+
+test('a configured RPC is preferred, and an incomplete result is retried at a different provider',async()=>{
+  const dedicated='https://project.invalid/devnet';
+  const calls=[];
+  const api=createApi({rpcUrl:dedicated,queue:async({rpcUrl})=>{
+    calls.push(rpcUrl);
+    const markets=[{address:market,name:report.market.name,endTs:report.market.endTs,resolved:true}];
+    return {markets,total:rpcUrl===dedicated?2:1,slot:report.chain.slot,observedAt:report.chain.observedAt,programId:report.chain.programId,genesisHash:report.chain.genesisHash};
+  }});
+  const result=await (await api(req('/api/markets?mode=live'))).json();
+  assert.equal(result.mode,'live');assert.equal(result.total,1);
+  assert.deepEqual(calls,[dedicated,'https://api.devnet.solana.com']);
+});
+
+test('a denied enumeration method leaves account reads available and diagnostics redact provider URLs',async()=>{
+  const dedicated='https://project.invalid/devnet';
+  const reads=[];
+  const api=createApi({rpcUrl:dedicated,queue:async()=>{throw Object.assign(new Error('Devnet RPC getProgramAccounts: HTTP 403'),{status:403});},
+    read:async(address,{rpcUrl})=>{reads.push(rpcUrl);throw Error('Provider failed '+rpcUrl);}});
+  const denied=await api(req('/api/markets?mode=live'));assert.equal(denied.status,503);
+  assert.doesNotMatch(await denied.text(),/project\.invalid/);
+  const account=await api(req('/api/audit?market='+market+'&mode=live'));
+  assert.equal(reads[0],dedicated);assert.equal(account.status,503);
+  assert.doesNotMatch(await account.text(),/project\.invalid/);
 });

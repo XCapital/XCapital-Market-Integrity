@@ -110,4 +110,5 @@ test('full directory includes all matching collateral types and reads one compac
   assert.equal(directory.total,1);assert.equal(directory.markets[0].name,'SOL up or down? 15m round');
   assert.equal(directory.markets[0].winningSide,2);assert.equal(directory.slot,raw.accounts.context.slot);
   await assert.rejects(listRegistry({fetchImpl:transport([row,row])}),/duplicate/);
+  await assert.rejects(listRegistry({fetchImpl:transport([{...row,pubkey:[row.pubkey]}])}),/Invalid/);
 });

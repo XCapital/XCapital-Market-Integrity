@@ -50,6 +50,6 @@ export default {async fetch(request,env,ctx){
     return {body:Uint8Array.from(atob(assets[name]),ch=>ch.charCodeAt(0)),type:contentType(name)};
   }}),${JSON.stringify(release)});return handler(request,ctx);
 }};`;
-await build({stdin:{contents:worker,resolveDir:root,sourcefile:'worker.js'},outfile:resolve(dist,'server','index.js'),bundle:true,minify:true,format:'esm',platform:'browser',target:'es2022',legalComments:'eof'});
+await build({stdin:{contents:worker,resolveDir:root,sourcefile:'worker.js'},outfile:resolve(dist,'server','index.js'),bundle:true,minify:true,format:'esm',platform:'browser',target:'es2022',legalComments:'eof',banner:{js:'/*! Bundled dependency notices: /docs/THIRD-PARTY.md */'}});
 try {const manifest=resolve(root,'.openai/hosting.json');await readFile(manifest);await mkdir(resolve(dist,'.openai'),{recursive:true});await copyFile(manifest,resolve(dist,'.openai/hosting.json'));} catch(e){if(e.code!=='ENOENT')throw e;}
 console.log(`Built Worker with ${Object.keys(assets).length} resources and ${Object.keys(captures).length} checked captures.`);

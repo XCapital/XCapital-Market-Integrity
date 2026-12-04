@@ -23,11 +23,14 @@ const disallowedContent = [
 ];
 
 const staticAssets = new Set([
-  'app.js', 'fingerprint.js', 'guide.css', 'icon.ico', 'index.html', 'rulebook.html',
+  'app.js', 'review-note.js', 'walkthrough.mp4', 'fingerprint.js', 'guide.css', 'icon.ico', 'index.html', 'rulebook.html',
   'lifecycle.html', 'lifecycle.css', 'rulebook.js', 'source.html', 'source.js', 'styles.css',
 ]);
-// The only binary asset approved for distribution. A replacement gets a new review.
-const iconHash = '19043596cbc09bacec96708f0b6e86db47b79a36b2e88b3ce0d49e217d117ea8';
+// Reviewed binary assets are content-pinned before they can enter either release.
+const binaryAssets = new Map([
+  ['public/icon.ico', '19043596cbc09bacec96708f0b6e86db47b79a36b2e88b3ce0d49e217d117ea8'],
+  ['public/walkthrough.mp4', 'f90a63a7f75e89fc4f637ace66cccb94686cd4a93f18e9c82876e624a233b524'],
+]);
 const evidencePath = /^evidence\/(?:lifecycle|pm-amm-devnet-market|settlement-transaction|(?:raw|report)-[A-Za-z0-9][A-Za-z0-9-]{0,80})\.json$/;
 
 const fixedDate = '2000-01-01T00:00:00Z';
@@ -85,15 +88,15 @@ async function* approvedFiles(project, relative) {
     }
     return;
   }
-  const icon = relative === 'public/icon.ico';
-  if (!stat.isFile() || (!icon && !rootFiles.includes(relative) && !extensions.has(path.extname(relative)))) return;
+  const binaryHash = binaryAssets.get(relative);
+  if (!stat.isFile() || (!binaryHash && !rootFiles.includes(relative) && !extensions.has(path.extname(relative)))) return;
   if (stat.nlink !== 1 || stat.size > 5 * 1024 * 1024) throw new Error(`Unexpected public source file: ${relative}`);
   const file = await fs.open(source, constants.O_RDONLY | constants.O_NOFOLLOW);
   let bytes;
   try { bytes = await file.readFile(); } finally { await file.close(); }
-  if (icon) {
-    if (bytes.length !== 4632 || createHash('sha256').update(bytes).digest('hex') !== iconHash) {
-      throw new Error('Unapproved binary asset: public/icon.ico');
+  if (binaryHash) {
+    if (createHash('sha256').update(bytes).digest('hex') !== binaryHash) {
+      throw new Error('Unapproved binary asset: '+relative);
     }
   } else {
     checkText(bytes, relative);
@@ -109,7 +112,7 @@ export async function* readPublicAssets(projectRoot) {
 }
 
 export async function* readReviewerGuides(projectRoot) {
-  for(const name of ['DEMO.md','SUBMISSION.md','LIFECYCLE.md']) {
+  for(const name of ['DEMO.md','SUBMISSION.md','LIFECYCLE.md','COMPETITION.md','AUDIT.md','LINEAGE.md','THIRD-PARTY.md']) {
     for await(const file of approvedFiles(await fs.realpath(projectRoot),'docs/'+name)) {
       yield {route:'/'+file.relative,data:file.bytes};
     }

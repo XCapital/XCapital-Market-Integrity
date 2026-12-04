@@ -103,7 +103,7 @@ function decodeMarket(address, info) {
 function rpcClient({ rpcUrl = RPC_URL, fetchImpl = globalThis.fetch, signal } = {}) {
   const requestSignal = signal ?? AbortSignal.timeout(10000);
   return async (method, params = []) => {
-    const response = await fetchImpl(rpcUrl, { method: 'POST', signal: requestSignal,
+    const response = await fetchImpl(rpcUrl, { method: 'POST', signal: requestSignal, redirect: 'error',
       headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
     if (!response.ok) {
       const error=new Error(`Devnet RPC ${method}: HTTP ${response.status}`);
@@ -190,7 +190,7 @@ export async function listRegistry(options = {}) {
   if (!Array.isArray(list.value)) throw new Error('RPC omitted the market directory.');
   const addresses = new Set();
   const markets = list.value.map(({pubkey:address,account}) => {
-    if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(address) || addresses.has(address) || (account.space !== undefined && account.space !== MARKET_SIZE)) {
+    if (typeof address!=='string' || !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(address) || addresses.has(address) || (account.space !== undefined && account.space !== MARKET_SIZE)) {
       throw new Error('Invalid or duplicate market in the RPC directory.');
     }
     addresses.add(address);

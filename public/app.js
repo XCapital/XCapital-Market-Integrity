@@ -1,3 +1,4 @@
+import {operatorAction,reviewNote} from './review-note.js';
 import { drawFingerprint } from './fingerprint.js';
 
 const $ = id => document.getElementById(id);
@@ -205,7 +206,8 @@ function headline(report) {
   foot.append(el('span','chain-meta',label.charAt(0).toUpperCase()+label.slice(1)),
     link('View on Solana Explorer','https://explorer.solana.com/address/'+encodeURIComponent(market.address)+'?cluster=devnet'));
   head.append(top,foot);
-  const comparison=market.reference && initial.find(r=>r.market.reference && r.market.address!==market.address);
+  const comparison=market.address===ownedAddress ? initial.find(r=>r.verdict.status==='ambiguous') :
+    market.reference && initial.find(r=>r.market.reference && r.market.address!==market.address);
   if(market.address===ownedAddress) head.append(link('Trace the winning payout →','/lifecycle','case-link'));
   if(comparison) {
     const swap=action(comparison.verdict.status==='ambiguous'?'Compare the $72.30 threshold touch':'Compare the $100 settlement',()=>choose(comparison.market.address,'push'),'case-link');
@@ -228,20 +230,13 @@ function conclusion(report) {
     }
     block.append(outcomes);
   }
-  const guidance={
-    ambiguous:'Request the observation second or tick-selection rule from the resolution authority before accepting the payout.',
-    mismatch:'Hold approval and compare the signed resolution against the rule and both block records.',
-    contradicted:'Escalate to the resolution authority with the recorded side, candle and transaction.',
-    source_conflict:'Hold approval until the two sources agree on the observation.',
-    unavailable:'Retry the live evidence before approving settlement. A dated receipt is available for featured markets.',
-    unbound:'Document the source, cutoff and tie-breaking rule before attempting outcome verification.',
-    unresolved:'The authority has not recorded a winning side. Check expiry before taking settlement action.',
-    match:'Compare the signed resolution and redemption before closing the payout review.',
-    corroborated:'Retain the two candle records and confirm that the authority used the stated observation method.',
-    identity_incomplete:'Review the market and token account identities before approving the payout.',
-    pending:'Wait for the required observation window or confirmations, then recheck.'
-  }[verdict.status];
-  if(guidance){const next=el('p','operator-action');next.append(el('strong','','Operator review · '),document.createTextNode(guidance));block.append(next);}
+  const guidance=operatorAction(verdict.status);
+  if(guidance) {
+    const next=el('div','operator-action');
+    next.append(el('strong','','Operator review · '),document.createTextNode(guidance),
+      action('Download review note',()=>exportFile(report,reviewNote(report),'text/plain','txt'),'case-link'));
+    block.append(next);
+  }
   return block;
 }
 const statusLabels={pass:['✓','Pass'],warn:['!','Review'],fail:['×','Fail'],unknown:['?','Unknown']};
@@ -405,10 +400,14 @@ async function choose(address,mode='push',force=false) {
 }
 function download() {
   if(!state.report) return;
-  const blob=new Blob([JSON.stringify(state.report,null,2)+'\n'],{type:'application/json'});
-  const url=URL.createObjectURL(blob);const a=el('a');a.href=url;
-  a.download='xcapital-'+state.report.market.address+'.json';document.body.append(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),2000);mark('JSON audit exported.');
+  exportFile(state.report,JSON.stringify(state.report,null,2)+'\n','application/json','json');
+}
+function exportFile(report,content,type,extension) {
+  const url=URL.createObjectURL(new Blob([content],{type}));
+  const a=el('a');a.href=url;a.download='xcapital-'+report.market.address+'.'+extension;
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  mark(extension==='json'?'JSON audit exported.':'Operator review note exported.');
 }
 async function share(event) {
   const node=event.currentTarget;
