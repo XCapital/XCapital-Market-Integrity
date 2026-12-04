@@ -45,3 +45,10 @@ test('full registry survives an RPC outage as a dated snapshot and strict live r
   assert.equal(directory.markets.length,directory.total);assert.ok(directory.total>100);
   assert.equal((await handle(req('/api/markets?mode=live'))).status,503);
 });
+
+test('limited RPCs are paused between requests while the full saved registry remains available',async()=>{
+  let attempts=0;const api=createApi({queue:async()=>{attempts++;throw Object.assign(new Error('Devnet RPC getProgramAccounts: HTTP 429'),{status:429,retryAfterMs:60000});}});
+  const a=await api(req('/api/markets?mode=live'));assert.equal(a.status,503);assert.equal(attempts,3);
+  const b=await (await api(req('/api/markets'))).json();assert.equal(b.mode,'captured');assert.equal(b.scope,'full');
+  assert.equal(attempts,3);
+});

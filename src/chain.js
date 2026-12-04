@@ -1,3 +1,4 @@
+import {retryDelay} from './retry-after.js';
 import { ed25519 } from '@noble/curves/ed25519';
 
 // The binary layout, discriminator and PDA seeds are pinned to this release.
@@ -104,7 +105,11 @@ function rpcClient({ rpcUrl = RPC_URL, fetchImpl = globalThis.fetch, signal } = 
   return async (method, params = []) => {
     const response = await fetchImpl(rpcUrl, { method: 'POST', signal: requestSignal,
       headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
-    if (!response.ok) throw new Error(`Devnet RPC ${method}: HTTP ${response.status}`);
+    if (!response.ok) {
+      const error=new Error(`Devnet RPC ${method}: HTTP ${response.status}`);
+      error.status=response.status;error.retryAfterMs=retryDelay(response.headers.get('Retry-After'));
+      throw error;
+    }
     const packet = await response.json();
     if (packet.error) throw new Error(`Devnet RPC ${method}: ${packet.error.message ?? packet.error.code}`);
     if (packet.jsonrpc !== '2.0' || packet.id !== 1 || !Object.hasOwn(packet, 'result')) throw new Error(`Malformed devnet RPC response for ${method}.`);

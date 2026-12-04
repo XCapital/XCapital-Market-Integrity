@@ -1,3 +1,4 @@
+import {retryDelay} from './retry-after.js';
 /**
  * A corroboration adapter for existing pm-AMM accounts that explicitly name
  * SOL, Coinbase, a dollar threshold, a UTC minute and a date. Coinbase is the
@@ -78,12 +79,13 @@ async function observe(config, timestamp, fetchImpl, signal, candles) {
     }, detail: '', previous: null, candle: null, error: null,
   };
   try {
-    const read=()=>fetchImpl(config.url,{signal,headers:{Accept:'application/json','User-Agent':'XCapital-Market-Integrity/8.0 (+https://xcapital-market-integrity.skyguyeth.chatgpt.site/source)'},
+    if(candles?.paused?.(config.url))throw new Error('HTTP 429 (provider cooldown)');
+    const read=()=>fetchImpl(config.url,{signal,headers:{Accept:'application/json','User-Agent':'XCapital-Market-Integrity/9.0 (+https://xcapital-market-integrity.skyguyeth.chatgpt.site/source)'},
       cf:{cacheEverything:true,cacheTtlByStatus:{'200-299':ttl,'400-599':0}}});
     let response=await read();
     for(let attempt=0;attempt<2 && [429,502,503,504].includes(response.status);attempt++){
       const after=response.headers.get('Retry-After');
-      const waitMs=after==null?1000*(attempt+1):/^\d+$/.test(after)?Number(after)*1000:Date.parse(after)-Date.now();
+      const waitMs=retryDelay(after) ?? 1000*(attempt+1);
       if(Number.isFinite(waitMs) && waitMs<=6000) {
         await response.body?.cancel();
         await new Promise(resolve=>setTimeout(resolve,Math.max(0,waitMs)));
@@ -92,6 +94,7 @@ async function observe(config, timestamp, fetchImpl, signal, candles) {
       }else break;
     }
     if (!response.ok) {
+      if(response.status===429)candles?.pause?.(config.url,retryDelay(response.headers.get('Retry-After')) ?? 30000);
       let detail='';
       try {
         const body=await response.json();

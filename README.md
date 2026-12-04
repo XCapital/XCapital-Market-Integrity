@@ -4,7 +4,7 @@ A support operator reviewing a prediction-market payout can start with one Solan
 
 [Open the workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [English submission description](docs/SUBMISSION.md) · [Two-minute demo](docs/DEMO.md) · [Devnet transaction evidence](docs/DEVNET-RECEIPTS.md)
 
-The 5.2 release included a full directory snapshot of 4,668 binary market accounts at finalized devnet slot 529,007,481. A separate address-only program scan at slot 529,007,537 returned the same set. The live count changes as markets are created or closed.
+Version 9 opens the operator-owned market. Select **Trace the winning payout** to inspect all four finalized transactions. Use **Open saved audit** to review a verified release receipt without external providers, or **Run live audit** to request a current account observation. Every report names its mode and observation time. The release registry contains 6,741 distinct binary markets at finalized slot 529,470,985 on 4 December 2026. Its live count changes as devnet markets open or close.
 
 ## Follow an XCapital-owned market
 

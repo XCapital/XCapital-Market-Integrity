@@ -16,6 +16,8 @@ npm run verify:lifecycle -- --live
 npm run smoke:coinbase
 ```
 
+The observed payout was 9.510989 mUSDC for 9.510989 YES. ClaimWinnings burned the winning balance and closed both outcome token accounts. The verifier checks the SPL burn and closure instructions and post-transaction lamport balances.
+
 The offline verifier checks all four Ed25519 signatures, reconstructs the exact signed instruction messages and derives the market, mints and token accounts. It checks the funding, purchase, resolution order, token burn and mock USDC payout against recorded execution metadata. The live verifier reads all four transactions from a finalized Solana devnet RPC, revalidates the market and reads both Bitcoin sources. The signed messages establish what the authority authorized. Chain execution, token balances, slots and timestamps are observations from the RPC provider.
 
 ## Run a separate devnet demonstration

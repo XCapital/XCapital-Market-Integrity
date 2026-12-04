@@ -3,6 +3,7 @@ import {listRegistry, readMarket, RPC_URL} from './chain.js';
 import {auditAccount} from './audit.js';
 import {auditMarketRule, parseRule} from './rules.js';
 
+import {OWNED_MARKET} from './review-case.js';
 import {candleCache} from './candle-cache.js';
 import {directoryView} from './directory-view.js';
 
@@ -26,20 +27,33 @@ async function memoize(cache, key, ageMs, load, usable = () => true) {
 export function createApi({captures = {}, queue = listRegistry, read = readMarket, fetchImpl = globalThis.fetch, rpcUrl} = {}) {
   const cache = new Map();
   const candles = new Map();
-  const featured=Object.values(captures).find(r=>r?.verdict?.status==='corroborated')?.market.address;
+  const cooldowns = new Map();
+  const featured=captures[OWNED_MARKET]?.market.address ?? Object.values(captures).find(r=>r?.verdict?.status==='corroborated')?.market.address;
   let lastDirectory=directoryRelease;
   // Genesis and the account read must come from the same provider. Each fallback
   // repeats the complete operation; there is no cross-provider page aggregation.
   async function fromProviders(operation, endpoints) {
     let lastError;
     const failures=[];
+    const deadline=Date.now()+14000;
     for (const endpoint of rpcUrl ? [rpcUrl] : endpoints) {
-      try { return await operation({fetchImpl,rpcUrl:endpoint}); }
+      const paused=cooldowns.get(endpoint);
+      if(paused?.until>Date.now()){
+        failures.push(paused.reason);lastError=new Error(paused.reason);continue;
+      }
+      const remaining=deadline-Date.now();
+      if(remaining<=0){lastError??=new Error('RPC deadline exceeded');break;}
+      try {return await operation({fetchImpl,rpcUrl:endpoint,signal:AbortSignal.timeout(Math.min(remaining,6000))});}
       catch (error) {
         lastError=error;
         const reason=String(error?.message ?? '');
         const match=reason.match(/^Devnet RPC (getGenesisHash|getProgramAccounts|getMultipleAccounts): HTTP (\d{3})$/);
-        failures.push(match ? `${match[1]} HTTP ${match[2]}` : error?.name==='TimeoutError' ? 'RPC timeout' : 'RPC response or account validation failed');
+        const reasonLabel=match ? `${match[1]} HTTP ${match[2]}` : error?.name==='TimeoutError' ? 'RPC timeout' : 'RPC response or account validation failed';
+        failures.push(reasonLabel);
+        if([403,429,503].includes(error.status)){
+          const hold=error.retryAfterMs ?? (error.status===403?300000:30000);
+          cooldowns.set(endpoint,{until:Date.now()+hold,reason:reasonLabel});
+        }
       }
     }
     lastError.providerFailures=failures;

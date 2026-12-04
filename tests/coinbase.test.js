@@ -158,3 +158,17 @@ test('completed historical observations retain their original response time thro
   assert.equal(first.status,'corroborated');assert.deepEqual(first.sources,second.sources);
   assert.equal(second.sources[0].responseDate,'2026-12-02T10:50:00.000Z');assert.equal(io.calls.length,2);
 });
+
+test('a provider Retry-After suppresses additional upstream calls and cannot produce valid evidence',async()=>{
+  const {candleCache}=await import('../src/candle-cache.js');
+  const candles=candleCache(new Map(),'https://audit.test',null);
+  const io=coinbaseMock();let reads=0;
+  const fetchImpl=(url,init)=>{
+    if(new URL(url).hostname==='api.exchange.coinbase.com'){
+      reads++;return Response.json({message:'Public rate limit exceeded'},{status:429,headers:{'Retry-After':'60'}});
+    }
+    return io.fetchImpl(url,init);
+  };
+  for(let i=0;i<2;i++)assert.equal((await auditCoinbaseRule(market,{...io,fetchImpl,candles})).status,'unavailable');
+  assert.equal(reads,1);
+});

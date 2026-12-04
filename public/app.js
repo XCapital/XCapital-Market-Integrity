@@ -141,10 +141,12 @@ async function loadRegistry(refresh=false) {
   queueController?.abort(); queueController=new AbortController();
   $('refresh').disabled=true; $('sync').textContent='Reading registry…';
   let nextAddress=getAddress() || state.selected;
+  const inspecting=Boolean(nextAddress);
+  if(inspecting) void choose(nextAddress,'replace',refresh || !state.report);
   try {
     const signal=queueController.signal;
     const {workbenchDirectory}=await import('./registry-client.js');
-    const data=await workbenchDirectory(()=>request('/api/markets',signal),{signal,onCapture:capture=>{
+    const data=new URL(location.href).searchParams.get('mode')==='captured' ? await request('/api/markets?mode=captured',signal) : await workbenchDirectory(()=>request('/api/markets',signal),{signal,onCapture:capture=>{
       if(id===state.queueRequest) {
         showRegistry(capture);
         $('sync').textContent='Checking live Solana RPC…';
@@ -169,7 +171,7 @@ async function loadRegistry(refresh=false) {
     }
   } finally { if(id===state.queueRequest) $('refresh').disabled=false; }
   // An explicit choice made while refreshing must take precedence.
-  if(nextAddress) await choose(getAddress() || nextAddress,'replace',refresh || !state.report);
+  if(!inspecting && !state.selected && nextAddress) await choose(nextAddress,'replace',refresh || !state.report);
 }
 function factList(entries) {
   const dl=el('dl','fact-list');
@@ -203,7 +205,8 @@ function headline(report) {
   foot.append(el('span','chain-meta',label.charAt(0).toUpperCase()+label.slice(1)),
     link('View on Solana Explorer','https://explorer.solana.com/address/'+encodeURIComponent(market.address)+'?cluster=devnet'));
   head.append(top,foot);
-  const comparison=initial.find(r=>r.market.address!==market.address && initial.some(c=>c.market.address===market.address));
+  const comparison=market.reference && initial.find(r=>r.market.reference && r.market.address!==market.address);
+  if(market.address===ownedAddress) head.append(link('Trace the winning payout →','/lifecycle','case-link'));
   if(comparison) {
     const swap=action(comparison.verdict.status==='ambiguous'?'Compare the $72.30 threshold touch':'Compare the $100 settlement',()=>choose(comparison.market.address,'push'),'case-link');
     head.append(swap);
@@ -225,6 +228,20 @@ function conclusion(report) {
     }
     block.append(outcomes);
   }
+  const guidance={
+    ambiguous:'Request the observation second or tick-selection rule from the resolution authority before accepting the payout.',
+    mismatch:'Hold approval and compare the signed resolution against the rule and both block records.',
+    contradicted:'Escalate to the resolution authority with the recorded side, candle and transaction.',
+    source_conflict:'Hold approval until the two sources agree on the observation.',
+    unavailable:'Retry the live evidence before approving settlement. A dated receipt is available for featured markets.',
+    unbound:'Document the source, cutoff and tie-breaking rule before attempting outcome verification.',
+    unresolved:'The authority has not recorded a winning side. Check expiry before taking settlement action.',
+    match:'Compare the signed resolution and redemption before closing the payout review.',
+    corroborated:'Retain the two candle records and confirm that the authority used the stated observation method.',
+    identity_incomplete:'Review the market and token account identities before approving the payout.',
+    pending:'Wait for the required observation window or confirmations, then recheck.'
+  }[verdict.status];
+  if(guidance){const next=el('p','operator-action');next.append(el('strong','','Operator review · '),document.createTextNode(guidance));block.append(next);}
   return block;
 }
 const statusLabels={pass:['✓','Pass'],warn:['!','Review'],fail:['×','Fail'],unknown:['?','Unknown']};
@@ -326,7 +343,13 @@ async function addSettlementProof(report, anchor) {
 function renderReport(report,warning) {
   state.report=report;
   const pieces=[];
-  if(captureMode(report.mode) || warning) pieces.push(el('p','mode-note',[captureMode(report.mode)?'Captured audit · '+(formatDate(report.chain.observedAt)||'observation time unavailable')+'.':'',warning||''].filter(Boolean).join(' ')));
+  const archived=captureMode(report.mode);
+  const label=archived?'Saved evidence':'Live account audit';
+  const notice=el('div','mode-note audit-mode');
+  notice.append(el('span','',label+' · '+(formatDate(report.chain.observedAt)||'time unavailable')+(warning?' · '+warning:'')));
+  const params=new URLSearchParams({market:report.market.address,mode:archived?'live':'captured'});
+  if(archived||initial.some(r=>r.market.address===report.market.address)) notice.append(link(archived?'Run live audit':'Open saved audit','/?'+params+'#workbench'));
+  pieces.push(notice);
   pieces.push(headline(report),conclusion(report));
   if(report.rule) pieces.push(ruleCard(report));
   pieces.push(checksCard(report));
@@ -353,20 +376,25 @@ async function choose(address,mode='push',force=false) {
     panel.replaceChildren(box('Invalid market address','Use a base58 Solana account address or select a market from the registry.'),guide());
     return;
   }
+  const saved=initial.find(r=>r.market.address===address);
+  const viewMode=new URL(location.href).searchParams.get('mode');
+  if(viewMode==='captured' && saved){renderReport(saved);return;}
   if(!previous) panel.replaceChildren(box('Reading market account','Retrieving the pm-AMM account and its settlement evidence…'));
   try {
-    const viewMode = new URL(location.href).searchParams.get('mode');
     const query = new URLSearchParams({market:address});
     if (viewMode==='captured' || viewMode==='live') query.set('mode',viewMode);
     const data=await request('/api/audit?'+query,reportController.signal);
     if(id!==state.reportRequest) return;
     const report=data.report || data;
     if(report?.market?.address!==address || !report.chain || !report.verdict) throw new Error('The receipt does not identify the requested market.');
-    renderReport(report,data.report?data.warning:null);
+    renderReport(report,data.report?data.warning:report.mode==='captured' && viewMode!=='captured'?'Live sources are temporarily unavailable.':null);
   } catch(error) {
     if(id!==state.reportRequest || error.name==='AbortError') return;
     panel.setAttribute('aria-busy','false');
-    panel.replaceChildren(box('Audit unavailable',error.message,() => choose(address,'replace',true)),guide());
+    if(saved && viewMode!=='live'){renderReport(saved,'Live service unavailable.');return;}
+    const unavailable=box('Live audit unavailable',error.message,() => choose(address,'replace',true));
+    if(saved) unavailable.append(link('Open verified saved audit','/?'+new URLSearchParams({market:address,mode:'captured'})+'#workbench'));
+    panel.replaceChildren(unavailable,guide());
     drawFingerprint(program,'pm-AMM program visualization');
     mark('Audit unavailable');
   }
@@ -405,6 +433,7 @@ $('close-method').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog) dialog.close();});
 drawFingerprint(program,'pm-AMM program visualization');
 const initial=JSON.parse(document.getElementById('verified-cases')?.content.textContent || '[]');
+const ownedAddress=document.getElementById('verified-cases')?.dataset.ownedMarket;
 const selected=initial.find(r=>r.market.address===getAddress()) || (!getAddress() ? initial[0] : null);
 if(initial.length) {
   state.markets=initial.map(r=>r.market); state.total=initial.length; state.featured=initial[0].market.address;
