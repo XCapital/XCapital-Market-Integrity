@@ -315,7 +315,7 @@ function ruleCard(report) {
     card.append(el('p','reference-note','Exchange and Advanced Trade report prices from one venue. The previous close and the named minute’s traded range constrain the reference outcome.'));
   }
   if(report.rule.name && !reference) card.append(el('p','rule-line',report.rule.name));
-  card.append(factList([['Confirmation policy',report.rule.requiredConfirmations != null?report.rule.requiredConfirmations+' Bitcoin blocks':null],['Evidence observed',formatDate(report.evidenceCheckedAt)]]));
+  card.append(factList([['Confirmation policy',report.rule.requiredConfirmations != null?report.rule.requiredConfirmations+' Bitcoin blocks':null],['Evidence check completed',formatDate(report.evidenceCheckedAt)]]));
   return card;
 }
 let settlementArchive;

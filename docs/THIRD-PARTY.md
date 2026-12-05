@@ -23,3 +23,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+## Scope of the project license
+
+The root MIT license applies to XCapital's original software and documentation. Dependencies retain their own licenses. The public Solana and Bitcoin records and Coinbase observations are included as evidence with links to their providers. XCapital grants no rights it does not hold in third-party material, service names or marks. Original interface screenshots and the demo illustrate the released workbench. The pm-AMM program is an external protocol. Its source and notices are maintained upstream. [pm-AMM](https://github.com/sparkfun-labs/pm-amm)

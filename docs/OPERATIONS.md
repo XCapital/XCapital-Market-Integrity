@@ -1,0 +1,65 @@
+# Operating and reproducing Market Integrity
+
+A support operator reviewing a prediction-market payout can start with one Solana address, inspect the authority’s recorded winner, and download the evidence behind the assessment. The workbench reads the PREDICT pm-AMM program on **Solana devnet**. No wallet, account, API key or funds are required.
+
+[Open the workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [English submission description](SUBMISSION.md) · [Narrated demonstration with captions and transcript](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [English video scripts](DEMO.md) · [Devnet transaction evidence](DEVNET-RECEIPTS.md)
+
+Version 10 opens the operator-owned market. Select **Trace the winning payout** to inspect all four finalized transactions. Use **Open saved audit** to review a verified release receipt without external providers, or **Run live audit** to request a current account observation. Every report names its mode and observation time. The release snapshot contains 7,964 discovered binary markets. Four names match the supported Bitcoin or Coinbase rule formats at finalized slot 529,702,985 on 5 December 2026 UTC. The live directory calculates both counts from the same finalized bank. Rule coverage includes ambiguous or unresolved cases. On the owned market the evidence immediately below the verdict shows **3,050 > 3,000 → YES**, with both block records.
+
+
+For an operator handoff, select **Compare the $72.30 threshold touch**. Read the recorded side, reference outcome and candle range. **Download review note** gives the resolution authority the exact question to answer. Attach **Export JSON** from the same observation. The note includes its slot, timestamp, source links and receipt digest.
+
+## Follow an XCapital-owned market
+
+The [market lifecycle](https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle) shows the creation and funding of a new pm-AMM market, a purchase, the authority’s resolution and a winning-token redemption. Review all four signed transactions, or run `npm run verify:lifecycle -- --live` to independently replay the public evidence. [Operator instructions](LIFECYCLE.md)
+
+## Try two real settlements
+
+| Market | What the chain records | What the evidence supports |
+| --- | --- | --- |
+| [SOL ≥ $100 at 10:47 UTC](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=EhWN1Q3RqHmMG2sWtJYFUTPckbs8Xx6nMQpQEcfVWyTw) | NO | Coinbase SOL-USD traded from $72.20 to $72.23 throughout the named minute on 2 December 2026. Its previous close was $72.23. All observations support NO under a spot-trade interpretation. |
+| [SOL ≥ $72.30 at 10:35 UTC](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ) | NO | The low was $72.23 and the high was exactly $72.30. Equality satisfies the threshold. Which tick the authority meant matters, so the result remains ambiguous. |
+
+Both contracts existed independently of XCapital. The workbench links to their actual resolution transactions. The Coinbase Exchange and Advanced Trade endpoints describe trades on one venue. Where settlement preceded the close of the observed minute, the report flags the timing of the retrospective comparison. It cannot certify the creator's unstated methodology.
+
+## Run and reproduce
+
+Install Node.js 24.5 or later, npm and Git. From the project root run:
+
+```sh
+npm ci
+npm test
+npm run build
+npm start
+```
+
+Open `http://localhost:3000`. To run the live end-to-end checks on the bundled Worker, use `npm run smoke`. To check the visitor path including the browser RPC fallback, run `npm run smoke:workbench -- https://xcapital-market-integrity.skyguyeth.chatgpt.site`. Both smoke tests require a recent, full live directory and live account reports. To check the server path against a running instance, use `npm run smoke -- http://localhost:3000`. To compare archived output with current source records:
+
+```sh
+npm run verify -- public/evidence/report-EhWN1Q3RqHmMG2sWtJYFUTPckbs8Xx6nMQpQEcfVWyTw.json --live
+node --use-env-proxy scripts/devnet-demo.cjs > settlement-live.json
+```
+
+Without `--live`, the verifier checks the receipt checksum, re-derives the addresses and replays the rules from the included evidence. With `--live`, it independently reads the account and market data again. The transaction verifier checks the original Ed25519 signatures and the resolution invocation reported in finalized execution metadata. Account snapshots and inner-instruction metadata rely on the RPC provider. A fresh archive can be produced with `node --use-env-proxy scripts/capture.mjs MARKET_ADDRESS`.
+
+## Architecture and evidence boundaries
+
+- **Solana reader** — `src/chain.js` pins the devnet genesis hash and pm-AMM program ID. Each inspection reads the market, collateral vault and YES/NO token mints at one finalized bank. It checks ownership, Anchor layout, derived addresses, token authorities and settlement encoding. The searchable directory enumerates every current 443-byte binary Market account across collateral mints in a single finalized bank. Registry discovery filters by the program, discriminator and size. Account inspection additionally checks the supported devnet mUSDC collateral. Other pm-AMM account types, including commitment vaults and group wrappers, are outside the binary directory.
+- **Settlement adapters** — `src/coinbase.js` checks an explicit SOL-USD minute against both Coinbase interfaces and includes the previous close. `src/rules.js` interprets the exact name `XCI1:BTC:<height>:TXS><threshold>` using two Bitcoin explorers, an agreed block and six confirmations. The [rule preflight](https://xcapital-market-integrity.skyguyeth.chatgpt.site/rulebook) evaluates proposed names. Its default replays block 840000. Unrecognized market questions receive account checks without an inferred winner.
+- **Reports** — `src/audit.js` combines account, lifecycle and evidence checks into a JSON receipt. `src/api.js` serves the queue at `/api/markets`, inspection at `/api/audit?market=ADDRESS` and preflight at `/api/rule?name=RULE`. The Exchange candle request uses ISO 8601 UTC, and Advanced Trade receives Unix seconds. Both requests explicitly identify XCapital with a User-Agent, including on retries. Successful responses for a completed historical minute can be reused for up to one hour. The optional `providerHttpDate` is the HTTP Date supplied with the venue response. It survives cache hits. A missing header stays missing. The application records its own audit time in `evidenceCheckedAt`. Legacy `responseDate` values retain their original bytes and unspecified origin. When the host cannot read an account, the workbench can verify its raw bytes through the visitor’s official devnet RPC connection. Bitcoin evidence and Coinbase Exchange support direct browser reads. A same-origin read-only adapter handles completed SOL-USD minutes from Advanced Trade. Rate-limit and incomplete responses are excluded. If the server returns a directory snapshot or is unavailable, the workbench reads the official Solana devnet endpoint from the visitor’s browser. It validates the genesis hash, program, account layout and finalized slot through the same decoder. The queue names the transport used. If both reads fail, an available dated directory stays searchable. `/api/markets?mode=live` requires the full live directory; `/api/markets?mode=captured` returns the release snapshot. Refresh the snapshot before packaging with `node --use-env-proxy scripts/refresh-directory.mjs`. A completed live audit retains its original timestamps when served from the edge cache for up to five minutes. Append `&mode=live` to require a live account read, or `&mode=captured` for the stored report. Missing external prices or contradictory observations remain visible.
+- **Distribution** — the responsive interface uses browser-native JavaScript and a server-side Node or Worker adapter. `npm run build` makes a Worker and a sanitized, cloneable Git repository plus matching ZIP in `dist/download/`. A clean public checkout can build and run without hosting account metadata. `SOLANA_DEVNET_RPC_URL` can optionally specify a server-side devnet endpoint. Its genesis hash must match devnet. A configured endpoint is tried first. If it fails, other permitted providers can service the read. A method-specific denial leaves other methods available, and provider-wide throttles apply to both kinds of read.
+
+Run `npm run smoke:coinbase` to check both featured cases on the public deployment. It requires fresh Solana observations, a valid receipt and complete responses from each Coinbase interface.
+
+## Checking a hosted release
+
+The [release manifest](https://xcapital-market-integrity.skyguyeth.chatgpt.site/release.json) lists the public Git commit, archive size and SHA-256. Compare the downloaded ZIP using `sha256sum xcapital-market-integrity.zip`, or clone the public commit, build it and compare `dist/download/xcapital-market-integrity.zip` byte for byte.
+
+Strict enumeration uses the configured devnet RPC, when supplied, and public providers including the Uniblock devnet gateway. Account reads have a separate provider order. The API honors Retry-After, applies a cooldown to repeatedly throttled providers and permits up to two bounded retries on eligible throttled providers. During an outage it can reuse a previous successful full read inside its original two-minute freshness window. The response retains the original slot and timestamp and marks a deferred refresh. Beyond that limit, a strict request fails with HTTP 503. Set the server-only `SOLANA_DEVNET_RPC_URL` to a project endpoint with finalized `getProgramAccounts` for additional capacity.
+
+
+## Public source and security
+
+Download the ZIP at `/xcapital-market-integrity.zip` or clone the public source using the command on the [source page](https://xcapital-market-integrity.skyguyeth.chatgpt.site/source). The public artifact uses a fresh Git history, checks files against a distribution policy and omits credentials and workspace metadata. Static responses share that policy. Source responses are linked directly in each report. The service reads public records and exposes no signing or trading endpoint.
+
+[Technical audit](AUDIT.md) · [Judges’ assessment and competition](COMPETITION.md) · [Research lineage](LINEAGE.md) · [Hackathon requirements](https://hackathons.solana.com/hackathons/perps-and-prediction-markets) · [Protocol documentation](https://predict-pm-amm.dev/llms.txt)

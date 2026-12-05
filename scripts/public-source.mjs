@@ -7,8 +7,8 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 
 const run = promisify(execFile);
-const rootFiles = ['README.md', 'package.json', 'package-lock.json', '.gitignore'];
-const directories = ['src', 'public', 'tests', 'scripts', 'docs'];
+const rootFiles = ['README.md', 'LICENSE', 'SECURITY.md', 'package.json', 'package-lock.json', '.gitignore'];
+const directories = ['src', 'public', 'tests', 'scripts', 'docs', '.github'];
 const extensions = new Set(['.md', '.js', '.mjs', '.cjs', '.json', '.html', '.css', '.svg', '.ts', '.txt', '.vtt']);
 const excludedNames = /(?:^|[-_. ])(?:build|coverage|dist|draft|internal|local|logs?|node_modules|private|scratch|secrets?|credentials?|keypairs?|mnemonic|tokens?|passwords?|backups?|tmp|temp|hosting)(?:$|[-_. ])/i;
 const disallowedContent = [
@@ -28,6 +28,9 @@ const staticAssets = new Set([
 ]);
 // Reviewed binary assets are content-pinned before they can enter either release.
 const binaryAssets = new Map([
+  ['docs/media/banner.webp', '07ea70248650cc0e67ab943466b3d4585855b5a198cc895fb6954f180693b703'],
+  ['docs/media/bitcoin-review.webp', '510f8ea43f903e2f71dab3f55c16480b1da9dfbf05248b6b440eb50814062434'],
+  ['docs/media/threshold-review.webp', 'ced6d33843a968c249040fcb55aa2c924b3f86742b9bec1ce9f1c05e093393b8'],
   ['public/icon.ico', '19043596cbc09bacec96708f0b6e86db47b79a36b2e88b3ce0d49e217d117ea8'],
   ['public/walkthrough.mp4', '809044502f6b6fed64f13030cdc112f34f57e6472fce2400221bf73c02732372'],
 ]);
@@ -68,6 +71,8 @@ function checkText(bytes, relative) {
 }
 
 async function* approvedFiles(project, relative) {
+  const workflow = relative === '.github/workflows/verify.yml';
+  if (relative.startsWith('.github/') && relative !== '.github/workflows' && !workflow) return;
   if (relative.startsWith('public/')) {
     const asset = relative.slice('public/'.length);
     if (asset !== 'evidence' && !staticAssets.has(asset) && !evidencePath.test(asset)) return;
@@ -89,7 +94,7 @@ async function* approvedFiles(project, relative) {
     return;
   }
   const binaryHash = binaryAssets.get(relative);
-  if (!stat.isFile() || (!binaryHash && !rootFiles.includes(relative) && !extensions.has(path.extname(relative)))) return;
+  if (!stat.isFile() || (!workflow && !binaryHash && !rootFiles.includes(relative) && !extensions.has(path.extname(relative)))) return;
   if (stat.nlink !== 1 || stat.size > 5 * 1024 * 1024) throw new Error(`Unexpected public source file: ${relative}`);
   const file = await fs.open(source, constants.O_RDONLY | constants.O_NOFOLLOW);
   let bytes;
@@ -112,7 +117,7 @@ export async function* readPublicAssets(projectRoot) {
 }
 
 export async function* readReviewerGuides(projectRoot) {
-  for(const name of ['DEMO.md','SUBMISSION.md','LIFECYCLE.md','COMPETITION.md','AUDIT.md','LINEAGE.md','THIRD-PARTY.md']) {
+  for(const name of ['DEMO.md','SUBMISSION.md','LIFECYCLE.md','COMPETITION.md','AUDIT.md','APPLICATION.md','LINEAGE.md','THIRD-PARTY.md']) {
     for await(const file of approvedFiles(await fs.realpath(projectRoot),'docs/'+name)) {
       yield {route:'/'+file.relative,data:file.bytes};
     }

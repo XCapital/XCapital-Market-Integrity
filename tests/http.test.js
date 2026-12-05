@@ -129,3 +129,17 @@ test('after failover exhausts every provider, a short eligible retry recovers on
   const response=await api(req('/api/markets?mode=live'));assert.equal(response.status,200);assert.equal(calls,5);
   assert.equal((await response.json()).mode,'live');
 });
+
+test('a permanently unavailable provider cannot suppress an eligible throttled directory retry',async()=>{
+  let limited=0,invalid=0;
+  const api=createApi({queue:async options=>{
+    if(options.rpcUrl.includes('uniblock.dev')) {
+      if(++limited<3)throw Object.assign(new Error('Devnet RPC getProgramAccounts: HTTP 429'),{status:429,retryAfterMs:0});
+      return {total:1,slot:report.chain.slot,programId:report.chain.programId,genesisHash:report.chain.genesisHash,
+        observedAt:report.chain.observedAt,markets:[{address:market,name:report.market.name}]};
+    }
+    invalid++;throw Error('Invalid RPC response');
+  }});
+  const result=await api(req('/api/markets?mode=live'));assert.equal(result.status,200);assert.equal(limited,3);assert.equal(invalid,3);
+  assert.equal((await result.json()).mode,'live');
+});

@@ -1,6 +1,6 @@
 {
   "name": "xcapital-market-integrity",
-  "version": "10.0.0",
+  "version": "10.1.0",
   "private": true,
   "type": "module",
   "description": "Reproducible settlement audits for prediction markets on Solana devnet",
@@ -20,9 +20,9 @@
     "verify:lifecycle": "node --use-env-proxy scripts/lifecycle/verify.mjs"
   },
   "devDependencies": {
-    "esbuild": "0.28.2",
     "@solana/web3.js": "1.99.0",
-    "bs58": "4.0.1"
+    "bs58": "4.0.1",
+    "esbuild": "0.28.2"
   },
   "dependencies": {
     "@noble/curves": "1.9.7"
@@ -30,5 +30,6 @@
   "overrides": {
     "uuid": "11.1.1",
     "stream-json": "3.9.0"
-  }
+  },
+  "license": "MIT"
 }

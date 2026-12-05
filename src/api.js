@@ -34,10 +34,10 @@ export function createApi({captures = {}, queue = listRegistry, read = readMarke
   let lastDirectory=directoryRelease;
   // Genesis and the account read must come from the same provider. Each fallback
   // repeats the complete operation; there is no cross-provider page aggregation.
-  async function fromProviders(operation, endpoints, method, deadline=Date.now()+14000, allowRetry=true) {
+  async function fromProviders(operation, endpoints, method, deadline=Date.now()+18000, retries=2) {
     let lastError;
     const failures=[];
-    const candidates=[...new Set([rpcUrl,...endpoints].filter(Boolean))];
+    const candidates=[...new Set((retries===2?[rpcUrl,...endpoints]:endpoints).filter(Boolean))];
     for (const endpoint of candidates) {
       const methodKey=method+'@'+endpoint;
       const general=cooldowns.get(endpoint);
@@ -80,16 +80,20 @@ export function createApi({captures = {}, queue = listRegistry, read = readMarke
           const failures=(cooldowns.get(key)?.failures??0)+1;
           const backoff=retryStatus===403 ? 300000 : Math.min(60000,1500*2**Math.min(6,failures-1));
           const hold=error.retryAfterMs ?? backoff;
-          cooldowns.set(key,{until:Date.now()+hold,reason:reasonLabel,failures});
+          cooldowns.set(key,{until:Date.now()+hold,reason:reasonLabel,failures,retryable:retryStatus!==403});
         }
       }
     }
     const now=Date.now();
     const availableAt=endpoint=>Math.max(cooldowns.get(endpoint)?.until??0,cooldowns.get(method+'@'+endpoint)?.until??0);
     const firstRetry=Math.min(...candidates.map(availableAt));
-    if(allowRetry && firstRetry>0 && firstRetry-now<=3000 && Math.max(now,firstRetry)+1000<deadline) {
-      await new Promise(resolve=>setTimeout(resolve,Math.max(0,firstRetry-now)));
-      return fromProviders(operation,endpoints,method,deadline,false);
+    const transient=candidates.filter(endpoint=>cooldowns.get(endpoint)?.retryable && availableAt(endpoint)+1000<deadline);
+    if(retries && transient.length) {
+      const wake=Math.max(now,Math.min(...transient.map(availableAt)));
+      if(wake-now<=6000 && wake+1000<deadline) {
+        await new Promise(resolve=>setTimeout(resolve,wake-now));
+        return fromProviders(operation,transient,method,deadline,retries-1);
+      }
     }
     if(firstRetry>now)lastError.retryInSeconds=Math.ceil((firstRetry-now)/1000);
     lastError.providerFailures=failures;
