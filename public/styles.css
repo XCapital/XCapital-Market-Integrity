@@ -27,8 +27,8 @@ dialog{border:1px solid #ced9d2;background:white;border-radius:12px;width:min(34
 .guard-primary {display:inline-flex; align-items:center; min-height:2.7rem; padding:.55rem .95rem; border-radius:.35rem; background:var(--lime); color:#10291e}
 .guard-primary:hover {background:#d1f6df}
 .case-file .case-primary {display:inline-flex;align-items:center;margin:.55rem .9rem 0 0;color:var(--lime);font-weight:650;text-decoration:underline;text-underline-offset:.25em}
-.case-secondary,.case-evidence {text-decoration:underline; text-underline-offset:.25em; text-decoration-color:#739b8f}
-.case-secondary:hover,.case-evidence:hover {text-decoration-color:currentColor}
+.case-secondary,.case-evidence,.proof-link {text-decoration:underline; text-underline-offset:.25em; text-decoration-color:#739b8f}
+.case-secondary:hover,.case-evidence:hover,.proof-link:hover {text-decoration-color:currentColor}
 .case-file {width:100%; max-width:32rem; justify-self:end; padding:1.15rem 1.4rem; border:1px solid #485b60; border-radius:.55rem; background:#192830; color:#f1f5f2}
 .case-file-head {display:flex; justify-content:space-between; gap:1rem; color:#bcd6cd; font:500 .78rem/1.4 var(--mono)}
 .case-file h2 {margin-top:.7rem; font-size:clamp(1.45rem,2.4vw,2rem); line-height:1.18}

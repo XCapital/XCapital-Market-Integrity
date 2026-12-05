@@ -1,68 +1,45 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:01.658
+00:00:00.000 --> 00:00:01.728
 Solana recorded NO.
 
-00:00:01.658 --> 00:00:03.641
-Coinbase traded at the threshold.
+00:00:01.728 --> 00:00:03.596
+Coinbase touched the threshold.
 
-00:00:03.641 --> 00:00:05.464
-Would you sign this payout?
+00:00:03.596 --> 00:00:05.563
+Would you sign that outcome?
 
-00:00:05.464 --> 00:00:08.049
-The market expired at 10:35 UTC.
+00:00:05.563 --> 00:00:10.490
+For a new local Solana market, we published the rule
+and its signed creation reference.
 
-00:00:08.049 --> 00:00:12.705
-The last trade before expiry was $72.29.
+00:00:10.490 --> 00:00:14.588
+GitHub recorded this commitment two minutes before the
+price window opened.
 
-00:00:12.705 --> 00:00:16.839
-Then eight trades hit $72.30, all before the
-resolution block.
+00:00:14.588 --> 00:00:18.567
+Before the close, the guard held the proposal. No
+instruction.
 
-00:00:16.839 --> 00:00:20.160
-The original market never specified which trade to
-use.
+00:00:18.567 --> 00:00:25.250
+Then both Coinbase interfaces returned $56.47, below
+$56.69. The Guard approved NO.
 
-00:00:20.160 --> 00:00:22.317
-Rehearse a specific policy.
+00:00:25.250 --> 00:00:27.954
+The authority signed that exact instruction.
 
-00:00:22.317 --> 00:00:23.840
-Use the minute close.
+00:00:27.954 --> 00:00:33.068
+The market recorded NO. Its winning tokens redeemed
+for just over ten local test tokens.
 
-00:00:23.840 --> 00:00:27.659
-At the original resolution time, 19 seconds remain.
-
-00:00:27.659 --> 00:00:29.781
-The guard holds the proposal.
-
-00:00:29.781 --> 00:00:32.435
-The minute closes at $72.24.
-
-00:00:32.435 --> 00:00:34.174
-A proposed YES is held.
-
-00:00:34.174 --> 00:00:36.536
-A proposed NO is ready in rehearsal.
-
-00:00:36.536 --> 00:00:38.754
-No instruction is created.
-
-00:00:38.754 --> 00:00:40.710
-Replay the original receipt.
-
-00:00:40.710 --> 00:00:43.481
-Change its winner and calculate a new checksum.
-
-00:00:43.481 --> 00:00:47.745
-The account bytes still record NO, so replay rejects
-the change.
-
-00:00:47.745 --> 00:00:50.997
-A separate Bitcoin market demonstrates a signed
+00:00:33.068 --> 00:00:37.137
+For public devnet history, open the separate Bitcoin
 payout.
 
-00:00:50.997 --> 00:00:53.589
-Four devnet transactions end in this claim.
+00:00:37.137 --> 00:00:41.138
+Open the new price-market packet in a browser to
+verify the signature.
 
-00:00:53.589 --> 00:00:57.126
-Open the signature, or try a proposal yourself.
+00:00:41.138 --> 00:00:45.248
+Change the proposed winner and replay rejects it. Try
+it yourself.

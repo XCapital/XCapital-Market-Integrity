@@ -1,24 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reproduce the settlement check. · XCapital Market Integrity</title><link rel="icon" href="/icon.ico"><link rel="stylesheet" href="/guide.css"></head>
+<title>Verify the signed outcome. · XCapital Market Integrity</title><link rel="icon" href="/icon.ico"><link rel="stylesheet" href="/guide.css"></head>
 <body><header><div><a href="/"><strong>XCapital</strong> Market Integrity</a><a href="/guard">Settlement Guard</a></div></header>
-<main><h1>Reproduce the settlement check.</h1><p>This 69-second walkthrough shows actual results from the offline trade-tape check, three Guard rehearsals, an altered market receipt and the signed Bitcoin lifecycle. Each rehearsal uses captured evidence and creates zero instructions.</p>
-<video class="walkthrough" controls playsinline preload="metadata" aria-label="Reproduce the settlement check. English narration" aria-describedby="demo-format">
+<main><h1>Verify the signed outcome.</h1><p>This 58-second walkthrough checks the rule, market accounts, closing price and signed resolution in one LiteSVM execution. The original signed transactions were also run in a second local runtime.</p>
+<video class="walkthrough" controls playsinline preload="metadata" aria-label="Verify the signed outcome. English narration" aria-describedby="demo-format">
 <source src="/technical.mp4" type="video/mp4"><track kind="captions" src="/technical.vtt" srclang="en" label="English" default>
 <a href="/technical.mp4">Download the video</a></video>
 <p id="demo-format">English audio and selectable captions. <a href="/technical.mp4" download>Download MP4</a> · <a href="/technical.vtt" download>Download captions</a></p>
-<p><a href="/guard">Open the Guard</a> · <a href="/evidence/settlement-guard-tape.json">Download the source observations</a> · <a href="/verify">Run the receipt replay</a> · <a href="/lifecycle">Inspect the four signatures</a></p>
+<p><a href="/proof">Replay the signed proof</a> · <a href="/guard">Try the Guard</a> · <a href="https://github.com/XCapital/XCapital-Market-Integrity/actions/runs/47579134954">Check the advance publication time</a> · <a href="/lifecycle">View the separate Bitcoin devnet claim</a></p>
 <section class="panel"><h2>English transcript</h2><ol id="transcript">
-<li><time>0:00</time> The disputed market recorded NO. To reproduce the review, start with the actual Coinbase trades and the archived Solana account.</li>
-<li><time>0:08</time> This offline command checks two archived responses from the same venue. 55 trade IDs match, including eight executions at the threshold.</li>
-<li><time>0:17</time> The last trade before expiry was $72.29. The first touch came 2.6 seconds into the minute. The recorded block followed at 10:35:41.</li>
-<li><time>0:27</time> Rehearse the proposed minute-close rule. The original resolution time is too early. The guard returns HOLD. The original market remains ambiguous.</li>
-<li><time>0:36</time> After the close, compare both sides. YES disagrees with $72.24. NO passes. All three rehearsals produce zero instructions.</li>
-<li><time>0:46</time> The original market receipt replays locally. On a disposable copy, change the winner and recompute the checksum. The same replay rejects the inconsistent outcome.</li>
-<li><time>0:56</time> Separately, the lifecycle verifier checks four archived signatures for the Bitcoin market. The final transaction redeems just over nine and a half test tokens. One operator controlled this demonstration.</li>
+<li><time>0:00</time> Start with the command on screen. It reconstructs the close rule, checks the authority signature, and compares the signed instruction with the guard output.</li>
+<li><time>0:08</time> The signed creation carries the exact rule. GitHub recorded the same rule, market, and creation signature before that Coinbase minute. The earlier snapshot shows the guard holding the proposal. Its account then advances to the completed observation.</li>
+<li><time>0:21</time> Before the close, the guard held the proposal. No instruction. Then both Coinbase interfaces returned $56.47, below $56.69. The Guard approved NO.</li>
+<li><time>0:32</time> Compare the program, signer, writable market, and instruction bytes. The verifier checks the digital signature over the submitted Solana message.</li>
+<li><time>0:40</time> A fresh local runtime executed all six original signed messages. The winning tokens burned, the wallet gained just over ten test tokens, and the vault lost the same amount.</li>
+<li><time>0:50</time> Change the proposed side from NO to YES. The verifier rejects the modified copy. The original still validates.</li>
 </ol></section>
-<section class="panel"><h2>Run the checks</h2><p>From the public checkout after <code>npm ci</code>, replay the archived material locally.</p>
-<pre><code>node scripts/verify-trade-tape.mjs
-node scripts/verify.mjs public/evidence/report-8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ.json
-node scripts/lifecycle/verify.mjs</code></pre><a href="/source">Get the release source</a></section>
+<section class="panel"><h2>Run the evidence check</h2><p>From the public checkout after <code>npm ci</code>, replay the recorded proof with this command.</p>
+<pre><code>node scripts/verify-guard-proof.mjs public/evidence/xci2-lifecycle.json</code></pre>
+<p>The packet records local slots and host times. Public GitHub Actions identifies when the rule, market address and local creation signature were published. The two Coinbase interfaces report one venue.</p><a href="/source">Get the release source</a></section>
 </main></body></html>

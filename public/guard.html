@@ -15,7 +15,7 @@
   <header class="mast">
     <div class="topbar wrap">
       <a class="wordmark" href="/" aria-label="XCapital Market Integrity home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong>XCapital</strong><span class="product-tag">Market Integrity</span></a>
-      <nav aria-label="Main navigation"><a href="/">Workbench</a><a href="/guard" aria-current="page">Settlement Guard</a><a href="/lifecycle">Market lifecycle</a></nav>
+      <nav aria-label="Main navigation"><a href="/">Workbench</a><a href="/guard" aria-current="page">Settlement Guard</a><a href="/proof">Replay a signed settlement</a></nav>
     </div>
     <div class="hero wrap">
       <div><p class="kicker">Resolution authority workbench</p><h1>Settlement Guard<span>.</span></h1>
@@ -96,10 +96,11 @@
           <button class="action" id="check-live" type="submit">Run read-only check</button>
         </form>
         <p id="live-status" class="feedback" role="status" aria-live="polite"></p>
-        <button id="export-live" class="action secondary" type="button" hidden>Export unsigned instruction JSON</button>
+        <button id="export-live" class="action secondary" type="button" hidden>Export unsigned instruction and evidence</button>
+        <p class="fine"><a href="/proof">Verify a saved Guard packet</a></p>
       </div></details>
     </div>
   </main>
-  <footer class="wrap"><strong>XCapital Market Integrity</strong><div><a href="/">Market workbench</a><a href="/lifecycle">Signed payout</a><a href="/source">Source code</a></div></footer>
+  <footer class="wrap"><strong>XCapital Market Integrity</strong><div><a href="/">Market workbench</a><a href="/lifecycle">Signed payout</a><a href="/proof">Replay a signed settlement</a><a href="/source">Source code</a></div></footer>
 </body>
 </html>

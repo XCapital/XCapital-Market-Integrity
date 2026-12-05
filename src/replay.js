@@ -1,5 +1,5 @@
 import { exchangeCandlesUrl } from './coinbase.js';
-import { canonical, verifyEnvelope } from './receipt.js';
+import { canonical, SCHEMA, verifyEnvelope } from './receipt.js';
 import { auditAccount } from './audit.js';
 import { verifyRawMarket } from './chain.js';
 
@@ -17,6 +17,9 @@ function archivedFetch(sources) {
       if (url !== links.data) continue;
       if (Object.hasOwn(source, 'txCount')) {
         return source.txCount == null ? unavailable() : Response.json({ id: source.hash, height: source.height, tx_count: source.txCount });
+      }
+      if (typeof source.rawBody === 'string') {
+        return new Response(source.rawBody,{headers:{Date:new Date(instant(source.providerHttpDate,'source timestamp')).toUTCString()}});
       }
       if (!Object.hasOwn(source, 'candle')) continue;
       if (!source.previous && source.error) unavailable();
@@ -53,7 +56,7 @@ export async function verifyReceipt(receipt) {
   // Preserve V4 receipts with the former epoch-seconds Exchange URL. Only the exact canonical old route qualifies.
   const exchangeFormat = receipt.rule?.kind==='coinbase-minute-range'
     ? ['iso','epoch','milliseconds'].find(format=>receipt.evidence.some(e=>e.name==='Coinbase Exchange' && e.links?.data===exchangeCandlesUrl(receipt.rule.timestamp,format))) : undefined;
-  const derived = await auditAccount(account, {fetchImpl:archivedFetch(receipt.evidence),now:evidenceTime,exchangeFormat});
+  const derived = await auditAccount(account, {fetchImpl:archivedFetch(receipt.evidence),now:evidenceTime,exchangeFormat,legacyRules:receipt.schema===SCHEMA});
   // Older receipts stored either the header or a local read time in responseDate.
   // Replay their original shape without attributing that historical time to Coinbase.
   for(const entry of derived.evidence) {
@@ -63,7 +66,7 @@ export async function verifyReceipt(receipt) {
       delete entry.providerHttpDate;
     }
   }
-  for (const field of ['chain','market','checks','rule','ruleStatus','expected','actual','verdict','evidence']) {
+  for (const field of ['schema','chain','market','checks','rule','ruleStatus','expected','actual','verdict','evidence']) {
     if (canonical(receipt[field]) !== canonical(derived[field])) {
       throw new Error(`Receipt ${field} does not match replayed accounts and observations.`);
     }

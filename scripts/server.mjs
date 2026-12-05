@@ -16,6 +16,7 @@ for(const name of reports.filter(n=>/^report-[\w-]+\.json$/.test(n))){
   const r=JSON.parse(await readFile(resolve(publicDir,'evidence',name),'utf8')); captures[r.market.address]=r;
 }
 const staticFiles=new Map([['/registry-client.js',await browserModule(root,'registry-client.js')]]);
+staticFiles.set('/proof-review.js',await browserModule(root,'proof-review.js'));
 staticFiles.set('/receipt-review.js',await browserModule(root,'receipt-review.js'));
 staticFiles.set('/guard-bundle.js',await browserModule(root,'guard.js','public'));
 for await(const {route,data} of readPublicAssets(root)) staticFiles.set(route,data);

@@ -27,7 +27,34 @@ node --use-env-proxy scripts/guard.mjs check "$MARKET_ADDRESS" "$AUTHORITY_PUBLI
 
 The command prints JSON to standard output. Exit code 0 means the guard prepared an unsigned pm-AMM resolution instruction. Exit code 2 means HOLD with a reason and a null instruction. Invalid command arguments exit with code 1. The check never accepts a wallet or submits a transaction. The authority can use its own signing process and should refresh a decision before signing. An independently initiated resolution remains possible.
 
-## Follow an XCapital-owned market
+## Replay the signed Coinbase settlement
+
+For the December 5 test, GitHub recorded a commitment to the market address, creation signature and exact future rule at 22:50:34 UTC. The 22:53 UTC minute closed at $56.47, below the inclusive $56.69 threshold. The Guard’s early result was HOLD. After close it prepared a NO resolution, the operator signed that instruction and the winning position redeemed 10.086819 locally issued test tokens. All six transactions executed in LiteSVM with two pinned public devnet program binaries. The local slots, clock and collateral belong to that runtime. [Original commitment](https://github.com/XCapital/XCapital-Market-Integrity/blob/ae698410a0e60e78ab92527495f9574512096469/docs/evidence/XCI2-PRECOMMIT-20261205-2253Z.json) · [GitHub workflow time](https://github.com/XCapital/XCapital-Market-Integrity/actions/runs/47579134954)
+
+Open the proof viewer and select **Try a changed proposal**, then **Replay the recorded settlement**. For the offline evidence check, install the repository dependencies once and pass the downloaded packet to the verifier. It checks the signed transaction bytes, rule, price observations, resolution instruction and redemption. The archived HTTP responses describe a single venue. To corroborate the prices, open the two original source URLs printed by the verifier. [Proof viewer](https://xcapital-market-integrity.skyguyeth.chatgpt.site/proof) · [Original proof packet](../public/evidence/xci2-lifecycle.json)
+
+```sh
+npm ci
+npm run verify:guard -- public/evidence/xci2-lifecycle.json
+```
+
+For a runtime replay, install the optional dependencies into a temporary directory, then download the hash-pinned pm-AMM and Metaplex executables from public devnet. The replay runs the six archived transactions in a fresh local bank and checks the account bytes and token balances. It uses no keypair or tokens. Creating a new temporary directory for each cache avoids overwriting a previous download.
+
+```sh
+guard_runtime=$(mktemp -d)
+guard_programs=$(mktemp -d)
+npm install --prefix "$guard_runtime" litesvm@1.6.3 @solana/kit@8.6.0 --no-audit --no-fund
+node --use-env-proxy scripts/xci2/programs.mjs "$guard_programs"
+NODE_PATH="$guard_runtime/node_modules" node scripts/xci2/runtime-replay.mjs public/evidence/xci2-lifecycle.json "$guard_programs"
+```
+
+The last command works offline with those cached files. For a fresh read of the pinned executables, omit the cache directory and use Node’s environment proxy support.
+
+```sh
+NODE_PATH="$guard_runtime/node_modules" node --use-env-proxy scripts/xci2/runtime-replay.mjs public/evidence/xci2-lifecycle.json
+```
+
+## Follow the public devnet Bitcoin market
 
 The [market lifecycle](https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle) shows the creation and funding of a new pm-AMM market, a purchase, the authority’s resolution and a winning-token redemption. Review all four signed transactions, or run `npm run verify:lifecycle -- --live` to independently replay the public evidence. [Operator instructions](LIFECYCLE.md)
 

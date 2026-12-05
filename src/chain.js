@@ -224,6 +224,17 @@ function mintEvidence(info, market, label) {
 /** Replay a captured RPC response. This verifies contents and cross-account consistency, not freshness or RPC authenticity. */
 export async function verifyRawMarket(raw) {
   checkGenesis(raw?.genesisHash);
+  if (raw.runtime !== undefined || (raw.cluster !== undefined && raw.cluster !== 'devnet')) throw new Error('Public devnet observations cannot carry a local runtime marker.');
+  return decodeRawMarket(raw, 'devnet');
+}
+
+/** Validate locally executed account bytes without asserting public-chain finality. */
+export async function verifyLocalRawMarket(raw) {
+  if (raw?.cluster !== 'local-validator' || raw.runtime !== 'litesvm' || raw.genesisHash !== null) throw new Error('Expected a local LiteSVM observation without a public genesis hash.');
+  return decodeRawMarket(raw, 'local-validator');
+}
+
+async function decodeRawMarket(raw, cluster) {
   const slot = readSlot(raw?.accounts);
   const address = raw.address;
   const marketKey = publicKeyBytes(address);
@@ -240,23 +251,26 @@ export async function verifyRawMarket(raw) {
   const vaultMint = base58At(vaultData, 0);
   const vaultAuthority = base58At(vaultData, 32);
   const validVault = vault.address === market.vaultAddress && vaultData[108] === 1 && vaultMint === market.collateralMint && vaultAuthority === address;
-  const supportedMint = market.collateralMint === COLLATERAL_MINT;
+  const expectedMint = cluster === 'devnet' ? COLLATERAL_MINT : raw.localCollateralMint;
+  const supportedMint = market.collateralMint === expectedMint;
   const validMarketPda = canonicalMarket.address === address && canonicalMarket.bump === market.bump;
   const yesInfo = mintEvidence(infos[2], address, 'YES mint');
   const noInfo = mintEvidence(infos[3], address, 'NO mint');
   const validMints = yes.address === market.yesMint && no.address === market.noMint && yesInfo.valid && noInfo.valid;
   const sideConsistent = market.resolved ? market.winningSide !== 0 : market.winningSide === 0;
   const checks = [
-    { id: 'devnet', label: 'Devnet identity', ok: true, detail: `Genesis ${DEVNET_GENESIS}. All four accounts share finalized slot ${slot}.` },
+    cluster === 'devnet'
+      ? { id: 'devnet', label: 'Devnet identity', ok: true, detail: `Genesis ${DEVNET_GENESIS}. All four accounts share finalized slot ${slot}.` }
+      : { id: 'local-runtime', label: 'Local execution', ok: true, detail: `LiteSVM account snapshot at local slot ${slot}.` },
     { id: 'market-owner', label: 'Program and layout', ok: true, detail: `pm-AMM owner, Market discriminator and ${MARKET_SIZE}-byte layout verified.` },
     { id: 'market-pda', label: 'Market address', ok: validMarketPda, detail: `Derived canonical market PDA ${canonicalMarket.address} from ID ${market.marketId} with bump ${canonicalMarket.bump}.` },
-    { id: 'mint-identity', label: 'Collateral mint', ok: supportedMint, detail: `Market collateral is ${market.collateralMint}. Supported devnet mUSDC is ${COLLATERAL_MINT}.` },
+    { id: 'mint-identity', label: 'Collateral mint', ok: supportedMint, detail: cluster === 'devnet' ? `Market collateral is ${market.collateralMint}. Supported devnet mUSDC is ${COLLATERAL_MINT}.` : `Local market collateral is ${market.collateralMint}. Expected local mint is ${expectedMint}.` },
     { id: 'vault-link', label: 'Vault identity and custody', ok: validVault, detail: `Derived vault ${vault.address}. SPL state ${vaultData[108]}, mint ${vaultMint}, token authority ${vaultAuthority}.` },
     { id: 'outcome-mints', label: 'Outcome tokens', ok: validMints, detail: `Checked YES/NO mint PDAs, SPL ownership, six decimals, initialization and mint authority at slot ${slot}.` },
     { id: 'side-consistency', label: 'Resolution fields', ok: sideConsistent, detail: `On-chain resolved flag ${market.resolved}, winning side ${market.winningSide} (0 undecided, 1 YES, 2 NO).` },
   ];
-  return { ...market, cluster: 'devnet', slot, programId: PROGRAM_ID, vaultBalanceRaw: validMarketPda && validVault && supportedMint ? view(vaultData).getBigUint64(64, true).toString() : null,
-    checks, raw, yesSupplyRaw: yesInfo.supplyRaw, noSupplyRaw: noInfo.supplyRaw, sourceUrl: `https://explorer.solana.com/address/${address}?cluster=devnet` };
+  return { ...market, cluster, slot, programId: PROGRAM_ID, vaultBalanceRaw: validMarketPda && validVault && supportedMint ? view(vaultData).getBigUint64(64, true).toString() : null,
+    checks, raw, yesSupplyRaw: yesInfo.supplyRaw, noSupplyRaw: noInfo.supplyRaw, sourceUrl: cluster === 'devnet' ? `https://explorer.solana.com/address/${address}?cluster=devnet` : null };
 }
 
 /** Fetch all custody and resolution evidence from one finalized bank. No wallet or signer is needed. */

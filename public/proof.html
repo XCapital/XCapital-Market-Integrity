@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b23">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
+  <meta name="description" content="Replay a prediction market’s rule, price observations and signed resolution on your device.">
+  <title>Settlement proof · XCapital Market Integrity</title>
+  <link rel="icon" href="/icon.ico">
+  <link rel="stylesheet" href="/guard.css">
+  <link rel="stylesheet" href="/proof.css">
+  <script type="module" src="/proof-review.js"></script>
+</head>
+<body>
+  <a class="skip" href="#check">Skip to proof</a>
+  <header class="mast">
+    <div class="topbar wrap">
+      <a class="wordmark" href="/" aria-label="XCapital Market Integrity home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong>XCapital</strong><span class="product-tag">Market Integrity</span></a>
+      <nav aria-label="Main navigation"><a href="/">Workbench</a><a href="/guard">Settlement Guard</a><a href="/proof" aria-current="page">Settlement proof</a></nav>
+    </div>
+    <div class="proof-hero wrap">
+      <div><p class="kicker">Independent verification</p><h1>Replay a settlement<span>.</span></h1>
+      <p>Follow the price rule from the market account to the instruction the authority signed. Check the original evidence or test a changed proposal.</p></div>
+    </div>
+  </header>
+  <main class="wrap proof-main" id="check">
+    <noscript><p class="notice">Enable JavaScript to replay the evidence here, or run the <a href="/docs/OPERATIONS.md">local verification command</a>.</p></noscript>
+    <section class="proof-grid" aria-label="Verify a proof packet">
+      <div class="panel proof-picker">
+        <h2>Choose a proof</h2>
+        <p>Start with the recorded market, or open a decision exported by Settlement Guard.</p>
+        <button class="action" id="example" type="button">Replay the recorded settlement</button>
+        <button class="action secondary" id="altered" type="button">Try a changed proposal</button>
+        <a class="proof-download" href="/evidence/xci2-lifecycle.json" download>Download the original JSON</a>
+        <div class="proof-upload"><label for="proof-file">Open your own proof</label>
+        <input id="proof-file" type="file" accept=".json,application/json"><small>Up to 4 MiB. Files are checked on this device.</small></div>
+      </div>
+      <article class="panel proof-result" id="proof-result" data-state="working" aria-labelledby="outcome-title">
+        <p class="kicker" id="proof-scope">Verification result</p>
+        <h2 id="outcome-title" role="status" aria-live="polite">Checking the example…</h2>
+        <p id="proof-summary"></p>
+        <dl id="proof-facts" class="proof-facts"></dl>
+      </article>
+    </section>
+    <section class="panel proof-record" id="proof-details" hidden>
+      <h2>Evidence trail</h2><ol id="proof-trail"></ol>
+      <details><summary>Inspect the account, rule and instruction</summary><dl id="proof-identifiers" class="proof-ids"></dl></details>
+      <p id="proof-precommit" class="fine" hidden>GitHub recorded the push containing this market, rule and creation signature at 22:50:34 UTC. The observation minute began at 22:53:00 UTC. <a href="https://github.com/XCapital/XCapital-Market-Integrity/blob/ae698410a0e60e78ab92527495f9574512096469/docs/evidence/XCI2-PRECOMMIT-20261205-2253Z.json">Read the commitment</a> · <a href="https://github.com/XCapital/XCapital-Market-Integrity/actions/runs/47579134954">Check the push workflow</a></p>
+      <p id="proof-trust" class="fine"></p>
+    </section>
+  </main>
+  <footer class="wrap"><strong>XCapital Market Integrity</strong><div><a href="/guard">Check a proposal</a><a href="/lifecycle">Bitcoin devnet payout</a><a href="/source">Source and CLI</a></div></footer>
+</body></html>

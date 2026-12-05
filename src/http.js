@@ -17,7 +17,7 @@ export function createHandler({api,readAsset}) {
       return new Response(res.body,{status:res.status,headers});
     }
     if(!['GET','HEAD'].includes(request.method)) return new Response('Read-only resource',{status:405,headers:securityHeaders});
-    const routes={'/':'/index.html','/guard':'/guard.html','/rulebook':'/rulebook.html','/source':'/source.html','/verify':'/verify.html','/demo':'/demo.html','/technical':'/technical.html','/lifecycle':'/lifecycle.html'};
+    const routes={'/':'/index.html','/guard':'/guard.html','/proof':'/proof.html','/rulebook':'/rulebook.html','/source':'/source.html','/verify':'/verify.html','/demo':'/demo.html','/technical':'/technical.html','/lifecycle':'/lifecycle.html'};
     const name=Object.hasOwn(routes,path)?routes[path]:path;
     if(!/^\/[A-Za-z0-9._/-]+$/.test(name) || name.includes('/.') || name.includes('//')) return new Response('Not found',{status:404,headers:securityHeaders});
     const file=await readAsset(name);

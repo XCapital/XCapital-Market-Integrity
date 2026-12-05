@@ -1,3 +1,4 @@
+import {parseGuardRule} from './settlement-guard.js';
 import {parseRule} from './rules.js';
 import {parseCoinbaseRule} from './coinbase.js';
 
@@ -5,7 +6,7 @@ export function directoryView(index,mode,featuredAddress) {
   const time=Date.parse(index.observedAt);
   const markets=index.markets.map(m=>({...m,
     status:m.resolved?'Resolved':m.endTs*1000<=time?'Awaiting resolution':'Open',
-    bound:Boolean(parseRule(m.name)),reference:Boolean(parseCoinbaseRule(m.name)),
+    bound:Boolean(parseRule(m.name) || parseGuardRule(m.name)),reference:Boolean(parseCoinbaseRule(m.name)),
   }));
   const supportedTotal=markets.filter(m=>m.bound || m.reference).length;
   const primary=markets.find(m=>m.address===featuredAddress) ?? markets[0];

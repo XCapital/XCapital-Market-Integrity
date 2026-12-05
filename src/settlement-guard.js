@@ -1,4 +1,4 @@
-import { PROGRAM_ID, RPC_URL, readMarket } from './chain.js';
+import { PROGRAM_ID, RPC_URL, readMarket, verifyLocalRawMarket } from './chain.js';
 import { exchangeCandlesUrl } from './coinbase.js';
 
 const prefix = 'XCI2:CB:SOL-USD:1M:CLOSE:';
@@ -76,6 +76,21 @@ function hold(result, code, reason) {
   return {...result, decision:'HOLD', code, reason, instruction:null};
 }
 
+// The pre-sign guard and the post-settlement auditor use exactly the same price semantics.
+export function compareGuardClose(rule, evidence) {
+  const pair = readPair(evidence, rule);
+  if (!pair) return {code:'EVIDENCE_INVALID',reason:'Both Coinbase interfaces must return a valid SOL-USD candle for the bound minute.',observations:[],expectedSide:null};
+  const observations = pair.map(({name,url,close}) => ({name,url,close}));
+  if (pair[0].values.some((v,i) => v !== pair[1].values[i])) {
+    return {code:'SOURCE_CONFLICT',reason:'The Coinbase interfaces disagree on prices in the bound minute.',observations,expectedSide:null};
+  }
+  return {code:null,observations,expectedSide:pair[0].values[3] >= fixed(rule.threshold) ? 'YES' : 'NO'};
+}
+
+export function validGuardMarketWindow(market, rule) {
+  return market.startTs > 0 && market.startTs < rule.timestamp && market.startTs < market.endTs && market.endTs <= rule.timestamp + 60;
+}
+
 function evaluate(result, evidence) {
   const {rule, proposedSide, asOf} = result;
   if (!rule) return hold(result,'POLICY_INVALID','Bind the exact versioned SOL-USD minute-close rule to the market name.');
@@ -83,12 +98,10 @@ function evaluate(result, evidence) {
   const at = instant(asOf);
   if (!Number.isFinite(at)) return hold(result,'TIME_INVALID','A valid UTC evaluation time is required.');
   if (at < (rule.timestamp + 60) * 1000) return hold(result,'WINDOW_OPEN','The named UTC minute has not closed.');
-  const pair = readPair(evidence, rule);
-  if (!pair) return hold(result,'EVIDENCE_INVALID','Both Coinbase interfaces must return a valid SOL-USD candle for the bound minute.');
-  result = {...result, observations:pair.map(({name,url,close}) => ({name,url,close}))};
-  if (pair[0].values.some((v, i) => v !== pair[1].values[i])) return hold(result,'SOURCE_CONFLICT','The Coinbase interfaces disagree on prices in the bound minute.');
-  const expectedSide = pair[0].values[3] >= fixed(rule.threshold) ? 'YES' : 'NO';
-  result = {...result,expectedSide};
+  const outcome = compareGuardClose(rule, evidence);
+  result = {...result, observations:outcome.observations, expectedSide:outcome.expectedSide};
+  if (outcome.code) return hold(result,outcome.code,outcome.reason);
+  const expectedSide = outcome.expectedSide;
   if (expectedSide !== proposedSide) return hold(result,'SIDE_MISMATCH','The proposed side differs from the outcome of the bound closing-price comparison.');
   return {...result, decision:'READY', code:'READY', reason:'Both Coinbase interfaces agree on the close and the proposed side matches.'};
 }
@@ -117,7 +130,10 @@ async function liveObservation(index, rule, fetchImpl, signal, now) {
   const sourceTime = Date.parse(response.headers.get('Date'));
   if (!Number.isFinite(sourceTime) || sourceTime < (rule.timestamp + 60) * 1000 || sourceTime > now() + 1000)
     throw new Error('The venue has not dated the response after candle completion');
-  const payload = JSON.parse(await response.text(), (_key, value, context) => {
+  if (Number(response.headers.get('Content-Length')) > 65536) throw new Error('Candle response too large');
+  const rawBody = await response.text();
+  if (new TextEncoder().encode(rawBody).length > 65536) throw new Error('Candle response too large');
+  const payload = JSON.parse(rawBody, (_key, value, context) => {
     if (typeof value !== 'number') return value;
     if (typeof context?.source !== 'string') throw new Error('Exact decimal source unavailable');
     return context.source;
@@ -128,27 +144,43 @@ async function liveObservation(index, rule, fetchImpl, signal, now) {
   if (target.length !== 1) throw new Error('Missing or duplicate candle');
   const row = target[0];
   const [low,high,open,close,volume] = index === 0 ? row.slice(1,6) : [row.low,row.high,row.open,row.close,row.volume];
-  return {name:names[index],venue:'Coinbase SOL-USD spot',links:{data:url},
+  return {name:names[index],venue:'Coinbase SOL-USD spot',links:{data:url},rawBody,providerHttpDate:new Date(sourceTime).toISOString(),
     candle:{timestamp:rule.timestamp, low,high,open,close,volume}};
+}
+
+export function readGuardSources(rule,{fetchImpl=globalThis.fetch,signal,now=Date.now}={}) {
+  return Promise.all(names.map((_name,i) => liveObservation(i,rule,fetchImpl,signal,now)));
 }
 
 /** Builds unsigned account metas and instruction data after fresh RPC and source reads.
  * A matching signer address identifies the required signer. Possession and execution are separate.
  * Solana finality and account state rely on the serving RPC. Recheck before signing elsewhere.
  */
-export async function prepareGuardInstruction(input = {}, options = {}) {
+export function prepareGuardInstruction(input = {}, options = {}) {
+  return prepareInstruction(input,options,null);
+}
+
+// Explicit local-validator entry. Neither the devnet entry nor its HTTP route can select this scope.
+export function prepareLocalGuardInstruction(input = {}, options = {}) {
+  return prepareInstruction(input,options,{read:options.readLocalAccount,bankTime:options.localBankTime});
+}
+
+async function prepareInstruction(input, options, local) {
   const {marketAddress, authority, proposedSide, expectedName, signal:callerSignal} = input ?? {};
   const {rpcUrl = RPC_URL, fetchImpl = globalThis.fetch} = options;
   const now = typeof options.now === 'function' ? options.now : options.now === undefined ? Date.now : () => options.now;
   const signal = callerSignal ? AbortSignal.any([callerSignal,AbortSignal.timeout(18000)]) : AbortSignal.timeout(18000);
-  let result = {...baseDecision({proposedSide}, 'live'), marketAddress:marketAddress ?? null, authority:authority ?? null,slot:null,bankTime:null};
+  let result = {...baseDecision({proposedSide}, local ? 'local-svm' : 'live'), marketAddress:marketAddress ?? null, authority:authority ?? null,slot:null,bankTime:null};
   if (typeof marketAddress !== 'string' || !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/u.test(marketAddress))
-    return hold(result,'ACCOUNT_INVALID','Supply the canonical devnet market address.');
+    return hold(result,'ACCOUNT_INVALID','Supply the canonical market address.');
   if (typeof authority !== 'string' || !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/u.test(authority))
     return hold(result,'AUTHORITY_MISMATCH','Supply the public key of the intended resolution authority.');
   let market;
-  try { market = await readMarket(marketAddress, {rpcUrl, fetchImpl, signal}); }
-  catch { return hold(result,'ACCOUNT_UNAVAILABLE','A verified finalized devnet account observation is required.'); }
+  try {
+    market = local ? await verifyLocalRawMarket(await local.read(marketAddress)) : await readMarket(marketAddress,{rpcUrl,fetchImpl,signal});
+  } catch {
+    return hold(result,'ACCOUNT_UNAVAILABLE',local ? 'A verified local-validator account observation is required.' : 'A verified finalized devnet account observation is required.');
+  }
   result = {...result,rule:parseGuardRule(market.name), slot:market.slot};
   if (!market.checks.every(check => check.ok === true) || market.address !== marketAddress)
     return hold(result,'ACCOUNT_INVALID','The market, collateral vault or outcome mint failed its identity checks.');
@@ -157,28 +189,35 @@ export async function prepareGuardInstruction(input = {}, options = {}) {
     return hold(result,'POLICY_INVALID','The market account must bind the exact intended versioned close rule.');
   if (market.resolved || market.winningSide !== 0) return hold(result,'ALREADY_RESOLVED','The market already records an outcome.');
   const {rule} = result;
-  if (!(market.startTs > 0 && market.startTs < rule.timestamp && market.startTs < market.endTs && market.endTs <= rule.timestamp + 60))
+  if (!validGuardMarketWindow(market,rule))
     return hold(result,'MARKET_WINDOW_INVALID','The market must start before the observation minute and stop trading by its close.');
+  const bankLabel = local ? 'Local validator bank' : 'Finalized bank';
   let bankTime;
-  try { bankTime = await bankTimestamp(rpcUrl, market.slot, fetchImpl, signal); }
-  catch { return hold(result,'ACCOUNT_UNAVAILABLE','The finalized account slot needs a recorded block time.'); }
+  try {
+    bankTime = local ? local.bankTime : await bankTimestamp(rpcUrl,market.slot,fetchImpl,signal);
+    if (!Number.isSafeInteger(bankTime) || bankTime <= 0 || !Number.isFinite(new Date(bankTime * 1000).getTime())) throw new Error('Invalid bank time');
+  }
+  catch { return hold(result,'ACCOUNT_UNAVAILABLE',bankLabel+' observation requires a valid bank time.'); }
   result = {...result,bankTime,asOf:new Date(bankTime * 1000).toISOString()};
   const recent = () => {
     const age = now() - bankTime * 1000;
     return Number.isFinite(age) && age >= 0 && age < maxBankAgeMs;
   };
-  if (!recent()) return hold(result,'ACCOUNT_STALE','The finalized bank must be less than two minutes old and no later than the current clock.');
-  if (bankTime < rule.timestamp + 60) return hold(result,'WINDOW_OPEN','The finalized bank is earlier than the end of the observation minute.');
-  if (bankTime < market.endTs) return hold(result,'MARKET_OPEN','The finalized bank is earlier than the market deadline.');
+  if (!recent()) return hold(result,'ACCOUNT_STALE',bankLabel+' must be less than two minutes old and no later than the current clock.');
+  if (bankTime < rule.timestamp + 60) return hold(result,'WINDOW_OPEN',bankLabel+' is earlier than the end of the observation minute.');
+  if (bankTime < market.endTs) return hold(result,'MARKET_OPEN',bankLabel+' is earlier than the market deadline.');
   if (proposedSide !== 'YES' && proposedSide !== 'NO') return hold(result,'SIDE_INVALID','Choose YES or NO.');
   let sources;
-  try { sources = await Promise.all(names.map((_name,i) => liveObservation(i,rule,fetchImpl,signal,now))); }
+  try { sources = await readGuardSources(rule,{fetchImpl,signal,now}); }
   catch { return hold(result,'EVIDENCE_INVALID','Both interfaces must return complete, post-close Coinbase SOL-USD evidence.'); }
   const decision = evaluate(result,sources);
   if (decision.decision !== 'READY') return decision;
-  if (!recent()) return hold(result,'ACCOUNT_STALE','Refresh the finalized market account before preparing the instruction.');
+  if (!recent()) return hold(result,'ACCOUNT_STALE','Refresh the market account observation before preparing the instruction.');
   // Anchor sha256("global:resolve_market")[0..8], followed by the pm-AMM Side enum.
   const dataHex = '9b1750ad2e4a17ef' + (decision.expectedSide === 'YES' ? '00' : '01');
-  return {...decision,instruction:{name:'resolve_market',programId:PROGRAM_ID,encoding:'hex',dataHex,
-    keys:[{pubkey:authority,isSigner:true,isWritable:false},{pubkey:marketAddress,isSigner:false,isWritable:true}]}};
+  const instruction = {name:'resolve_market',programId:PROGRAM_ID,encoding:'hex',dataHex,
+    keys:[{pubkey:authority,isSigner:true,isWritable:false},{pubkey:marketAddress,isSigner:false,isWritable:true}]};
+  const proof = {schema:'xcapital.settlement-guard-proof/1',scope:local ? 'local-validator' : 'public-devnet',marketAddress,authority,ruleName:market.name,
+    proposedSide,pre:{raw:market.raw,bankTime},sources,instruction};
+  return {...decision,instruction,proof};
 }

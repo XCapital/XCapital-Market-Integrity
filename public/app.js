@@ -101,6 +101,7 @@ function renderRegistry() {
     if(market.status) { const dot=el('i','state-dot'+(market.resolved?' resolved':'')); dot.setAttribute('aria-hidden','true'); meta.append(dot,el('span','',market.status)); }
     meta.append(el('span','',shortKey(market.address)));
     if(market.name?.startsWith('XCI1:BTC:') && market.bound) meta.append(el('span','badge','XCI1'));
+    if(market.name?.startsWith('XCI2:') && market.bound) meta.append(el('span','badge','XCI2 close'));
     if(market.address===state.featured) meta.append(el('span','featured-label','Featured audit'));
     item.append(meta); registry.append(item);
   }
@@ -207,7 +208,7 @@ function headline(report) {
   head.append(top,foot);
   const comparison=market.address===ownedAddress ? initial.find(r=>r.verdict.status==='ambiguous') :
     market.reference && initial.find(r=>r.market.reference && r.market.address!==market.address);
-  if (publicKey.test(market.address) && publicKey.test(market.authority)) {
+  if (publicKey.test(market.address) && publicKey.test(market.authority) && !(market.resolved && report.rule?.kind==='coinbase-minute-close-v2')) {
     const query = new URLSearchParams({market:market.address,authority:market.authority});
     head.append(link('Check a proposal for this market','/guard?'+query+'#live','case-link'));
   }
@@ -237,7 +238,7 @@ function conclusion(report) {
   }
   if(report.rule || report.actual || report.market.side) {
     const outcomes=el('div','outcomes');
-    for(const [label,value] of [['Reference outcome',report.expected ?? 'Undetermined'],['Recorded winner',report.actual ?? report.market.side ?? 'Unrecorded']]) {
+    for(const [label,value] of [[report.rule?.kind==='coinbase-minute-close-v2'?'Bound rule outcome':'Reference outcome',report.expected ?? 'Undetermined'],['Recorded winner',report.actual ?? report.market.side ?? 'Unrecorded']]) {
       const cell=el('div','outcome'); cell.append(el('span','',label),el('strong','',value)); outcomes.append(cell);
     }
     block.append(outcomes);
@@ -258,11 +259,15 @@ function conclusion(report) {
     details.append(grid,el('p','compare-timing',comparison.timing),el('p','compare-caption',comparison.recommendation));
     block.append(details);
   }
-  const guidance=operatorAction(verdict.status);
+  const guidance=operatorAction(verdict.status,report.rule);
   if(guidance) {
     const next=el('div','operator-action');
     next.append(el('strong','','Operator review · '),document.createTextNode(guidance),
       action('Download review note',()=>exportFile(report,reviewNote(report),'text/plain','txt'),'case-link'));
+    if (report.rule?.kind==='coinbase-minute-close-v2') {
+      next.append(link('Replay the exported account receipt','/verify','case-link'),
+        link('Verify a signed transaction packet','/proof','case-link'));
+    }
     block.append(next);
   }
   return block;
@@ -309,7 +314,13 @@ function provenanceCard(report) {
 function ruleCard(report) {
   const reference=isReference(report);
   const card=section(reference?'Coinbase reference method':'Settlement rule');
-  card.append(el('p','detail-note standalone', report.rule.description || report.rule.name));
+  if(report.rule.kind==='coinbase-minute-close-v2') {
+    card.append(el('p','detail-note standalone','The on-chain name binds the closing SOL-USD trade in the UTC minute beginning '+report.rule.minuteUTC+'. A close at or above $'+report.rule.threshold+' gives YES.'),
+      el('p','reference-note','Coinbase Exchange and Advanced Trade report one venue. This account review compares the recorded side and dated closing prices. To establish who signed and when the transaction ran, inspect its signed packet.'));
+    for(const source of report.evidence.filter(e=>e.candle && e.providerHttpDate)) {
+      card.append(factList([[source.name+' close','$'+source.candle.close],['Provider response UTC',source.providerHttpDate]]));
+    }
+  } else card.append(el('p','detail-note standalone', report.rule.description || report.rule.name));
   if(reference) {
     const prices=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:6});
     const price=x=>Number.isFinite(x)?prices.format(x):'Unavailable';

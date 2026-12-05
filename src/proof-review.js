@@ -1,0 +1,132 @@
+import {verifyGuardProof} from './guard-proof.js';
+import {parseGuardRule} from './settlement-guard.js';
+import commitment from '../docs/evidence/XCI2-PRECOMMIT-20261205-2253Z.json' with {type:'json'};
+import example from '../public/evidence/xci2-lifecycle.json' with {type:'json'};
+
+const element = id => document.getElementById(id);
+const maxFileSize = 4 * 1024 * 1024;
+let activeCheck = 0;
+
+function facts(node, rows) {
+  node.replaceChildren();
+  for (const [label, value] of rows) {
+    if (value === undefined || value === null || value === '') continue;
+    const entry = document.createElement('div');
+    const term = document.createElement('dt');
+    const detail = document.createElement('dd');
+    term.textContent = label;
+    detail.textContent = String(value);
+    entry.append(term, detail);
+    node.append(entry);
+  }
+}
+
+function showTrail(rows) {
+  const list = element('proof-trail');
+  list.replaceChildren();
+  for (const [label, detail] of rows) {
+    const item = document.createElement('li');
+    const title = document.createElement('strong');
+    const value = document.createElement('span');
+    title.textContent = label;
+    value.textContent = detail;
+    item.append(title, value);
+    list.append(item);
+  }
+}
+
+function showVerified(result, packet) {
+  const local = result.scope === 'local-validator';
+  const signed = result.signedMatch === true;
+  const publishedBeforeObservation = result.signedCreation === true && result.scope === commitment.scope &&
+    result.marketAddress === commitment.marketAddress && result.ruleName === commitment.ruleName &&
+    result.createSignature === commitment.localCreationSignature;
+  element('proof-precommit').hidden = !publishedBeforeObservation;
+  element('proof-scope').textContent = local ? 'Local Solana runtime' : 'Solana devnet evidence';
+  element('outcome-title').textContent = signed ? 'Signed instruction verified' : 'Unsigned decision replayed';
+  element('proof-summary').textContent = signed
+    ? 'The signed resolution matches the Guard instruction. The supplied account snapshots show a change from unresolved to ' + result.expectedSide + '.'
+    : 'The saved market and price observations reproduce the proposed resolution. This packet ends before signing.';
+  const close = result.sourceCloses[0]?.close;
+  const rule = parseGuardRule(result.ruleName);
+  facts(element('proof-facts'), [
+    ['Outcome', result.expectedSide], ['Threshold', '≥ $' + rule.threshold], ['Closing price', '$' + close],
+    ['Observation minute (UTC)', rule.minuteUTC.slice(11,16)],
+  ]);
+  const trail = [];
+  if (publishedBeforeObservation) trail.push(['Rule published beforehand', 'GitHub recorded the commitment 2 minutes and 26 seconds before the Coinbase window opened.']);
+  if (result.createSlot != null) trail.push(['Market created', 'Slot ' + result.createSlot + '. The creation instruction binds the exact rule to this market.']);
+  if (result.earlySlot != null) trail.push(['HOLD before close', 'Slot ' + result.earlySlot + '. The observation minute was still open.']);
+  trail.push(
+    ['Closing price', 'Both Coinbase interfaces report $' + close + ' for the minute bound to the market.'],
+    ['READY for ' + result.expectedSide, 'Slot ' + result.preSlot + '. Replay produces the approved market, authority and resolve_market instruction data.']
+  );
+  if (signed) trail.push(['After resolution', 'The authority’s Ed25519 signature verifies and the recorded market bytes show ' + result.expectedSide + '.']);
+  if (result.claimRaw != null) {
+    const amount = BigInt(result.claimRaw);
+    const display = (amount / 1000000n).toString() + '.' + (amount % 1000000n).toString().padStart(6,'0');
+    trail.push(['Claim paid', display + (local ? ' local test tokens.' : ' devnet mUSDC.') + ' The winning-token redemption accompanies the resolution.']);
+  }
+  showTrail(trail);
+  facts(element('proof-identifiers'), [
+    ['Market address', result.marketAddress], ['Resolution authority', result.authority],
+    ['Rule bound to the account', result.ruleName], ['Observation start (UTC)', rule.minuteUTC],
+    ['Slot before resolution', result.preSlot], ['Slot after resolution', result.postSlot],
+    ['pm-AMM program', packet.instruction?.programId],
+    ['Unsigned instruction data (hex)', packet.instruction?.dataHex], ['Resolution signature', result.signature],
+  ]);
+  element('proof-trust').textContent = local
+    ? 'The market ran in a local Solana simulation. Its signatures and slots refer to that simulation. There is no public Solana transaction for this run. The two Coinbase interfaces report prices from one venue.'
+    : 'The packet contains saved devnet RPC observations. Replay checks account relationships, price calculations and any included signature on this device. An independent devnet RPC can confirm public execution and finality.';
+  if (!local && signed && /^[1-9A-HJ-NP-Za-km-z]{64,100}$/.test(result.signature)) {
+    const link = document.createElement('a');
+    link.href = 'https://explorer.solana.com/tx/' + result.signature + '?cluster=devnet';
+    link.textContent = 'Open the signed transaction on Solana Explorer';
+    element('proof-trust').append(' ',link);
+  }
+  element('proof-result').dataset.state = 'verified';
+  element('proof-details').hidden = false;
+}
+
+async function check(load) {
+  const run = ++activeCheck;
+  element('proof-result').dataset.state = 'working';
+  element('proof-result').setAttribute('aria-busy','true');
+  element('proof-scope').textContent = 'Verification result';
+  element('outcome-title').textContent = 'Verifying evidence…';
+  element('proof-summary').textContent = '';
+  element('proof-facts').replaceChildren();
+  element('proof-details').hidden = true;
+  try {
+    const uploaded = await load();
+    const result = await verifyGuardProof(uploaded);
+    if (run !== activeCheck) return;
+    showVerified(result, uploaded.proof ?? uploaded);
+  } catch (error) {
+    if (run !== activeCheck) return;
+    element('proof-result').dataset.state = 'rejected';
+    element('outcome-title').textContent = 'Proof rejected';
+    element('proof-summary').textContent = error instanceof Error ? error.message : 'The packet could not be verified.';
+  } finally {
+    if (run === activeCheck) element('proof-result').setAttribute('aria-busy','false');
+  }
+}
+
+element('example').addEventListener('click', () => void check(() => example));
+element('altered').addEventListener('click', () => void check(() => {
+  const copy = structuredClone(example);
+  copy.proposedSide = copy.proposedSide === 'YES' ? 'NO' : 'YES';
+  return copy;
+}));
+element('proof-file').addEventListener('change', event => {
+  const input = event.currentTarget;
+  const file = input.files[0];
+  if (!file) return;
+  input.value = '';
+  void check(async () => {
+    if (file.size > maxFileSize) throw new Error('Choose a proof packet up to 4 MiB.');
+    try { return JSON.parse(await file.text()); }
+    catch { throw new Error('Choose a valid JSON proof packet exported by Settlement Guard.'); }
+  });
+});
+void check(() => example);

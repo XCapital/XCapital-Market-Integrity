@@ -1,3 +1,4 @@
+import {parseGuardRule} from './settlement-guard.js';
 import {readMarket} from './chain.js';
 import {auditAccount} from './audit.js';
 
@@ -24,7 +25,8 @@ export async function workbenchAudit(address,serverRead,{origin,signal,fetchImpl
     const account=await readMarket(address,{fetchImpl,signal:signal?AbortSignal.any([signal,AbortSignal.timeout(12000)]):AbortSignal.timeout(12000)});
     const readEvidence=async(target,options)=>{
       const url=new URL(target);
-      if(url.hostname==='api.coinbase.com'){
+      // XCI2 requires exact source response text. The legacy range relay normalizes decimal fields.
+      if(url.hostname==='api.coinbase.com' && !parseGuardRule(account.name)){
         const proxy=new URL('/api/coinbase/advanced',origin);
         proxy.searchParams.set('minute',String(Number(url.searchParams.get('start'))+60));
         const response=await fetchImpl(proxy,{signal:options.signal,cache:'no-store'});

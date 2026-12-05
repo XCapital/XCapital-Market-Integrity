@@ -11,7 +11,7 @@ const get=path => origin ? fetch(new URL(path, origin)) : worker.fetch(new Reque
 const manifestResponse=await get('/release.json');assert.equal(manifestResponse.status,200);
 const manifest=await manifestResponse.json();assert.match(manifest.publicCommit,/^[a-f0-9]{40}$/);
 const ref=await get('/source.git/refs/heads/main');assert.equal((await ref.text()).trim(),manifest.publicCommit);
-for (const path of ['/', '/guard','/guard-bundle.js','/guard.css','/evidence/settlement-guard-tape.json','/rulebook','/source','/demo','/technical','/technical.vtt','/technical.mp4','/walkthrough.vtt','/lifecycle','/docs/LIFECYCLE.md','/docs/COMPETITION.md','/docs/AUDIT.md','/docs/OPERATIONS.md','/walkthrough.mp4','/docs/DEMO.md','/docs/SUBMISSION.md','/source.git/HEAD','/xcapital-market-integrity.zip']) {
+for (const path of ['/', '/guard','/proof','/proof.css','/proof-review.js','/evidence/xci2-lifecycle.json','/guard-bundle.js','/guard.css','/evidence/settlement-guard-tape.json','/rulebook','/source','/demo','/technical','/technical.vtt','/technical.mp4','/walkthrough.vtt','/lifecycle','/docs/LIFECYCLE.md','/docs/COMPETITION.md','/docs/AUDIT.md','/docs/OPERATIONS.md','/walkthrough.mp4','/docs/DEMO.md','/docs/SUBMISSION.md','/source.git/HEAD','/xcapital-market-integrity.zip']) {
   const res=await get(path); assert.equal(res.status,200,path);
   if(path.endsWith('.zip')) {
     const bytes=Buffer.from(await res.arrayBuffer());assert.equal(bytes.readUInt32BE(),0x504b0304);

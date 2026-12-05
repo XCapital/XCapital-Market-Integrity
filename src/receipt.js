@@ -1,4 +1,5 @@
 export const SCHEMA = 'xcapital.integrity/1';
+export const GUARD_AUDIT_SCHEMA = 'xcapital.integrity/2';
 
 // Receipts contain only JSON primitives; object key order must not affect integrity.
 export function canonical(value) {
@@ -14,7 +15,7 @@ export async function receiptDigest(payload) {
 }
 
 export async function verifyEnvelope(report) {
-  if (!report || report.schema !== SCHEMA || !report.market?.address || !Array.isArray(report.checks) || !/^[a-f0-9]{64}$/.test(report.digest)) return false;
+  if (!report || ![SCHEMA,GUARD_AUDIT_SCHEMA].includes(report.schema) || !report.market?.address || !Array.isArray(report.checks) || !/^[a-f0-9]{64}$/.test(report.digest)) return false;
   const {digest, ...payload} = report;
   return digest === await receiptDigest(payload);
 }

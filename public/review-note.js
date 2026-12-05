@@ -13,7 +13,12 @@ const guidance={
     pending:'Wait for the required observation window or confirmations, then recheck.'
   };
 
-export function operatorAction(status) {
+export function operatorAction(status,rule) {
+  if (rule?.kind === 'coinbase-minute-close-v2') {
+    if (status === 'match') return 'Save both dated Coinbase observations. If signature or execution time matters, verify the signed transaction separately.';
+    if (status === 'mismatch') return 'Escalate the recorded side, exact on-chain rule and dated Coinbase closes to the resolution authority.';
+    if (status === 'unresolved') return 'Review the proposed side in Settlement Guard against a fresh account observation before signing.';
+  }
   return Object.hasOwn(guidance,status) ? guidance[status] : null;
 }
 
@@ -68,11 +73,15 @@ export function reviewNote(report) {
     'Observation: '+(report.mode==='captured'?'Saved evidence':'Live account audit')+' | '+report.chain.observedAt,
     'Solana devnet | finalized slot '+report.chain.slot,
     'Recorded winner: '+(report.actual ?? report.market.side ?? 'Unrecorded'),
-    'Reference outcome: '+(report.expected ?? 'Undetermined'),
+    (report.rule?.kind==='coinbase-minute-close-v2'?'Bound rule outcome: ':'Reference outcome: ')+(report.expected ?? 'Undetermined'),
     'Assessment: '+clean(report.verdict.label),clean(report.verdict.detail),
-    'Next step: '+(operatorAction(report.verdict.status) ?? 'Inspect the receipt and its evidence.'),
+    'Next step: '+(operatorAction(report.verdict.status,report.rule) ?? 'Inspect the receipt and its evidence.'),
     '',
   ];
+  if(report.rule?.kind==='coinbase-minute-close-v2') {
+    lines.push('Bound on-chain rule: '+clean(report.rule.name),'Close of the UTC minute beginning '+clean(report.rule.minuteUTC)+' | YES at or above $'+clean(report.rule.threshold),
+      'Scope: devnet account and two Coinbase interfaces reporting one venue. Signed instructions and execution timing require a transaction record.','');
+  }
   const comparison=coinbaseRuleComparison(report);
   if(comparison) {
     lines.push('Compare observation rules',comparison.caution);

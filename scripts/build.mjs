@@ -8,8 +8,23 @@ import {renderLifecycle} from './lifecycle/page.mjs';
 import {browserModule} from './browser-registry.mjs';
 import {embedCases} from '../src/initial.js';
 import {verifyReceipt} from './verify.mjs';
+import {verifyGuardProof} from '../src/guard-proof.js';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const dist=resolve(root,'dist');
+const guardPacket = JSON.parse(await readFile(resolve(root,'public/evidence/xci2-lifecycle.json'),'utf8'));
+const guardProof = await verifyGuardProof(guardPacket);
+if (!guardProof.signedCreation || !guardProof.signedMatch || !guardProof.signedClaim ||
+    guardProof.earlySlot == null || guardProof.postSlot == null || BigInt(guardProof.claimRaw) <= 0n) {
+  throw new Error('The featured proof requires signed market creation, a pre-close HOLD, signed resolution, post-state and a positive verified claim.');
+}
+if (guardProof.scope === 'local-validator') {
+  const prior = JSON.parse(await readFile(resolve(root,'docs/evidence/XCI2-PRECOMMIT-20261205-2253Z.json'),'utf8'));
+  if (guardProof.marketAddress !== prior.marketAddress || guardProof.ruleName !== prior.ruleName ||
+      guardProof.createSignature !== prior.localCreationSignature) {
+    throw new Error('The featured local run differs from its published pre-observation commitment.');
+  }
+}
+
 await rm(dist,{recursive:true,force:true});
 await mkdir(resolve(dist,'server'),{recursive:true});
 const {commit: release}=await buildPublicSource(root,resolve(dist,'download'));
@@ -19,6 +34,7 @@ const manifest={version,publicCommit:release,archive:'/xcapital-market-integrity
   bytes:archive.length,sha256:createHash('sha256').update(archive).digest('hex')};
 await writeFile(resolve(dist,'download','release.json'),JSON.stringify(manifest)+'\n');
 const assets={'/registry-client.js':(await browserModule(root,'registry-client.js')).toString('base64')},captures={};
+assets['/proof-review.js']=(await browserModule(root,'proof-review.js')).toString('base64');
 assets['/receipt-review.js']=(await browserModule(root,'receipt-review.js')).toString('base64');
 assets['/guard-bundle.js']=(await browserModule(root,'guard.js','public')).toString('base64');
 async function scan(dir,base=dir) {

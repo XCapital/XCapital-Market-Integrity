@@ -1,0 +1,12 @@
+{
+  "schema": "xcapital.xci2-precommit/1",
+  "scope": "local-validator",
+  "runtime": "LiteSVM",
+  "marketAddress": "EQhBFFkBRtLjZGR8tGoqWoYtXhdjLTYy2CgNXHqS1Dvv",
+  "ruleName": "XCI2:CB:SOL-USD:1M:CLOSE:20261205T2253Z:GE:56.69",
+  "observationMinuteUTC": "2026-12-05T22:53:00Z",
+  "createdHostUTC": "2026-12-05T22:46:35Z",
+  "localCreationSignature": "5X8yK9ABi33SNxeT3wpnCVnyh9MCec21KiUjaZC766d2yNTcpkaJAqUt9oSBvFrV6AtVVXsaYZDmyn6vpVGvbh9Q",
+  "state": "created and early proposal HOLD/WINDOW_OPEN; outcome not yet observed",
+  "note": "Public commitment to the rule and local creation signature before the observation minute. This is not a public Solana transaction or public finality proof. Local clock is a claim of the runner."
+}
