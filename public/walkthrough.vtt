@@ -1,0 +1,57 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.975
+Start at a Solana market address.
+
+00:00:01.975 --> 00:00:04.549
+The registry counts every discovered market
+
+00:00:04.549 --> 00:00:08.200
+and separately counts the ones with a
+supported outcome rule.
+
+00:00:08.591 --> 00:00:12.937
+Bitcoin block 840,000 contained 3,050
+transactions.
+
+00:00:12.937 --> 00:00:14.641
+Both indexers agree.
+
+00:00:14.641 --> 00:00:18.731
+That exceeds 3,000 and matches the recorded
+YES.
+
+00:00:19.354 --> 00:00:24.142
+The final transaction records redemption of
+9.510989 test mUSDC.
+
+00:00:24.142 --> 00:00:27.134
+All four stages link to Solana Explorer.
+
+00:00:27.925 --> 00:00:30.279
+Now review a different settlement.
+
+00:00:30.279 --> 00:00:32.079
+The authority recorded NO.
+
+00:00:32.079 --> 00:00:35.610
+The high touched the inclusive threshold of
+$72.30.
+
+00:00:36.017 --> 00:00:37.529
+Download the operator note.
+
+00:00:37.529 --> 00:00:41.672
+It asks the authority which observation
+second or tick decided the payout.
+
+00:00:42.185 --> 00:00:44.678
+Export the JSON from the same observation.
+
+00:00:44.678 --> 00:00:47.823
+The note and receipt carry the same slot
+and SHA-256.
+
+00:00:47.823 --> 00:00:51.265
+Another reviewer can replay the decision
+without a wallet.

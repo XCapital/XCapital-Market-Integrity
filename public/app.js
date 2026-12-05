@@ -1,4 +1,4 @@
-import {operatorAction,reviewNote} from './review-note.js';
+import {operatorAction,reviewNote,bitcoinComparison} from './review-note.js';
 import { drawFingerprint } from './fingerprint.js';
 
 const $ = id => document.getElementById(id);
@@ -126,11 +126,11 @@ function showRegistry(data) {
   if(featuredIndex>0) state.markets.unshift(state.markets.splice(featuredIndex,1)[0]);
   state.mode=data.mode;
   state.queueError=null;
-  $('queue-count').hidden=false; $('queue-count').textContent=String(state.total);
-  $('queue-count').title='Markets reported by registry';
+  $('queue-count').textContent=state.total.toLocaleString('en-US');
+  $('supported-count').textContent=state.markets.filter(m=>m.bound || m.reference).length.toLocaleString('en-US');
   const when=formatDate(data.observedAt);
   $('sync').textContent=(captureMode(data.mode)?'Captured':data.transport==='browser-rpc'?'Live · browser RPC':'Live · server RPC')+(when?' · '+when:'');
-  $('queue-scope').textContent=data.scope==='full' ? `Search all ${state.total.toLocaleString('en-US')} binary markets · finalized slot ${Number(data.slot).toLocaleString('en-US')}` : '';
+  $('queue-scope').textContent=data.scope==='full' ? `Full binary-market registry · finalized slot ${Number(data.slot).toLocaleString('en-US')}` : '';
   const notes=[];
   if(captureMode(data.mode)) notes.push('Captured registry'+(when?' · '+when:'')+'.');
   if(data.warning) notes.push(String(data.warning));
@@ -223,6 +223,15 @@ function conclusion(report) {
   const severity=['pass','warn','fail'].includes(verdict.severity)?verdict.severity:'unknown';
   const block=el('section','verdict '+severity);
   block.append(el('p','eyebrow',isReference(report)?'Reference-price assessment':'Resolution verdict'),el('h3','',verdict.label || 'Verdict unavailable'),el('p','',verdict.detail));
+  const proof=bitcoinComparison(report);
+  if(proof) {
+    const strip=el('div','btc-proof');
+    strip.append(el('strong','',proof.expression),
+      el('span','',`Transactions in Bitcoin block ${proof.height.toLocaleString('en-US')} · both indexers agree`));
+    const links=el('span','proof-links');
+    for(const source of proof.sources) links.append(link(source.name,source.links.block));
+    strip.append(links);block.append(strip);
+  }
   if(report.rule || report.actual || report.market.side) {
     const outcomes=el('div','outcomes');
     for(const [label,value] of [['Reference outcome',report.expected ?? 'Undetermined'],['Recorded winner',report.actual ?? report.market.side ?? 'Unrecorded']]) {
@@ -264,7 +273,9 @@ function evidenceCard(report) {
     row.append(url?link(source.source || source.name || 'Source',url,'source-link'):el('div','source-name',source.source || 'Source'));
     if(url) row.append(el('span','source-domain',new URL(url).hostname));
     if(source.detail) row.append(el('p','source-detail',source.detail));
-    if(source.responseDate) row.append(el('p','source-detail','Source response · '+formatDate(source.responseDate)));
+    if(source.providerHttpDate) row.append(el('p','source-detail','Provider HTTP Date · '+formatDate(source.providerHttpDate)));
+    else if(source.responseDate) row.append(el('p','source-detail','Archived timestamp (origin unspecified) · '+formatDate(source.responseDate)));
+    else if(source.venue && !source.error) row.append(el('p','source-detail','Provider HTTP Date unavailable'));
     ul.append(row);
   }
   card.append(ul);

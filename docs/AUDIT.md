@@ -17,9 +17,13 @@ npm run verify:lifecycle -- --live
 
 Compare the ZIP hash and checkout commit with the [release manifest](https://xcapital-market-integrity.skyguyeth.chatgpt.site/release.json). The supplied archive has one neutral public Git snapshot. The build rejects unapproved binaries, symlinks, credential-shaped material and keypair arrays. The captioned video and icon are individually hash-pinned. Private development files, hosting configuration and signer state are outside the public release.
 
-## Verification of the 9.2.1 release candidate
+## Version 10 release checks
 
-The release checkout passed 84 automated tests. The dependency audit reported zero known advisories. Offline replay reproduced all four exported market reports. Read-only devnet replay matched the four previously recorded transactions, the Bitcoin evidence and the redemption of 9.510989 test mUSDC. These results cover the tested version and the observations at test time.
+The clean release checkout passed 93 automated tests. The dependency audit reported zero known advisories. Browser testing covered the two counts, linked Bitcoin proof, two real exports, native media controls, seeking, English captions and the transcript at a mobile viewport. The downloadable video contains H.264 video and AAC narration. The local Worker live test verified the complete directory, both price outcomes and the owned-market payout.
+
+## Inherited verification baseline
+
+The preceding 9.2.1 checkout passed 84 automated tests. The dependency audit reported zero known advisories. Offline replay reproduced all four exported market reports. Read-only devnet replay matched the four previously recorded transactions, the Bitcoin evidence and the redemption of 9.510989 test mUSDC. These results cover the tested version and the observations at test time.
 
 ## Public service checks
 
@@ -37,5 +41,5 @@ The first command requires the public server to enumerate a recent, complete fin
 - The HTTP application reads public accounts and source records. No signing key, wallet connection, arbitrary RPC relay, transaction submission or writable end-user route is part of the deployed app. The separate historical lifecycle tool requires explicit local operator setup.
 - Chain identity and derived account relationships are verified. Finality, historical balances and inner instructions rely on the serving RPC. A digest detects edits to a receipt. A reviewer can independently read the sources to check its origin.
 - External HTTP targets are fixed by the adapters. Market and source text is inserted as text. A same-origin content security policy limits scripts, frames and connections. The review-note download accepts HTTPS links from the five cited evidence hosts and removes control characters from human-readable source text.
-- Shared RPCs can deny or throttle server egress. The server honors provider cooldowns and tries a configured endpoint first. The browser has an independent read path. When both paths fail, a featured capture still carries its original mode, timestamp and slot. The strict live server endpoint returns 503 when it cannot retrieve a full directory.
-- To provision a server RPC, store a devnet URL as the production secret `SOLANA_DEVNET_RPC_URL`, with permission for `getGenesisHash`, finalized `getProgramAccounts` and `getMultipleAccounts`. Apply the runtime configuration and run the **first** public smoke command again. The URL is never required in the browser or a review note.
+- Shared RPCs can deny or throttle server egress. The server honors provider cooldowns and tries a configured endpoint first. The browser has an independent read path. When both paths fail, a featured capture still carries its original mode, timestamp and slot. The strict server can reuse a previously verified full directory only inside its original two-minute window. A deferred refresh retains its timestamp and is labeled. Outside that window a complete RPC outage produces HTTP 503.
+- To provision a server RPC, store a devnet URL as the production secret `SOLANA_DEVNET_RPC_URL`, with permission for `getGenesisHash`, finalized `getProgramAccounts` and `getMultipleAccounts`. Apply the runtime configuration and run the **first** public smoke command again. The URL is never required in the browser or a review note. The public Solana and Uniblock devnet endpoints can enumerate the full directory without an application key.

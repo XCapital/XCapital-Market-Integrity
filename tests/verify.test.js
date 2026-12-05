@@ -85,3 +85,11 @@ test('live comparison retains timestamped OHLCV for both Coinbase endpoints; a c
   assert.equal(changed.consistent,false);
   assert.notDeepEqual(changed.recorded.observations, changed.current.observations);
 });
+
+test('offline replay preserves historical timestamp provenance and the new upstream HTTP Date field',async()=>{
+  for(const field of ['responseDate','providerHttpDate']){
+    const copy=structuredClone(captured);
+    for(const e of copy.evidence.filter(e=>e.venue)){delete e.responseDate;delete e.providerHttpDate;e[field]='2026-12-02T10:50:00.000Z';}
+    const receipt=await rehash(copy);const replay=await verifyReceipt(receipt);assert.deepEqual(replay.evidence,receipt.evidence);
+  }
+});

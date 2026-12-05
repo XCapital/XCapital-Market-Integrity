@@ -37,3 +37,13 @@ test('Advanced Trade adapter rejects invalid minute windows without contacting a
     const res=await api(new Request(origin+'/api/coinbase/advanced?minute='+encodeURIComponent(time)));assert.equal(res.status,400);
   }
 });
+
+test('the Advanced Trade relay forwards only the upstream HTTP Date and preserves a missing header',async()=>{
+  const minute=1796207700;
+  for(const stamp of [null,'Wed, 02 Dec 2026 10:50:00 GMT']){
+    const candles=[minute-60,minute].map(start=>({start:String(start),low:'1',high:'2',open:'1',close:'2',volume:'3'}));
+    const api=createApi({fetchImpl:async()=>Response.json({candles},{headers:stamp?{Date:stamp}:{}})});
+    const res=await api(new Request(origin+'/api/coinbase/advanced?minute='+minute));assert.equal(res.status,200);
+    assert.equal(res.headers.get('X-Coinbase-Http-Date'),stamp?new Date(stamp).toISOString():null);
+  }
+});

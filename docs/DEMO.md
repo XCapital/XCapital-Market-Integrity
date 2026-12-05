@@ -9,7 +9,7 @@
 | 16–27 s | Open **Review the $72.30 decision**. Show the candle high and the recorded NO. | “This other market also settled, but the high touched its inclusive threshold. Which trade did the creator mean? The minute alone cannot tell us.” |
 | 27–35 s | Select **Download review note**, then **Export JSON**. | “I send the authority that precise question. A second reviewer gets the sources, slot and receipt needed to reproduce my finding.” |
 
-The existing 34-second public recording shows the verified payout and Coinbase case in the v9.1 interface. The script above includes the new operator export. [Watch the captioned recording](https://xcapital-market-integrity.skyguyeth.chatgpt.site/walkthrough.mp4)
+The published 52-second narrated recording shows the two registry counts, Bitcoin comparison, four transaction links, Coinbase threshold touch and both real file exports. The player includes English captions, a full transcript and downloadable media. [Watch the operator demonstration](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo)
 
 ## 105-second technical walkthrough
 

@@ -38,3 +38,13 @@ test('aborted refresh cannot start another RPC or substitute captured data',asyn
   const controller=new AbortController();controller.abort();
   await assert.rejects(workbenchDirectory(async()=>captured,{signal:controller.signal,fetchImpl:offline}),{name:'AbortError'});
 });
+
+test('discovery and rule coverage use the same full slot and keep unsupported markets in the directory',async()=>{
+  const {directoryView}=await import('../src/directory-view.js');
+  const names=['XCI1:BTC:840000:TXS>3000','Will SOL be >= $72.30 on Coinbase at 10:35 UTC, 2 Dec 2026?','Who wins?','XCI1:BTC:invalid'];
+  const index={...captured,markets:names.map((name,i)=>({address:'test'+i,name,endTs:0,resolved:false}))};
+  for(const mode of ['live','captured']){
+    const d=directoryView(index,mode);assert.equal(d.total,4);assert.equal(d.supportedTotal,2);assert.equal(d.slot,index.slot);
+    assert.equal(d.supportedTotal,d.markets.filter(m=>m.bound || m.reference).length);
+  }
+});

@@ -34,7 +34,7 @@ const port=Number(arg('--port') ?? process.env.PORT ?? 3000);
 const host=arg('--host') ?? '0.0.0.0';
 createServer(async(req,res)=>{
   try {
-    const request=new Request(new URL(req.url,'http://localhost'),{method:req.method});
+    const request=new Request(new URL(req.url,'http://localhost'),{method:req.method,headers:req.headers});
     const response=await handle(request);res.writeHead(response.status,Object.fromEntries(response.headers));
     res.end(Buffer.from(await response.arrayBuffer()));
   } catch {res.writeHead(500);res.end('Request failed');}

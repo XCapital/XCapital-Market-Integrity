@@ -9,7 +9,7 @@ import { promisify } from 'node:util';
 const run = promisify(execFile);
 const rootFiles = ['README.md', 'package.json', 'package-lock.json', '.gitignore'];
 const directories = ['src', 'public', 'tests', 'scripts', 'docs'];
-const extensions = new Set(['.md', '.js', '.mjs', '.cjs', '.json', '.html', '.css', '.svg', '.ts', '.txt']);
+const extensions = new Set(['.md', '.js', '.mjs', '.cjs', '.json', '.html', '.css', '.svg', '.ts', '.txt', '.vtt']);
 const excludedNames = /(?:^|[-_. ])(?:build|coverage|dist|draft|internal|local|logs?|node_modules|private|scratch|secrets?|credentials?|keypairs?|mnemonic|tokens?|passwords?|backups?|tmp|temp|hosting)(?:$|[-_. ])/i;
 const disallowedContent = [
   /-----BEGIN [A-Z ]*PRIVATE KEY-----/,
@@ -23,13 +23,13 @@ const disallowedContent = [
 ];
 
 const staticAssets = new Set([
-  'app.js', 'review-note.js', 'walkthrough.mp4', 'fingerprint.js', 'guide.css', 'icon.ico', 'index.html', 'rulebook.html',
+  'app.js', 'review-note.js', 'demo.html', 'walkthrough.vtt', 'walkthrough.mp4', 'fingerprint.js', 'guide.css', 'icon.ico', 'index.html', 'rulebook.html',
   'lifecycle.html', 'lifecycle.css', 'rulebook.js', 'source.html', 'source.js', 'styles.css',
 ]);
 // Reviewed binary assets are content-pinned before they can enter either release.
 const binaryAssets = new Map([
   ['public/icon.ico', '19043596cbc09bacec96708f0b6e86db47b79a36b2e88b3ce0d49e217d117ea8'],
-  ['public/walkthrough.mp4', 'f90a63a7f75e89fc4f637ace66cccb94686cd4a93f18e9c82876e624a233b524'],
+  ['public/walkthrough.mp4', '809044502f6b6fed64f13030cdc112f34f57e6472fce2400221bf73c02732372'],
 ]);
 const evidencePath = /^evidence\/(?:lifecycle|pm-amm-devnet-market|settlement-transaction|(?:raw|report)-[A-Za-z0-9][A-Za-z0-9-]{0,80})\.json$/;
 

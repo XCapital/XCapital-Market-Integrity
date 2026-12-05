@@ -111,11 +111,8 @@ async function observe(config, timestamp, fetchImpl, signal, candles) {
     const range = `$${source.candle.low.toFixed(2)}–$${source.candle.high.toFixed(2)}`;
     source.detail = `SOL-USD spot traded ${range} in the named UTC minute; previous close $${source.previous.close.toFixed(2)}.`;
     const httpDate=Date.parse(response.headers.get('Date'));
-    if(Number.isFinite(httpDate))source.responseDate=new Date(httpDate).toISOString();
-    if(candles){
-      source.responseDate??=new Date(Math.floor(Date.now()/1000)*1000).toISOString();
-      await candles.put(config.url,source,ttl);
-    }
+    if(Number.isFinite(httpDate))source.providerHttpDate=new Date(httpDate).toISOString();
+    if(candles)await candles.put(config.url,source,ttl);
   } catch (error) {
     source.error = error instanceof Error ? error.message : 'Coinbase request failed';
     source.detail = source.error;

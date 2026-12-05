@@ -37,8 +37,21 @@ export function reviewNote(report) {
     if(url.protocol!=='https:' || url.username || url.password || !sourceHosts.has(url.host))continue;
     lines.push(clean(entry.source ?? entry.name ?? 'Source')+' | '+url.href);
     if(entry.detail)lines.push(clean(entry.detail));
-    if(entry.responseDate)lines.push('Source response: '+clean(entry.responseDate));
+    if(entry.providerHttpDate)lines.push('Provider HTTP Date: '+clean(entry.providerHttpDate));
+    else if(entry.responseDate)lines.push('Archived timestamp (origin unspecified): '+clean(entry.responseDate));
   }
   lines.push('', 'Receipt SHA-256: '+report.digest,'Attach the exported JSON receipt to reproduce this observation.');
   return lines.join('\n')+'\n';
+}
+
+export function bitcoinComparison(report) {
+  const {rule,expected}=report;
+  if(rule?.version!=='XCI1' || !['YES','NO'].includes(expected) || report.verdict.status==='identity_incomplete')return null;
+  const sources=['mempool.space','Blockstream'].map(name=>report.evidence.find(s=>s.name===name));
+  const first=sources[0];
+  if(!sources.every(s=>s && !s.error && s.height===rule.height && s.confirmations>=rule.requiredConfirmations &&
+    s.hash===first.hash && /^[a-f0-9]{64}$/.test(s.hash) && s.links?.block && Number.isSafeInteger(s.txCount) && s.txCount===first.txCount))return null;
+  const greater=first.txCount>rule.threshold;
+  if((greater?'YES':'NO')!==expected)return null;
+  return {height:rule.height,sources,expression:`${first.txCount.toLocaleString('en-US')} ${greater?'>':'≤'} ${rule.threshold.toLocaleString('en-US')} → ${expected}`};
 }

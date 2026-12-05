@@ -16,3 +16,13 @@ test('notes label live observations and strip misleading controls and foreign so
   const note=reviewNote(copy);assert.match(note,/Live account audit/);assert.match(note,/Market  Faked line/);
   assert.doesNotMatch(note,/\u202e|example\.invalid|not a URL|http:\/\/mempool/);
 });
+
+test('headline Bitcoin proof requires two agreeing, sufficiently confirmed readings and an eligible verdict',async()=>{
+  const {bitcoinComparison}=await import('../public/review-note.js');
+  const {default:owned}=await import('../public/evidence/report-XoUEPy1BbPF274K34qiQn4BcEPi4511XDq6NpJF8izg.json',{with:{type:'json'}});
+  assert.equal(bitcoinComparison(owned).expression,'3,050 > 3,000 → YES');
+  for(const change of [r=>r.evidence.at(-1).txCount++,r=>r.evidence.at(-1).confirmations=2,r=>r.verdict.status='identity_incomplete',r=>r.expected=null]) {
+    const copy=structuredClone(owned);change(copy);assert.equal(bitcoinComparison(copy),null);
+  }
+  const tie=structuredClone(owned);tie.rule.threshold=3050;tie.expected='NO';assert.equal(bitcoinComparison(tie).expression,'3,050 ≤ 3,050 → NO');
+});

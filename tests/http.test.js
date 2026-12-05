@@ -48,10 +48,10 @@ test('full registry survives an RPC outage as a dated snapshot and strict live r
 
 test('limited RPCs are paused between requests while the full saved registry remains available',async()=>{
   let attempts=0;const api=createApi({queue:async()=>{attempts++;throw Object.assign(new Error('Devnet RPC getProgramAccounts: HTTP 429'),{status:429,retryAfterMs:60000});}});
-  const a=await api(req('/api/markets?mode=live'));assert.equal(a.status,503);assert.equal(attempts,3);
+  const a=await api(req('/api/markets?mode=live'));assert.equal(a.status,503);assert.equal(attempts,4);
   assert.ok(Number(a.headers.get('Retry-After'))>0 && Number(a.headers.get('Retry-After'))<=60);
   const b=await (await api(req('/api/markets'))).json();assert.equal(b.mode,'captured');assert.equal(b.scope,'full');
-  assert.equal(attempts,3);
+  assert.equal(attempts,4);
 });
 
 test('a configured RPC is preferred, and an incomplete result is retried at a different provider',async()=>{
@@ -77,4 +77,55 @@ test('a denied enumeration method leaves account reads available and diagnostics
   const account=await api(req('/api/audit?market='+market+'&mode=live'));
   assert.equal(reads[0],dedicated);assert.equal(account.status,503);
   assert.doesNotMatch(await account.text(),/project\.invalid/);
+});
+
+test('strict registry fails over on provider throttle and temporary outage and shares the successful scan',async()=>{
+  for(const failure of [{status:429},{status:503},{rpcCode:429,rpcMethod:'getProgramAccounts'}]) {
+    const calls=[];
+    const api=createApi({rpcUrl:'https://preferred.invalid',queue:async options=>{
+      calls.push(options.rpcUrl);
+      if(calls.length===1)throw Object.assign(new Error('Devnet RPC getProgramAccounts: HTTP '+(failure.status??429)),failure);
+      return {total:1,slot:report.chain.slot,programId:report.chain.programId,genesisHash:report.chain.genesisHash,
+        observedAt:report.chain.observedAt,markets:[{address:market,name:report.market.name}]};
+    }});
+    const first=await (await api(req('/api/markets?mode=live'))).json();
+    assert.equal(first.mode,'live');assert.equal(first.total,1);assert.equal(first.supportedTotal,1);
+    assert.deepEqual(await (await api(req('/api/markets?mode=live'))).json(),first);assert.equal(calls.length,2);
+  }
+});
+test('video supports seeking, suffix requests and accessible metadata without downloading all bytes',async()=>{
+  const bytes=new Uint8Array([0,1,2,3,4,5]);
+  const handle=createHandler({api:offline,readAsset:async()=>({body:bytes,type:'video/mp4'})});
+  for(const [range,expected] of [['bytes=2-4',[2,3,4]],['bytes=-2',[4,5]],['bytes=3-',[3,4,5]]]) {
+    const r=await handle(new Request('https://audit.test/walkthrough.mp4',{headers:{Range:range}}));
+    assert.equal(r.status,206);assert.deepEqual([...new Uint8Array(await r.arrayBuffer())],expected);
+  }
+  const invalid=await handle(new Request('https://audit.test/walkthrough.mp4',{headers:{Range:'bytes=99-100'}}));
+  assert.equal(invalid.status,416);assert.equal(invalid.headers.get('Content-Range'),'bytes */6');
+  const head=await handle(req('/walkthrough.mp4','HEAD'));assert.equal(head.headers.get('Content-Length'),'6');assert.equal(await head.text(),'');
+});
+
+test('strict edge outage recovery never extends the original two-minute observation or promotes a capture',async()=>{
+  const {directoryView}=await import('../src/directory-view.js');
+  const get=async(age,mode)=>{
+    const observedAt=new Date(Date.now()-age).toISOString();
+    const d=directoryView({observedAt,slot:42,markets:[],programId:report.chain.programId,genesisHash:report.chain.genesisHash},mode);
+    const store={match:async()=>Response.json(d,{headers:{'X-Registry-Observed-At':observedAt}})};
+    const handle=edgeHandler(async()=>Response.json({error:'RPC unavailable'},{status:503}),'release');
+    return handle(req('/api/markets?mode=live'),null,store);
+  };
+  const eligible=await get(100000,'live');assert.equal(eligible.status,200);
+  const recent=await eligible.json();assert.equal(recent.refreshDeferred,true);assert.equal(recent.slot,42);
+  assert.equal((await get(121000,'live')).status,503);assert.equal((await get(100000,'captured')).status,503);
+});
+
+test('after failover exhausts every provider, a short eligible retry recovers once',async()=>{
+  let calls=0;
+  const api=createApi({queue:async()=>{
+    if(++calls<=4)throw Object.assign(new Error('Devnet RPC getProgramAccounts: HTTP 429'),{status:429,retryAfterMs:0});
+    return {total:1,slot:report.chain.slot,programId:report.chain.programId,genesisHash:report.chain.genesisHash,
+      observedAt:report.chain.observedAt,markets:[{address:market,name:report.market.name}]};
+  }});
+  const response=await api(req('/api/markets?mode=live'));assert.equal(response.status,200);assert.equal(calls,5);
+  assert.equal((await response.json()).mode,'live');
 });

@@ -1,6 +1,6 @@
 // Only the Coinbase adapter writes here, after it has decoded both expected minutes.
 export function candleCache(memory,origin,store=globalThis.caches?.default){
-  const key=url=>new URL('/.cache/coinbase-v8/'+encodeURIComponent(url),origin).href;
+  const key=url=>new URL('/.cache/coinbase-http-date-v1/'+encodeURIComponent(url),origin).href;
   return {
     paused(url){return (memory.get('pause:'+new URL(url).origin)?.until ?? 0)>Date.now();},
     pause(url,delay){memory.set('pause:'+new URL(url).origin,{until:Date.now()+delay});},

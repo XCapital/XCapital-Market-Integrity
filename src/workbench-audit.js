@@ -13,12 +13,17 @@ export async function workbenchAudit(address,serverRead,{origin,signal,fetchImpl
   signal?.throwIfAborted();
   try{
     const account=await readMarket(address,{fetchImpl,signal:signal?AbortSignal.any([signal,AbortSignal.timeout(12000)]):AbortSignal.timeout(12000)});
-    const readEvidence=(target,options)=>{
+    const readEvidence=async(target,options)=>{
       const url=new URL(target);
       if(url.hostname==='api.coinbase.com'){
         const proxy=new URL('/api/coinbase/advanced',origin);
         proxy.searchParams.set('minute',String(Number(url.searchParams.get('start'))+60));
-        return fetchImpl(proxy,{signal:options.signal,cache:'no-store'});
+        const response=await fetchImpl(proxy,{signal:options.signal,cache:'no-store'});
+        if(!response.ok)return response;
+        const upstream=response.headers.get('X-Coinbase-Http-Date');
+        const headers=new Headers({'Content-Type':'application/json'});
+        if(upstream && Number.isFinite(Date.parse(upstream)))headers.set('Date',new Date(upstream).toUTCString());
+        return new Response(response.body,{headers});
       }
       // The browser supplies its own User-Agent. No credentials leave the origin.
       return fetchImpl(url,{headers:{Accept:'application/json'},signal:options.signal,credentials:'omit'});

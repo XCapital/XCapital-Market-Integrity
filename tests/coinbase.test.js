@@ -156,7 +156,7 @@ test('completed historical observations retain their original response time thro
   const first=await auditCoinbaseRule(market,{...io,fetchImpl,candles});
   const second=await auditCoinbaseRule(market,{...io,fetchImpl:()=>{throw Error('Network unavailable');},candles});
   assert.equal(first.status,'corroborated');assert.deepEqual(first.sources,second.sources);
-  assert.equal(second.sources[0].responseDate,'2026-12-02T10:50:00.000Z');assert.equal(io.calls.length,2);
+  assert.equal(second.sources[0].providerHttpDate,'2026-12-02T10:50:00.000Z');assert.equal(io.calls.length,2);
 });
 
 test('a provider Retry-After suppresses additional upstream calls and cannot produce valid evidence',async()=>{
@@ -171,4 +171,16 @@ test('a provider Retry-After suppresses additional upstream calls and cannot pro
   };
   for(let i=0;i<2;i++)assert.equal((await auditCoinbaseRule(market,{...io,fetchImpl,candles})).status,'unavailable');
   assert.equal(reads,1);
+});
+
+test('missing Coinbase HTTP Date stays absent on both the first observation and a cache hit',async()=>{
+  const {candleCache}=await import('../src/candle-cache.js');
+  const candles=candleCache(new Map(),'https://audit.test',null);
+  const io=coinbaseMock();
+  const first=await auditCoinbaseRule(market,{...io,candles});
+  const cached=await auditCoinbaseRule(market,{...io,candles,fetchImpl:()=>assert.fail('cache miss')});
+  for(const report of [first,cached]){
+    assert.equal(report.status,'corroborated');
+    for(const source of report.sources){assert.equal(source.providerHttpDate,undefined);assert.equal(source.responseDate,undefined);}
+  }
 });

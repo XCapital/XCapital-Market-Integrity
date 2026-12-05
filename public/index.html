@@ -24,7 +24,7 @@
         <p class="eyebrow hero-label"><span class="slats" aria-hidden="true"></span>Resolution intelligence</p>
         <h1>Market integrity<span>.</span></h1>
         <p class="intro">Check a recorded winner against its rule and evidence. Start with our settled market or enter a Solana market address. No wallet required.</p>
-        <a class="hero-case" href="/lifecycle">Follow the verified payout <span aria-hidden="true">→</span></a>
+        <a class="hero-case" href="/lifecycle">Follow the verified payout <span aria-hidden="true">→</span></a> <a class="hero-case video-link" href="/demo">Watch the operator demo</a>
       </div>
       <figure class="viz"><canvas id="fingerprint" aria-hidden="true"></canvas><figcaption><span class="viz-corner" aria-hidden="true"></span><span id="fingerprint-label">pm-AMM program visualization</span></figcaption></figure>
     </div>
@@ -34,7 +34,8 @@
     <noscript><p class="notice">Enable JavaScript to read the market queue and audit reports.</p></noscript>
     <div class="workspace">
       <aside class="panel queue" aria-labelledby="queue-title">
-        <div class="queue-top"><p class="eyebrow section-code">Market registry</p><div class="queue-title"><h2 id="queue-title">Market queue</h2><span id="queue-count" class="count" hidden></span></div>
+        <div class="queue-top"><p class="eyebrow section-code">Market registry</p><div class="queue-title"><h2 id="queue-title">Market queue</h2></div>
+          <dl class="coverage" aria-label="Registry coverage" aria-live="polite" aria-atomic="true"><div><dt>Markets discovered</dt><dd id="queue-count">…</dd></div><div><dt>With a supported rule</dt><dd id="supported-count">…</dd></div></dl>
           <label class="search"><span class="lens" aria-hidden="true"></span><input id="search" type="search" placeholder="Find name or address" aria-label="Find a market by name or address" autocomplete="off"></label>
           <div class="queue-filter"><label for="status-filter">Market state</label><select id="status-filter"><option value="">All states</option></select></div>
           <label class="evidence-filter"><input type="checkbox" id="evidence-only"> Supported outcome rules</label>

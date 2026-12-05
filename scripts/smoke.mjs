@@ -11,7 +11,7 @@ const get=path => origin ? fetch(new URL(path, origin)) : worker.fetch(new Reque
 const manifestResponse=await get('/release.json');assert.equal(manifestResponse.status,200);
 const manifest=await manifestResponse.json();assert.match(manifest.publicCommit,/^[a-f0-9]{40}$/);
 const ref=await get('/source.git/refs/heads/main');assert.equal((await ref.text()).trim(),manifest.publicCommit);
-for (const path of ['/', '/rulebook','/source','/lifecycle','/docs/LIFECYCLE.md','/docs/COMPETITION.md','/docs/AUDIT.md','/walkthrough.mp4','/docs/DEMO.md','/docs/SUBMISSION.md','/source.git/HEAD','/xcapital-market-integrity.zip']) {
+for (const path of ['/', '/rulebook','/source','/demo','/walkthrough.vtt','/lifecycle','/docs/LIFECYCLE.md','/docs/COMPETITION.md','/docs/AUDIT.md','/walkthrough.mp4','/docs/DEMO.md','/docs/SUBMISSION.md','/source.git/HEAD','/xcapital-market-integrity.zip']) {
   const res=await get(path); assert.equal(res.status,200,path);
   if(path.endsWith('.zip')) {
     const bytes=Buffer.from(await res.arrayBuffer());assert.equal(bytes.readUInt32BE(),0x504b0304);
@@ -46,10 +46,11 @@ if(workbench) {
 assert.equal(registry.mode,'live');assert.equal(registry.scope,'full');
 assert.equal(registry.genesisHash,'EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG');
 assert.ok(Math.abs(Date.now()-Date.parse(registry.observedAt))<360000,'Registry observation must be recent');
+assert.equal(registry.supportedTotal,registry.markets.filter(m=>m.bound || m.reference).length);
 assert.equal(registry.total,registry.markets.length);assert.equal(new Set(registry.markets.map(m=>m.address)).size,registry.total);
 assert.ok(registry.total>100,'A limited page or featured-only directory cannot pass this check');
 assert.ok(addresses.every(([address])=>registry.markets.some(m=>m.address===address)));
-console.log(`Full live registry: ${registry.total} distinct binary markets at finalized slot ${registry.slot} via ${registry.transport || 'server'}`);
+console.log(`Full live registry: ${registry.total} distinct binary markets, ${registry.supportedTotal} with supported rules, at finalized slot ${registry.slot} via ${registry.transport || 'server'}`);
 async function liveAudit(address){
   const serverRead=async()=>{
     const res=await get('/api/audit?mode=live&market='+address);assert.equal(res.status,200);return res.json();

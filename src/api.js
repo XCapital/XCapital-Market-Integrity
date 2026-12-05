@@ -6,9 +6,10 @@ import {auditMarketRule, parseRule} from './rules.js';
 import {readAdvancedMinute} from './coinbase.js';
 import {OWNED_MARKET} from './review-case.js';
 import {candleCache} from './candle-cache.js';
-import {directoryView} from './directory-view.js';
+import {directoryView,recentDirectory} from './directory-view.js';
 
 const providers = [RPC_URL, 'https://solana-devnet.api.onfinality.io/public', 'https://solana-devnet.g.alchemy.com/v2/demo'];
+const registryProviders=[RPC_URL,'https://api.uniblock.dev/uni/v1/json-rpc?chainId=solana-devnet',...providers.slice(1)];
 const addressPattern = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 const json = (body,status=200,extraHeaders={}) => Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...extraHeaders}});
 
@@ -33,10 +34,9 @@ export function createApi({captures = {}, queue = listRegistry, read = readMarke
   let lastDirectory=directoryRelease;
   // Genesis and the account read must come from the same provider. Each fallback
   // repeats the complete operation; there is no cross-provider page aggregation.
-  async function fromProviders(operation, endpoints, method) {
+  async function fromProviders(operation, endpoints, method, deadline=Date.now()+14000, allowRetry=true) {
     let lastError;
     const failures=[];
-    const deadline=Date.now()+14000;
     const candidates=[...new Set([rpcUrl,...endpoints].filter(Boolean))];
     for (const endpoint of candidates) {
       const methodKey=method+'@'+endpoint;
@@ -58,7 +58,11 @@ export function createApi({captures = {}, queue = listRegistry, read = readMarke
           }
           return response;
         };
-        return await operation({fetchImpl:nodeFetch,rpcUrl:endpoint,signal:AbortSignal.timeout(Math.min(remaining,6000))});}
+        const result=await operation({fetchImpl:nodeFetch,rpcUrl:endpoint,signal:AbortSignal.timeout(Math.min(remaining,6000))});
+        cooldowns.delete(endpoint);
+        cooldowns.delete(methodKey);
+        return result;
+      }
       catch (error) {
         lastError=error;
         const reason=String(error?.message ?? '');
@@ -68,17 +72,25 @@ export function createApi({captures = {}, queue = listRegistry, read = readMarke
           : Number.isInteger(error.rpcCode) ? `${error.rpcMethod} RPC error ${error.rpcCode}`
           : error?.name==='TimeoutError' ? 'RPC timeout' : 'RPC response or account validation failed';
         failures.push(reasonLabel);
-        if([403,429,503].includes(error.status)){
-          const hold=error.retryAfterMs ?? (error.status===403?300000:30000);
+        const rpcStatus={429:429,503:503,[-32429]:429,[-32005]:503};
+        const retryStatus=error.status ?? rpcStatus[error.rpcCode];
+        if([403,429,502,503,504].includes(retryStatus)){
           // A 403 for one method does not revoke access to other methods.
-          const key=error.status===403 && match?.[1]===method ? methodKey : endpoint;
-          cooldowns.set(key,{until:Date.now()+hold,reason:reasonLabel});
+          const key=retryStatus===403 && match?.[1]===method ? methodKey : endpoint;
+          const failures=(cooldowns.get(key)?.failures??0)+1;
+          const backoff=retryStatus===403 ? 300000 : Math.min(60000,1500*2**Math.min(6,failures-1));
+          const hold=error.retryAfterMs ?? backoff;
+          cooldowns.set(key,{until:Date.now()+hold,reason:reasonLabel,failures});
         }
       }
     }
     const now=Date.now();
     const availableAt=endpoint=>Math.max(cooldowns.get(endpoint)?.until??0,cooldowns.get(method+'@'+endpoint)?.until??0);
     const firstRetry=Math.min(...candidates.map(availableAt));
+    if(allowRetry && firstRetry>0 && firstRetry-now<=3000 && Math.max(now,firstRetry)+1000<deadline) {
+      await new Promise(resolve=>setTimeout(resolve,Math.max(0,firstRetry-now)));
+      return fromProviders(operation,endpoints,method,deadline,false);
+    }
     if(firstRetry>now)lastError.retryInSeconds=Math.ceil((firstRetry-now)/1000);
     lastError.providerFailures=failures;
     throw lastError;
@@ -95,7 +107,9 @@ export function createApi({captures = {}, queue = listRegistry, read = readMarke
       const source=await readAdvancedMinute(Number(minute),fetchImpl,candleCache(candles,url.origin));
       if(source.error)return json({error:source.error},503);
       const rows=[source.previous,source.candle].map(c=>({start:c.timestamp,low:c.low,high:c.high,open:c.open,close:c.close,volume:c.volume}));
-      return Response.json({candles:rows},{headers:{'Cache-Control':'no-store','Date':new Date(source.responseDate).toUTCString()}});
+      // A CDN can replace the HTTP Date of this proxy response.
+      return Response.json({candles:rows},{headers:{'Cache-Control':'no-store',
+        ...(source.providerHttpDate ? {'X-Coinbase-Http-Date':source.providerHttpDate} : {})}});
     }
     if(url.pathname==='/api/rule') {
       const name=url.searchParams.get('name') ?? '';
@@ -108,17 +122,21 @@ export function createApi({captures = {}, queue = listRegistry, read = readMarke
       const mode=url.searchParams.get('mode');
       if(mode==='captured') return json(directoryView(directoryRelease,'captured',featured));
       try {
-        const live=await memoize(cache,'queue',120000,async()=>{
+        const live=await memoize(cache,'queue',90000,async()=>{
           const index=await fromProviders(async options=>{
             const directory=await queue(options);
             if(!Array.isArray(directory.markets) || directory.markets.length!==directory.total) throw new Error('RPC returned an incomplete registry.');
             return directory;
-          },providers,'getProgramAccounts');
+          },registryProviders,'getProgramAccounts');
           lastDirectory=index;
           return directoryView(index,'live',featured);
         });
         return json(live);
       } catch (error) {
+        if(lastDirectory!==directoryRelease) {
+          const recent=recentDirectory(directoryView(lastDirectory,'live',featured));
+          if(recent)return json(recent);
+        }
         if(mode==='live') return json({error:'A complete finalized live directory is temporarily unavailable.',diagnostics:error.providerFailures},503,
           error.retryInSeconds ? {'Retry-After':String(error.retryInSeconds)} : {});
         return json({...directoryView(lastDirectory,'captured',featured),
@@ -139,7 +157,8 @@ export function createApi({captures = {}, queue = listRegistry, read = readMarke
       const upstream = String(error?.message ?? '').match(/Devnet RPC (getGenesisHash|getMultipleAccounts): HTTP (\d{3})/);
       const diagnostics = upstream ? {stage:upstream[1],upstreamStatus:Number(upstream[2])} : {stage: 'account verification'};
       const missing = error?.code==='NOT_FOUND' || /not found|does not exist|not a pm-AMM|invalid address|missing market|invalid.*public key/i.test(error?.message ?? '');
-      return json({diagnostics,error:missing ? 'No supported pm-AMM market was found at this devnet address.' : 'The live market account could not be verified. No current verdict is available.'},missing ? 404 : 503);
+      return json({diagnostics,error:missing ? 'No supported pm-AMM market was found at this devnet address.' : 'The live market account could not be verified. No current verdict is available.'},missing ? 404 : 503,
+        !missing && error.retryInSeconds ? {'Retry-After':String(error.retryInSeconds)} : {});
     }
   };
 }

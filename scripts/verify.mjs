@@ -27,7 +27,8 @@ function archivedFetch(sources) {
       if (source.previous && !source.candle && source.error === 'Invalid traded range or volume') {
         rows.push({ timestamp: source.previous.timestamp + 60 });
       }
-      const init=source.responseDate ? {headers:{Date:new Date(instant(source.responseDate,'source response')).toUTCString()}} : undefined;
+      const recorded=source.providerHttpDate ?? source.responseDate;
+      const init=recorded ? {headers:{Date:new Date(instant(recorded,'source timestamp')).toUTCString()}} : undefined;
       if (source.name === 'Coinbase Exchange') {
         return Response.json(rows.map(r => [r.timestamp, r.low, r.high, r.open, r.close, r.volume]),init);
       }
@@ -55,6 +56,15 @@ export async function verifyReceipt(receipt) {
   const exchangeFormat = receipt.rule?.kind==='coinbase-minute-range'
     ? ['iso','epoch','milliseconds'].find(format=>receipt.evidence.some(e=>e.name==='Coinbase Exchange' && e.links?.data===exchangeCandlesUrl(receipt.rule.timestamp,format))) : undefined;
   const derived = await auditAccount(account, {fetchImpl:archivedFetch(receipt.evidence),now:evidenceTime,exchangeFormat});
+  // Older receipts stored either the header or a local read time in responseDate.
+  // Replay their original shape without attributing that historical time to Coinbase.
+  for(const entry of derived.evidence) {
+    const saved=receipt.evidence.find(s=>s.name===entry.name && s.url===entry.url);
+    if(entry.providerHttpDate && saved?.responseDate && !saved.providerHttpDate) {
+      entry.responseDate=entry.providerHttpDate;
+      delete entry.providerHttpDate;
+    }
+  }
   for (const field of ['chain','market','checks','rule','ruleStatus','expected','actual','verdict','evidence']) {
     if (canonical(receipt[field]) !== canonical(derived[field])) {
       throw new Error(`Receipt ${field} does not match replayed accounts and observations.`);
