@@ -198,7 +198,7 @@ function headline(report) {
   if(market.marketId!=null) meta.append(el('span','', 'Market '+market.marketId));
   heading.append(meta);
   const actions=el('div','actions');
-  actions.append(action('Copy link',share),action('Export JSON',download,'btn accent'));
+  actions.append(action('Copy link',share),action('Export JSON',download,'btn accent'),link('Verify a receipt','/verify','btn'));
   top.append(heading,actions);
   const foot=el('div','report-foot');
   const label=chain.slot!=null?(chain.commitment||'Observed')+' slot '+Number(chain.slot).toLocaleString('en-US'):'Slot unavailable';

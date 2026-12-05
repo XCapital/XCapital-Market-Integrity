@@ -89,7 +89,7 @@ export function reviewNote(report) {
     if(entry.providerHttpDate)lines.push('Provider HTTP Date: '+clean(entry.providerHttpDate));
     else if(entry.responseDate)lines.push('Archived timestamp (origin unspecified): '+clean(entry.responseDate));
   }
-  lines.push('', 'Receipt SHA-256: '+report.digest,'Attach the exported JSON receipt to reproduce this observation.');
+  lines.push('', 'Receipt SHA-256: '+report.digest,'Attach the exported JSON receipt to reproduce this observation. Open https://xcapital-market-integrity.skyguyeth.chatgpt.site/verify and select the file.');
   return lines.join('\n')+'\n';
 }
 

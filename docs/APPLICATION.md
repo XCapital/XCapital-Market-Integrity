@@ -8,7 +8,7 @@ XCapital Market Integrity
 
 ## Short Description
 
-When a trader questions a payout, XCapital helps the market operator verify the recorded winner against its rule and evidence. Share the review or ask for the missing settlement rule. Built for Solana pm-AMM, with no wallet required.
+A trader questions a payout on Solana. XCapital helps operators review existing pm-AMM markets with supported rules, even if someone else created them. Send a note and a JSON receipt a colleague can replay in their browser. No wallet needed.
 
 ## Full Description (Markdown)
 
@@ -18,7 +18,7 @@ XCapital Market Integrity opens the market from its address and checks the recor
 
 Our own pm-AMM market shows a case the operator can close. The rule asked whether Bitcoin block 840,000 contained more than 3,000 transactions. Two indexers counted 3,050. Solana recorded YES. Four signed devnet transactions connect market creation, a trade, resolution and the redemption of 9.510989 test mUSDC. [Trace the payout](https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle)
 
-**Why Solana and pm-AMM.** The protocol links the market, settlement authority, collateral vault and outcome mints. Reading those accounts at one finalized slot establishes which tokens the authority settled. A second reviewer can replay the archived account bytes and evidence offline or request fresh observations without a wallet.
+**Why Solana and pm-AMM.** The protocol links the market, settlement authority, collateral vault and outcome mints. Reading those accounts at one finalized slot establishes which tokens the authority settled. A second reviewer can [replay the exported JSON in their browser](https://xcapital-market-integrity.skyguyeth.chatgpt.site/verify). The saved Coinbase receipt reproduces the ambiguous verdict. Changing the recorded winner and recalculating the checksum fails because the account bytes still record NO. Replay checks consistency with the saved observations.
 
 During the hackathon we built the account reader, two rule adapters, wallet-free workbench, receipt verifier, operator exports, rule preflight, observation-rule comparison and signed lifecycle. Earlier XCapital research informed the review method. One operator controlled the demo wallet, seeded 50 test mUSDC and traded 5 test mUSDC gross against a known historical Bitcoin block. External users, attributable volume from other traders and fee revenue have yet to be demonstrated.
 
@@ -46,7 +46,7 @@ The project owner enters their private email or Telegram in **How can judges rea
 - Tagline: Don't trust the outcome. Verify it.
 - Current reproducible source and checksum: https://xcapital-market-integrity.skyguyeth.chatgpt.site/source
 - Preserved preceding release and public history: https://github.com/XCapital/XCapital-Market-Integrity/releases/tag/v10.1.2
-- Short Description is 233 of 280 characters. Full Description is 2143 of 5,000 characters, including Markdown links. The counts apply to the text blocks above.
+- Short Description is 241 of 280 characters. Full Description is 2375 of 5,000 characters, including Markdown links. The counts apply to the text blocks above.
 
 ## Business potential and next milestone
 
@@ -54,7 +54,7 @@ The first customer to validate is a market operator handling payout questions. A
 
 ## Instructions for a judge
 
-Open the workbench, read the Bitcoin comparison and follow the winning payout. Open the $72.30 review, compare the two hypothetical observation rules, and download the operator note and JSON. Compare their slot and digest. Use the repository’s offline verifier to replay the same observation. [Workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [Second case](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&mode=captured#inspection)
+Open the $72.30 review, compare the two hypothetical observation rules, and download the operator note and JSON. Compare their slot and digest. Select the exported JSON in the [browser verifier](https://xcapital-market-integrity.skyguyeth.chatgpt.site/verify), then try the altered copy. For a confirmed payout, follow the Bitcoin claim. [Workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [Second case](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&mode=captured#inspection)
 
 ## Limits and disclosures
 

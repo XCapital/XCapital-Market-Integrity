@@ -27,9 +27,9 @@ let registry,workbenchAudit;
 if(workbench) {
   // Exercise the actual browser bundle served by this release. Pin its bytes to the
   // locally built module before executing any code from a supplied URL.
-  const {browserRegistryModule}=await import('./browser-registry.mjs');
+  const {browserModule}=await import('./browser-registry.mjs');
   const {fileURLToPath}=await import('node:url');
-  const expected=await browserRegistryModule(fileURLToPath(new URL('../',import.meta.url)));
+  const expected=await browserModule(fileURLToPath(new URL('../',import.meta.url)),'registry-client.js');
   const response=await get('/registry-client.js');assert.equal(response.status,200);
   const bytes=Buffer.from(await response.arrayBuffer());
   const digest=b=>createHash('sha256').update(b).digest('hex');

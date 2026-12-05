@@ -93,3 +93,32 @@ test('offline replay preserves historical timestamp provenance and the new upstr
     const receipt=await rehash(copy);const replay=await verifyReceipt(receipt);assert.deepEqual(replay.evidence,receipt.evidence);
   }
 });
+
+test('a recipient can replay all four published verdicts without network access', async t => {
+  const unexpected = t.mock.method(globalThis, 'fetch', () => {
+    throw new Error('Offline replay attempted a network request');
+  });
+  const fixtures = new URL('../public/evidence/', import.meta.url);
+  const { readdir } = await import('node:fs/promises');
+  const statuses = [];
+  for (const name of (await readdir(fixtures)).filter(name => /^report-.*\.json$/.test(name))) {
+    const saved = JSON.parse(await readFile(new URL(name, fixtures), 'utf8'));
+    const replay = await verifyReceipt(saved);
+    assert.equal(replay.chain.slot, saved.chain.slot);
+    statuses.push(replay.verdict.status);
+  }
+  assert.deepEqual(statuses.sort(), ['ambiguous', 'corroborated', 'match', 'unbound']);
+  assert.equal(unexpected.mock.callCount(), 0);
+});
+
+test('the hosted recipient page blocks external data connections and serves the same verification module', async () => {
+  const { createHandler } = await import('../src/http.js');
+  const html = await readFile(new URL('../public/verify.html', import.meta.url), 'utf8');
+  const handle = createHandler({readAsset: async path => path === '/verify.html' ? {body: html, type: 'text/html'} : null});
+  const response = await handle(new Request('https://example.test/verify'));
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /connect-src 'none'/);
+  assert.match(html, /src="\/receipt-review\.js"/);
+  const browser = await readFile(new URL('../src/receipt-review.js', import.meta.url), 'utf8');
+  assert.match(browser, /import \{ verifyReceipt \} from '.\/replay\.js'/);
+});

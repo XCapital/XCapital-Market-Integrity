@@ -13,6 +13,8 @@ A trader asks, “Why did NO pay when SOL touched $72.30?” **XCapital Market I
 
 The Coinbase comparison uses the same completed minute from both Coinbase interfaces (one venue). Solana recorded NO in a block at 10:35:41 UTC, 19 seconds before the minute ended. The candle does not identify the time of its high. These hypothetical rules do not establish which observation the authority used.
 
+Pass the downloaded JSON to a second reviewer. In the [browser verifier](https://xcapital-market-integrity.skyguyeth.chatgpt.site/verify), they can replay the archived account bytes and observations on their own device. The $72.30 example also shows why changing the recorded outcome and calculating a new checksum still fails replay.
+
 Both links open dated evidence. The workbench also supports fresh reads. Each exported note and receipt share a finalized slot and SHA-256 digest.
 
 ![Public workbench showing the recorded YES and the two-source Bitcoin proof](docs/media/bitcoin-review.webp)

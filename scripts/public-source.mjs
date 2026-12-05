@@ -24,7 +24,7 @@ const disallowedContent = [
 
 const staticAssets = new Set([
   'app.js', 'review-note.js', 'demo.html', 'technical.html', 'technical.vtt', 'technical.mp4', 'walkthrough.vtt', 'walkthrough.mp4', 'fingerprint.js', 'guide.css', 'icon.ico', 'index.html', 'rulebook.html',
-  'lifecycle.html', 'lifecycle.css', 'rulebook.js', 'source.html', 'source.js', 'styles.css',
+  'lifecycle.html', 'lifecycle.css', 'rulebook.js', 'source.html', 'source.js', 'styles.css', 'verify.html',
 ]);
 // Reviewed binary assets are content-pinned before they can enter either release.
 const binaryAssets = new Map([

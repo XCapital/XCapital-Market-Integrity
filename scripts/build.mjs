@@ -5,7 +5,7 @@ import {resolve,relative} from 'node:path';
 import {build} from 'esbuild';
 import {buildPublicSource,readPublicAssets,readReviewerGuides} from './public-source.mjs';
 import {renderLifecycle} from './lifecycle/page.mjs';
-import {browserRegistryModule} from './browser-registry.mjs';
+import {browserModule} from './browser-registry.mjs';
 import {embedCases} from '../src/initial.js';
 import {verifyReceipt} from './verify.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -18,7 +18,8 @@ const archive=await readFile(resolve(dist,'download','xcapital-market-integrity.
 const manifest={version,publicCommit:release,archive:'/xcapital-market-integrity.zip',
   bytes:archive.length,sha256:createHash('sha256').update(archive).digest('hex')};
 await writeFile(resolve(dist,'download','release.json'),JSON.stringify(manifest)+'\n');
-const assets={'/registry-client.js':(await browserRegistryModule(root)).toString('base64')},captures={};
+const assets={'/registry-client.js':(await browserModule(root,'registry-client.js')).toString('base64')},captures={};
+assets['/receipt-review.js']=(await browserModule(root,'receipt-review.js')).toString('base64');
 async function scan(dir,base=dir) {
   for(const entry of await readdir(dir,{withFileTypes:true})) {
     const path=resolve(dir,entry.name);
