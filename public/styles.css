@@ -44,3 +44,11 @@ dialog{border:1px solid #ced9d2;background:white;border-radius:12px;width:min(34
   .hero-actions {gap:.8rem 1rem}
 }
 @media print {.hero {display:block; padding-block:.5rem} .case-file,.hero-actions {display:none}}
+@media (max-width:620px) {
+  .topbar {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem .8rem;padding-block:.65rem 0}
+  .wordmark {grid-area:1/1;justify-self:start}
+  .cluster {grid-area:1/2;justify-self:end}
+  .topbar nav {grid-area:2/1/3/3;margin:0;gap:1.15rem;flex-wrap:wrap}
+  .topbar nav>* {min-height:2.25rem}
+  .topbar nav .nav-rulebook {display:grid}
+}
