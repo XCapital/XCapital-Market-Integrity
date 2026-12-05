@@ -90,7 +90,7 @@ export function createApi({captures = {}, queue = listRegistry, read = readMarke
     const transient=candidates.filter(endpoint=>cooldowns.get(endpoint)?.retryable && availableAt(endpoint)+1000<deadline);
     if(retries && transient.length) {
       const wake=Math.max(now,Math.min(...transient.map(availableAt)));
-      if(wake-now<=6000 && wake+1000<deadline) {
+      if(wake+1000<deadline) {
         await new Promise(resolve=>setTimeout(resolve,wake-now));
         return fromProviders(operation,transient,method,deadline,retries-1);
       }

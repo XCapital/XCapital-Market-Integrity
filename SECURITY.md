@@ -4,7 +4,7 @@ Security fixes target the latest published release. Include its tag or public so
 
 ## Reporting privately
 
-Use **Report a vulnerability** on the repository’s Security tab when GitHub offers it. If that option is unavailable, open an issue asking the maintainer for a private reporting channel. Keep technical details, credentials and personal information out of public issues. [GitHub Security](https://github.com/BigCapital777/XCapital-Market-Integrity/security)
+Use **Report a vulnerability** on the repository’s Security tab when GitHub offers it. If that option is unavailable, open an issue asking the maintainer for a private reporting channel. Keep technical details, credentials and personal information out of public issues. [GitHub Security](https://github.com/XCapital/XCapital-Market-Integrity/security)
 
 A useful report identifies the affected release, route or verifier, the expected behavior and the effect on a reviewer. A public devnet market address or a redacted receipt digest can identify the observation.
 

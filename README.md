@@ -6,7 +6,7 @@
 
 A Solana prediction market records which side won. Market Integrity helps the operator answer the next question a trader will ask: *why did that side pay?* Open a pm-AMM market address, compare its recorded winner with the evidence and export the review. No wallet is required.
 
-[Open the workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [Watch the 52-second demo](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [Inspect the payout](https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle) · [Download the release](https://github.com/BigCapital777/XCapital-Market-Integrity/releases/latest)
+[Open the workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [Watch the 52-second demo](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [Inspect the payout](https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle) · [Download the release](https://github.com/XCapital/XCapital-Market-Integrity/releases/latest)
 
 ## Two decisions an operator can make
 
@@ -59,7 +59,7 @@ The account reader checks the devnet genesis, program owner, account layout, der
 Install Node.js 24.5 or later, Git and npm. The release was tested on Node.js 24.22.3.
 
 ```sh
-git clone https://github.com/BigCapital777/XCapital-Market-Integrity.git
+git clone https://github.com/XCapital/XCapital-Market-Integrity.git
 cd XCapital-Market-Integrity
 npm ci
 npm test
@@ -76,7 +76,7 @@ npm run verify:lifecycle -- --live
 npm run smoke -- https://xcapital-market-integrity.skyguyeth.chatgpt.site
 ```
 
-The public release includes a reproducible ZIP and SHA-256 checksums. Compare `dist/download/xcapital-market-integrity.zip` from the tagged checkout with the published ZIP. GitHub’s automatically generated archives use GitHub’s own packaging. [Release manifest](https://xcapital-market-integrity.skyguyeth.chatgpt.site/release.json) · [CI runs](https://github.com/BigCapital777/XCapital-Market-Integrity/actions/workflows/verify.yml)
+The public release includes a reproducible ZIP and SHA-256 checksums. Compare `dist/download/xcapital-market-integrity.zip` from the tagged checkout with the published ZIP. GitHub’s automatically generated archives use GitHub’s own packaging. [Release manifest](https://xcapital-market-integrity.skyguyeth.chatgpt.site/release.json) · [CI runs](https://github.com/XCapital/XCapital-Market-Integrity/actions/workflows/verify.yml)
 
 ## Review materials
 

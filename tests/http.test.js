@@ -143,3 +143,24 @@ test('a permanently unavailable provider cannot suppress an eligible throttled d
   const result=await api(req('/api/markets?mode=live'));assert.equal(result.status,200);assert.equal(limited,3);assert.equal(invalid,3);
   assert.equal((await result.json()).mode,'live');
 });
+
+test('a provider asking for twelve seconds is retried inside the eighteen-second request budget',async t=>{
+  t.mock.timers.enable({apis:['Date','setTimeout'],now:Date.UTC(2026,0,1)});
+  let calls=0;
+  const api=createApi({queue:async({rpcUrl})=>{
+    if(!rpcUrl.includes('uniblock.dev'))throw new Error('RPC unavailable');
+    if(++calls===1)throw Object.assign(new Error('Devnet RPC getProgramAccounts: HTTP 429'),{status:429,retryAfterMs:12000});
+    return {total:1,slot:report.chain.slot,programId:report.chain.programId,genesisHash:report.chain.genesisHash,
+      observedAt:new Date().toISOString(),markets:[{address:market,name:report.market.name}]};
+  }});
+  const pending=api(req('/api/markets?mode=live'));
+  await new Promise(resolve=>setImmediate(resolve));
+  t.mock.timers.tick(11999);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(calls,1);
+  t.mock.timers.tick(1);
+  const response=await pending;
+  assert.equal(calls,2);
+  assert.equal(response.status,200);
+  assert.equal((await response.json()).mode,'live');
+});

@@ -6,15 +6,15 @@ Use the relevant blocks below when entering the application. The public submissi
 | --- | --- |
 | Project name | XCapital Market Integrity |
 | Team or organization | XCapital |
-| Public maintainer profile | https://github.com/BigCapital777 |
+| Public maintainer profile | https://github.com/XCapital |
 | Tagline | Don't trust the outcome. Verify it. |
 | Track | Prediction Markets |
 | Sponsor integration | PREDICT pm-AMM on Solana devnet |
 | Website / live demo | https://xcapital-market-integrity.skyguyeth.chatgpt.site/ |
 | Demo video with captions and transcript | https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo |
 | Direct video if a media URL is required | https://xcapital-market-integrity.skyguyeth.chatgpt.site/walkthrough.mp4 |
-| Source repository | https://github.com/BigCapital777/XCapital-Market-Integrity |
-| Release | https://github.com/BigCapital777/XCapital-Market-Integrity/releases/latest |
+| Source repository | https://github.com/XCapital/XCapital-Market-Integrity |
+| Release | https://github.com/XCapital/XCapital-Market-Integrity/releases/latest |
 | On-chain evidence | https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle |
 
 ## Short description

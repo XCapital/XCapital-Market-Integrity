@@ -21,11 +21,11 @@ Compare the ZIP hash and checkout commit with the [release manifest](https://xca
 
 The GitHub repository preserves all 15 development revisions leading to the verified version 10 workbench. A separate export removed the deployment-only manifest from every revision. Each remaining historical file, commit message, author and date was compared with the development lineage. Removing that file changes Git object IDs. The original checkout was kept intact.
 
-GitHub Actions runs the unit suite, build, offline receipt replay, signed lifecycle verification and a two-build ZIP comparison. The production smoke command below separately requires real external sources. No signing or transaction replay is part of CI. [GitHub Actions](https://github.com/BigCapital777/XCapital-Market-Integrity/actions/workflows/verify.yml)
+GitHub Actions runs the unit suite, build, offline receipt replay, signed lifecycle verification and a two-build ZIP comparison. The production smoke command below separately requires real external sources. No signing or transaction replay is part of CI. [GitHub Actions](https://github.com/XCapital/XCapital-Market-Integrity/actions/workflows/verify.yml)
 
 ## Version 10.1 release checks
 
-The release checkout passed 94 automated tests. The dependency audit reported zero known advisories. A fresh Worker process completed strict live enumeration and both Coinbase reviews, checked the Bitcoin evidence, and reproduced the signed payout. A new regression test covers two temporary failures alongside a permanently unavailable RPC provider. The deployment-specific checks and source hashes accompany the [GitHub release](https://github.com/BigCapital777/XCapital-Market-Integrity/releases/tag/v10.1.0).
+The release checkout passed 95 automated tests. The dependency audit reported zero known advisories. A fresh Worker process completed strict live enumeration and both Coinbase reviews, checked the Bitcoin evidence, and reproduced the signed payout. Regression tests cover two temporary failures alongside a permanently unavailable RPC provider and a twelve-second Retry-After within the eighteen-second request budget. The deployment-specific checks and source hashes accompany the [GitHub release](https://github.com/XCapital/XCapital-Market-Integrity/releases/tag/v10.1.0).
 
 ## Version 10 release checks
 
