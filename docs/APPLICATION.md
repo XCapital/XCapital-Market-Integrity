@@ -54,7 +54,7 @@ The first customer to validate is a market operator handling payout questions. A
 
 ## Instructions for a judge
 
-Open the $72.30 review, compare the two hypothetical observation rules, and download the operator note and JSON. Compare their slot and digest. Select the exported JSON in the [browser verifier](https://xcapital-market-integrity.skyguyeth.chatgpt.site/verify), then try the altered copy. For a confirmed payout, follow the Bitcoin claim. [Workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [Second case](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&mode=captured#inspection)
+Open the $72.30 review, compare the two hypothetical observation rules, and download the operator note and JSON. Compare their slot and digest. Select the exported JSON in the [browser verifier](https://xcapital-market-integrity.skyguyeth.chatgpt.site/verify), then try the altered copy. For a confirmed payout, follow the Bitcoin claim. [Workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [Review the $72.30 case](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&mode=captured#inspection)
 
 ## Limits and disclosures
 

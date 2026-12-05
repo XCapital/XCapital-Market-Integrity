@@ -41,7 +41,13 @@ dialog{border:1px solid #ced9d2;background:white;border-radius:12px;width:min(34
 @media (max-width:720px) {
   .hero {display:grid; grid-template-columns:minmax(0,1fr)}
   .case-file {max-width:none; padding:1rem 1.15rem}
-  .hero-actions {gap:.8rem 1rem}
+  .hero-actions {gap:.2rem 1rem}
+  .hero-actions a,.case-file .case-evidence {display:inline-flex; align-items:center; min-height:44px}
+}
+@media (max-width:440px) {
+  .bench-head,.bench-path {flex-wrap:wrap}
+  .workspace,.inspection {grid-template-columns:minmax(0,1fr)}
+  .workspace > * {min-width:0}
 }
 @media print {.hero {display:block; padding-block:.5rem} .case-file,.hero-actions {display:none}}
 @media (max-width:620px) {

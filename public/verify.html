@@ -4,15 +4,28 @@
 <title>Verify a receipt · XCapital Market Integrity</title>
 <link rel="icon" href="/icon.ico"><link rel="stylesheet" href="/guide.css">
 <script type="module" src="/receipt-review.js"></script></head>
-<body><header><div><a href="/"><strong>XCapital</strong> Market Integrity</a><a href="/">Workbench</a></div></header>
-<main><h1>Verify a receipt.</h1>
-<p>Choose the JSON file an operator sent you. Your browser checks its checksum, decodes the saved Solana accounts and recomputes the settlement verdict from the recorded observations. The file stays on this device.</p>
-<section class="panel"><h2>Check your file</h2>
-<label for="receipt-file">Exported JSON receipt <input id="receipt-file" type="file" accept=".json,application/json" aria-describedby="file-hint"></label>
-<p class="quiet" id="file-hint">Up to 256 KiB. In the workbench, select a market and choose Export JSON.</p>
-<h2>Try the $72.30 case</h2><p>The original records NO. The altered copy claims YES and has a newly calculated checksum. Both use the same underlying evidence.</p>
-<div class="row receipt-examples"><button type="button" id="run-example">Replay original</button><button type="button" id="run-altered">Test altered copy</button></div></section>
-<section class="panel" aria-labelledby="result-heading"><h2 id="result-heading">Replay result</h2>
-<p id="verification-status" role="status" aria-live="polite">Choose a file or an example to begin.</p><dl id="verification-facts"></dl></section>
-<p class="quiet">Replay checks the contents of the supplied file. It cannot authenticate the original RPC or exchange response. For an independent check, compare the digest with a separately received copy or request fresh evidence in the workbench.</p>
-<footer><a href="/source">Source code and verification commands</a></footer></main></body></html>
+<body class="receipt-page">
+<header><div><a href="/"><strong>XCapital</strong> Market Integrity</a><a href="/">Workbench</a></div></header>
+<main>
+  <h1>Verify a receipt.</h1>
+  <p class="receipt-intro">Replay the saved Solana accounts and price observations on your device. Your JSON file stays in your browser.</p>
+  <div class="receipt-grid">
+    <section class="panel receipt-controls">
+      <h2>Check your file</h2>
+      <label for="receipt-file">Exported JSON receipt <input id="receipt-file" type="file" accept=".json,application/json" aria-describedby="file-hint"></label>
+      <p class="quiet" id="file-hint">Up to 256 KiB. Choose Export JSON on a market in the workbench.</p>
+      <div class="receipt-example">
+        <h2>Try the $72.30 case</h2>
+        <p>Solana recorded NO. The altered copy claims YES and includes a new checksum. Both files contain the same underlying evidence.</p>
+        <div class="row receipt-examples"><button type="button" id="run-example">Replay original</button><button type="button" id="run-altered">Test altered copy</button></div>
+      </div>
+    </section>
+    <section class="panel receipt-result" aria-labelledby="result-heading">
+      <h2 id="result-heading">Replay result</h2>
+      <p id="verification-status" role="status" aria-live="polite">Choose a file or an example to begin.</p>
+      <dl id="verification-facts"></dl>
+      <p class="quiet receipt-scope">Replay checks the saved evidence. To check its origin, compare the digest with a copy received separately or request fresh evidence in the workbench.</p>
+    </section>
+  </div>
+  <footer><a href="/source">Source code and verification commands</a></footer>
+</main></body></html>

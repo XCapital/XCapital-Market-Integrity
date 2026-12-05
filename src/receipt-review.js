@@ -30,8 +30,10 @@ async function alteredExample() {
 
 function revealResult() {
   const heading = byId('result-heading');
-  const bounds = heading.getBoundingClientRect();
-  if (bounds.top < 0 || bounds.bottom > window.innerHeight) heading.scrollIntoView({ block: 'start' });
+  const summary = byId('verification-facts').querySelector('[data-severity]') ?? byId('verification-status');
+  if (heading.getBoundingClientRect().top < 0 || summary.getBoundingClientRect().bottom > window.innerHeight) {
+    heading.scrollIntoView({ block: 'start' });
+  }
 }
 
 async function check(load, label) {
@@ -61,10 +63,12 @@ async function check(load, label) {
       dt.textContent = title;
       const dd = document.createElement('dd');
       dd.textContent = value;
+      if (title === 'Evidence verdict') dd.dataset.severity = report.verdict.severity;
+      if (title === 'Market address' || title === 'Receipt SHA-256') dd.className = 'receipt-id';
       facts.append(dt, dd);
     }
     message.dataset.state = 'ok';
-    message.textContent = 'Receipt replayed. The saved account bytes and observations reproduce “' + report.verdict.label + '”.';
+    message.textContent = 'Receipt replayed locally. The saved account bytes and observations reproduce the exported report.';
   } catch (error) {
     if (run !== runNumber) return;
     message.dataset.state = 'failed';

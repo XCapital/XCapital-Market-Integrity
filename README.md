@@ -4,12 +4,12 @@
 
 A trader asks, “Why did NO pay when SOL touched $72.30?” **XCapital Market Integrity** gives a market operator the recorded winner, the rule and the evidence needed to answer. The operator can send a plain-text review and a matching JSON receipt that another reviewer can replay. No wallet required.
 
-[Open the workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [Watch the 52-second pitch](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [Watch the technical replay](https://xcapital-market-integrity.skyguyeth.chatgpt.site/technical)
+[Review the $72.30 case](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&mode=captured#inspection) · [Watch the 52-second pitch](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [Watch the technical replay](https://xcapital-market-integrity.skyguyeth.chatgpt.site/technical)
 
 | Open a saved case | What the evidence says | Operator decision |
 | --- | --- | --- |
-| [Bitcoin block 840,000](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=XoUEPy1BbPF274K34qiQn4BcEPi4511XDq6NpJF8izg&mode=captured#inspection) | Two indexers counted **3,050 transactions**. The rule required **more than 3,000**. The market recorded YES. | Explain the payout. Follow the signed claim for **9.510989 test mUSDC**. |
 | [Coinbase SOL/USD at $72.30](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&mode=captured#inspection) | The market recorded NO. The minute low was **$72.23**, and the high touched the inclusive **$72.30** threshold. | Compare two hypothetical observation rules: minute high **$72.30 ≥ $72.30 → YES**; minute close **$72.24 < $72.30 → NO**. Ask which tick governed settlement. The original verdict remains ambiguous. |
+| [Bitcoin block 840,000](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=XoUEPy1BbPF274K34qiQn4BcEPi4511XDq6NpJF8izg&mode=captured#inspection) | Two indexers counted **3,050 transactions**. The rule required **more than 3,000**. The market recorded YES. | Explain the payout. Follow the signed claim for **9.510989 test mUSDC**. |
 
 The Coinbase comparison uses the same completed minute from both Coinbase interfaces (one venue). Solana recorded NO in a block at 10:35:41 UTC, 19 seconds before the minute ended. The candle does not identify the time of its high. These hypothetical rules do not establish which observation the authority used.
 

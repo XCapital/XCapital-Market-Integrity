@@ -188,7 +188,7 @@ test('the two application video links serve separate captioned English walkthrou
 test('the featured settlement links open the saved reports that support the homepage numbers',async()=>{
   const {readFile}=await import('node:fs/promises');
   const html=await readFile(new URL('../public/index.html',import.meta.url),'utf8');
-  const targets=[...html.matchAll(/class="(case-primary|case-evidence)" href="([^"]+)"/g)];
+  const targets=[...html.matchAll(/class="(case-primary|case-secondary)" href="([^"]+)"/g)];
   assert.equal(targets.length,2);
   for(const [,kind,href] of targets) {
     const link=new URL(href.replaceAll('&amp;','&'),'https://audit.test');
@@ -197,7 +197,7 @@ test('the featured settlement links open the saved reports that support the home
     const address=link.searchParams.get('market');
     const saved=JSON.parse(await readFile(new URL('../public/evidence/report-'+address+'.json',import.meta.url),'utf8'));
     assert.equal(saved.market.address,address);
-    if(kind==='case-primary') {
+    if(kind==='case-secondary') {
       assert.equal(saved.verdict.status,'match');
       assert.equal(saved.rule.name,'XCI1:BTC:840000:TXS>3000');
       continue;
@@ -207,7 +207,7 @@ test('the featured settlement links open the saved reports that support the home
     const exchange=saved.evidence.find(s=>s.name==='Coinbase Exchange');
     assert.ok(html.includes('Was SOL at or above '+quote(saved.rule.threshold)+' at 10:35 UTC?'));
     assert.ok(html.includes('<dt>Recorded side</dt><dd>'+saved.actual+'</dd>'));
-    assert.ok(html.includes('<dt>Minute low</dt><dd>'+quote(exchange.candle.low)+'</dd>'));
+    assert.ok(html.includes('<dt>Minute close</dt><dd>'+quote(exchange.candle.close)+'</dd>'));
     assert.ok(html.includes('<dt>Minute high</dt><dd>'+quote(exchange.candle.high)+'</dd>'));
   }
 });
