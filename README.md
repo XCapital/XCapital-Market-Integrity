@@ -1,21 +1,17 @@
-<img src="docs/media/banner.webp" width="100%" alt="XCapital Market Integrity — Don't trust the outcome. Verify it.">
+<a href="https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle"><img src="docs/media/banner.webp" width="100%" alt="XCapital Market Integrity. Don't trust the outcome. Verify it. A signed Solana devnet redemption paid 9.510989 test mUSDC at slot 529,158,265."></a>
 
-# XCapital Market Integrity
+# Settlement reviews for Solana prediction markets
 
-**Don't trust the outcome. Verify it.**
+A trader asks, “Why did NO pay when SOL touched $72.30?” **XCapital Market Integrity** gives a market operator the recorded winner, the rule and the evidence needed to answer. The operator can send a plain-text review and a matching JSON receipt that another reviewer can replay. No wallet required.
 
-A Solana prediction market records which side won. Market Integrity helps the operator answer the next question a trader will ask: *why did that side pay?* Open a pm-AMM market address, compare its recorded winner with the evidence and export the review. No wallet is required.
+[Open the workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [Watch the 52-second pitch](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [Watch the technical replay](https://xcapital-market-integrity.skyguyeth.chatgpt.site/technical)
 
-[Open the workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [Watch the 52-second demo](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [Watch the technical replay](https://xcapital-market-integrity.skyguyeth.chatgpt.site/technical) · [Inspect the payout](https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle) · [Download the release](https://github.com/XCapital/XCapital-Market-Integrity/releases/latest)
-
-## Two decisions an operator can make
-
-| Question | On-chain result | What the reviewer can establish |
+| Open a saved case | What the evidence says | Operator decision |
 | --- | --- | --- |
-| Did Bitcoin block 840,000 contain more than 3,000 transactions? | YES | Two indexers agree on the block and count. **3,050 > 3,000** supports YES. The signed redemption shows what the winning tokens paid. [Owned market](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=XoUEPy1BbPF274K34qiQn4BcEPi4511XDq6NpJF8izg&mode=captured) |
-| Was SOL at or above $72.30 on Coinbase at the specified UTC minute? | NO | The low was $72.23 and the high touched $72.30. The minute contains observations on both sides of the condition. Ask the authority which tick governed settlement. [Threshold-touch review](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&mode=captured) |
+| [Bitcoin block 840,000](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=XoUEPy1BbPF274K34qiQn4BcEPi4511XDq6NpJF8izg&mode=captured#inspection) | Two indexers counted **3,050 transactions**. The rule required **more than 3,000**. The market recorded YES. | Explain the payout. Follow the signed claim for **9.510989 test mUSDC**. |
+| [Coinbase SOL/USD at $72.30](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&mode=captured#inspection) | The market recorded NO. The minute low was **$72.23**, and the high touched the inclusive **$72.30** threshold. | Ask the authority which tick governed settlement. The candle alone leaves that question open. |
 
-The authority keeps settlement control. The operator gets a plain-text handoff and a JSON receipt tied to the same observation slot and SHA-256. A second reviewer can replay the archived account bytes and source evidence offline or request fresh observations.
+Both links open dated evidence. The workbench also supports fresh reads. Each exported note and receipt share a finalized slot and SHA-256 digest.
 
 ![Public workbench showing the recorded YES and the two-source Bitcoin proof](docs/media/bitcoin-review.webp)
 
@@ -39,6 +35,10 @@ The demo operator funded one market with 50 test mUSDC, bought YES with 5 test m
 | Resolve YES | 529,158,256 | [Open 4vsXTjM…gdJwU7](https://explorer.solana.com/tx/4vsXTjMWrjynEmQakTd6kNPbCt4gsnNsu9RYGxj5KKEMEiDohkqARtMXfQyKQxVSCXqzffScuGZKbkCBvXgdJwU7?cluster=devnet) |
 | Claim winnings | 529,158,265 | [Open 4ikAzh9…ceFH68](https://explorer.solana.com/tx/4ikAzh94y7Gm4RNW8VkR65Q7MaJ6Fpsr5qAQAeUhjPRCqMiZAje6C268dvK2qUWvsGE5qWnn6xXadhMPr4ceFH68?cluster=devnet) |
 
+## Who would use it
+
+The first prospective user is the operator handling payout questions for a prediction-market venue. Today that reviewer can inspect protocol transactions in an explorer and prices or block data at the source. Market Integrity connects those records to the exact market and produces a handoff the next reviewer can verify. A pilot could use existing settlement tickets to measure time to a reproducible answer and identify rules that repeatedly need clarification. External adoption and revenue have yet to be demonstrated.
+
 ## How verification works
 
 ```mermaid
@@ -56,10 +56,10 @@ The account reader checks the devnet genesis, program owner, account layout, der
 
 ## Run it locally
 
-Install Node.js 24.5 or later, Git and npm. The release was tested on Node.js 24.22.3.
+Install Node.js 24.5 or later, Git and npm. The release was tested on Node.js 24.22.3. To reproduce this presentation release, clone its tag.
 
 ```sh
-git clone https://github.com/XCapital/XCapital-Market-Integrity.git
+git clone --branch v10.1.2 https://github.com/XCapital/XCapital-Market-Integrity.git
 cd XCapital-Market-Integrity
 npm ci
 npm test
@@ -77,6 +77,8 @@ npm run smoke -- https://xcapital-market-integrity.skyguyeth.chatgpt.site
 ```
 
 The public release includes a reproducible ZIP and SHA-256 checksums. Compare `dist/download/xcapital-market-integrity.zip` from the tagged checkout with the published ZIP. GitHub’s automatically generated archives use GitHub’s own packaging. [Release manifest](https://xcapital-market-integrity.skyguyeth.chatgpt.site/release.json) · [CI runs](https://github.com/XCapital/XCapital-Market-Integrity/actions/workflows/verify.yml)
+
+The preceding v10.1.1 release has its own source ZIP, Git bundle and checksums. [Reproduce v10.1.1](https://github.com/XCapital/XCapital-Market-Integrity/releases/tag/v10.1.1)
 
 ## Review materials
 

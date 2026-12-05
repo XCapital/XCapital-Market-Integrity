@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111a24">
-  <meta name="description" content="Audit prediction-market settlement on Solana devnet. Inspect pm-AMM accounts, Bitcoin evidence and reproducible integrity reports.">
+  <meta name="description" content="Explain a Solana prediction market payout. Check the recorded winner against evidence and export a review another operator can replay. No wallet required.">
   <title>XCapital · Market Integrity</title>
   <link rel="icon" href="/icon.ico" sizes="32x32">
   <link rel="stylesheet" href="/styles.css">
@@ -14,19 +14,32 @@
   <a href="#workbench" class="skip">Skip to workbench</a>
   <header class="mast">
     <div class="topbar wrap">
-      <a class="wordmark" href="/" aria-label="XCapital Market Integrity home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>XCapital</a>
-      <span class="product-tag">Market Integrity</span>
+      <a class="wordmark" href="/" aria-label="XCapital Market Integrity home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">XCapital<span class="product-tag">Market Integrity</span></span></a>
       <nav aria-label="Main navigation"><a href="#workbench" class="nav-active">Workbench</a><a href="/lifecycle">Market lifecycle</a><a href="/rulebook" class="nav-rulebook">Rulebook</a><button type="button" class="nav-method" data-method>Methodology</button></nav>
       <span class="cluster"><b aria-hidden="true"></b>Solana devnet</span>
     </div>
     <div class="hero wrap">
       <div class="hero-copy">
-        <p class="eyebrow hero-label"><span class="slats" aria-hidden="true"></span>Resolution intelligence</p>
-        <h1>Market integrity<span>.</span></h1>
-        <p class="intro">Check a recorded winner against its rule and evidence. Start with our settled market or enter a Solana market address. No wallet required.</p>
-        <a class="hero-case" href="/lifecycle">Follow the verified payout <span aria-hidden="true">→</span></a> <a class="hero-case video-link" href="/demo">Watch the operator demo</a>
+        <p class="eyebrow hero-label">Prediction market settlement</p>
+        <h1>Explain the payout<span>.</span></h1>
+        <p class="intro">When a trader questions a result, check the recorded winner against the rule. Export the evidence for your reply or ask the settlement authority for the missing detail. No wallet required.</p>
+        <div class="hero-actions">
+          <a class="case-primary" href="/?market=XoUEPy1BbPF274K34qiQn4BcEPi4511XDq6NpJF8izg&amp;mode=captured#inspection">Review the Bitcoin payout</a>
+          <a class="case-secondary" href="/demo">Watch the operator demo</a>
+        </div>
       </div>
-      <figure class="viz"><canvas id="fingerprint" aria-hidden="true"></canvas><figcaption><span class="viz-corner" aria-hidden="true"></span><span id="fingerprint-label">pm-AMM program visualization</span></figcaption></figure>
+      <article class="case-file" aria-labelledby="case-file-title">
+        <div class="case-file-head"><span>Coinbase · SOL/USD</span><span>Saved review</span></div>
+        <h2 id="case-file-title">Did SOL reach $72.30?</h2>
+        <p class="case-time">2 December 2026 · 10:35 UTC</p>
+        <dl class="case-values">
+          <div><dt>Recorded side</dt><dd>NO</dd></div>
+          <div><dt>Minute low</dt><dd>$72.23</dd></div>
+          <div><dt>Minute high</dt><dd>$72.30</dd></div>
+        </dl>
+        <p class="case-question">The high touched the inclusive threshold. Which tick decided the payout?</p>
+        <a class="case-evidence" href="/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&amp;mode=captured#inspection">Inspect the saved evidence</a>
+      </article>
     </div>
   </header>
   <main class="wrap main" id="workbench" tabindex="-1">

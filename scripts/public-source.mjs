@@ -28,7 +28,7 @@ const staticAssets = new Set([
 ]);
 // Reviewed binary assets are content-pinned before they can enter either release.
 const binaryAssets = new Map([
-  ['docs/media/banner.webp', '07ea70248650cc0e67ab943466b3d4585855b5a198cc895fb6954f180693b703'],
+  ['docs/media/banner.webp', '6f499780bcae49680a3595563ec92e5f362f673cdde7ae424be9363d394c39e1'],
   ['docs/media/bitcoin-review.webp', '510f8ea43f903e2f71dab3f55c16480b1da9dfbf05248b6b440eb50814062434'],
   ['docs/media/threshold-review.webp', 'ced6d33843a968c249040fcb55aa2c924b3f86742b9bec1ce9f1c05e093393b8'],
   ['public/icon.ico', '19043596cbc09bacec96708f0b6e86db47b79a36b2e88b3ce0d49e217d117ea8'],

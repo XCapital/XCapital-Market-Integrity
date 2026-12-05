@@ -3,19 +3,11 @@
 **One-line pitch**  
 Give a Solana prediction-market reviewer a reproducible answer to “Does the evidence support the recorded winner?”
 
-## Submission description
+## Product pitch
 
-A pm-AMM market authority can settle a binary question with one instruction. The account tells traders who won. When someone asks why, a support operator has to find the original question, identify the right source and decide whether the evidence is precise enough to reproduce the answer.
+A trader asks why NO paid when SOL touched $72.30. The operator has a signed settlement and a Coinbase candle. Which trade governed the payout? XCapital Market Integrity checks both records, exposes the missing rule and exports a note the authority can act on. [Inspect this real case](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&mode=captured#inspection)
 
-XCapital Market Integrity does that review from a market address. It reads the finalized pm-AMM market, collateral vault and both outcome mints on Solana devnet. It verifies that the accounts belong together, identifies the settlement authority, and compares the recorded side with evidence for supported questions. The operator can download an English settlement review for the authority, with the recorded winner, reference outcome, next step and sources. The companion JSON receipt carries the same digest, slot and readings. A second reviewer can replay the decision without a wallet.
-
-Two existing contracts show where that matters. On 2 December 2026 a market asked whether SOL would reach $100 on Coinbase at 10:47 UTC. The authority recorded NO. The previous minute closed at $72.23 and the named minute traded between $72.20 and $72.23, supporting NO under a spot-trade reading. An earlier market asked whether SOL would reach $72.30. It also settled NO. Its named minute traded between $72.23 and $72.30. Trades on both sides of the inclusive condition leave the answer dependent on which tick the creator meant. The workbench flags that settlement for review. [First market](https://explorer.solana.com/address/EhWN1Q3RqHmMG2sWtJYFUTPckbs8Xx6nMQpQEcfVWyTw?cluster=devnet) · [Threshold-touch market](https://explorer.solana.com/address/8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ?cluster=devnet)
-
-A creator can prevent a similar ambiguity with the Bitcoin rule preflight. It specifies a block height, a strict transaction-count threshold and a six-confirmation policy. The workbench recognizes that rule when the exact machine-readable name appears in the verified pm-AMM account. The historical preflight can also run on its own.
-
-## A market of our own
-
-XCapital also created and funded a binary pm-AMM market on devnet, bought YES, resolved it against two Bitcoin explorers and redeemed the winning tokens. The public page links each stage to its signed transaction. One operator controlled this demonstration, using mock collateral and a historical block. [Open the verified lifecycle](https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle)
+The Bitcoin case can be closed from the evidence. Two indexers counted 3,050 transactions in block 840,000 against a threshold of 3,000. The market recorded YES. The signed claim paid 9.510989 test mUSDC. [Inspect the payout](https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle)
 
 ## Why pm-AMM
 
@@ -30,4 +22,4 @@ The workbench displays the total number of discovered accounts alongside the num
 
 ## Judge walkthrough
 
-Open the owned market, follow the winning payout, then use **Review the $72.30 decision** to inspect a threshold touch. Download the review note and JSON from the same observation. The signed payout and the ambiguous price case give the operator two different decisions to make. [Workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [Narrated product video and transcript](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [Source and verification](https://xcapital-market-integrity.skyguyeth.chatgpt.site/source)
+Open **Review the Bitcoin payout** from the homepage. Follow the winning payout, then use **Review the $72.30 decision** to inspect the threshold touch. Download the review note and JSON from the same observation. The signed payout and the ambiguous price case give the operator two different decisions to make. [Workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [Narrated product video and transcript](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [Source and verification](https://xcapital-market-integrity.skyguyeth.chatgpt.site/source)

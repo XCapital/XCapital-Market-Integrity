@@ -1,5 +1,4 @@
 import {operatorAction,reviewNote,bitcoinComparison} from './review-note.js';
-import { drawFingerprint } from './fingerprint.js';
 
 const $ = id => document.getElementById(id);
 const registry = $('queue-items');
@@ -7,7 +6,6 @@ const panel = $('inspection');
 const search = $('search');
 const filter = $('status-filter');
 const publicKey = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
-const program = 'GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y';
 const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle:'medium', timeStyle:'medium', timeZone:'UTC' });
 const state = { markets:[], total:null, featured:null, selected:null, pageSize:35, report:null, mode:null, queueRequest:0, reportRequest:0 };
 let reportController;
@@ -366,7 +364,6 @@ function renderReport(report,warning) {
   receipt.append(el('pre','',JSON.stringify(report,null,2)));pieces.push(receipt,guide());
   panel.replaceChildren(...pieces);panel.setAttribute('aria-busy','false');
   addSettlementProof(report,proof);
-  drawFingerprint(report.market.address,'Market address visualization · '+shortKey(report.market.address));
   mark('Loaded audit. '+(report.verdict.label || ''));
 }
 async function choose(address,mode='push',force=false) {
@@ -405,7 +402,6 @@ async function choose(address,mode='push',force=false) {
     const unavailable=box('Live audit unavailable',error.message,() => choose(address,'replace',true));
     if(saved) unavailable.append(link('Open verified saved audit','/?'+new URLSearchParams({market:address,mode:'captured'})+'#workbench'));
     panel.replaceChildren(unavailable,guide());
-    drawFingerprint(program,'pm-AMM program visualization');
     mark('Audit unavailable');
   }
 }
@@ -445,7 +441,6 @@ const dialog=$('method');
 document.querySelectorAll('[data-method]').forEach(button=>button.addEventListener('click',()=>dialog.showModal()));
 $('close-method').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog) dialog.close();});
-drawFingerprint(program,'pm-AMM program visualization');
 const initial=JSON.parse(document.getElementById('verified-cases')?.content.textContent || '[]');
 const ownedAddress=document.getElementById('verified-cases')?.dataset.ownedMarket;
 const selected=initial.find(r=>r.market.address===getAddress()) || (!getAddress() ? initial[0] : null);
