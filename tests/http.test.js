@@ -164,3 +164,23 @@ test('a provider asking for twelve seconds is retried inside the eighteen-second
   assert.equal(response.status,200);
   assert.equal((await response.json()).mode,'live');
 });
+
+test('the two application video links serve separate captioned English walkthroughs',async()=>{
+  const {readPublicAssets}=await import('../scripts/public-source.mjs');
+  const {contentType}=await import('../src/http.js');
+  const {fileURLToPath}=await import('node:url');
+  const assets=new Map();
+  for await(const {route,data} of readPublicAssets(fileURLToPath(new URL('../',import.meta.url)))) {
+    assets.set(route,{body:data,type:contentType(route)});
+  }
+  const handle=createHandler({api:offline,readAsset:async path=>assets.get(path)});
+  for(const [page,film] of [['/demo','walkthrough'],['/technical','technical']]) {
+    const player=await handle(req(page));assert.equal(player.status,200);
+    const html=await player.text();
+    assert.ok(html.includes('src="/'+film+'.mp4"') && html.includes('src="/'+film+'.vtt"'));
+    assert.match(html,/srclang="en"/);assert.match(html,/English transcript/);
+    const captions=await handle(req('/'+film+'.vtt'));assert.match(await captions.text(),/^WEBVTT/);
+    const media=await handle(new Request('https://audit.test/'+film+'.mp4',{headers:{Range:'bytes=4-7'}}));
+    assert.equal(media.status,206);assert.equal(await media.text(),'ftyp');
+  }
+});

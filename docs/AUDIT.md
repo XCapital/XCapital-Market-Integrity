@@ -15,7 +15,7 @@ for receipt in public/evidence/report-*.json; do npm run verify -- "$receipt" ||
 npm run verify:lifecycle -- --live
 ```
 
-Compare the ZIP hash and checkout commit with the [release manifest](https://xcapital-market-integrity.skyguyeth.chatgpt.site/release.json). The supplied archive has one neutral public Git snapshot. The build rejects unapproved binaries, symlinks, credential-shaped material and keypair arrays. The captioned video and icon are individually hash-pinned. Private development files, hosting configuration and signer state are outside the public release.
+Compare the ZIP hash and checkout commit with the [release manifest](https://xcapital-market-integrity.skyguyeth.chatgpt.site/release.json). The supplied archive has one neutral public Git snapshot. The build rejects unapproved binaries, symlinks, credential-shaped material and keypair arrays. Both captioned videos, the interface screenshots, the banner and the icon are individually hash-pinned. Private development files, hosting configuration and signer state are outside the public release.
 
 ## Contest release and history
 
@@ -23,7 +23,11 @@ The GitHub repository preserves all 15 development revisions leading to the veri
 
 GitHub Actions runs the unit suite, build, offline receipt replay, signed lifecycle verification and a two-build ZIP comparison. The production smoke command below separately requires real external sources. No signing or transaction replay is part of CI. [GitHub Actions](https://github.com/XCapital/XCapital-Market-Integrity/actions/workflows/verify.yml)
 
-## Version 10.1 release checks
+## Version 10.1.1 release materials
+
+The release checkout passed 96 automated tests. The dependency audit reported zero known advisories. The application brief follows the official public submission interface and supplies distinct pitch and technical video links. The technical recording presents four pieces of real verifier output, including rejection of an edited disposable copy. The packaging workflow compares the deployed source ZIP with a CI build from its tag before attaching the public files. [Release verification](https://github.com/XCapital/XCapital-Market-Integrity/releases/tag/v10.1.1)
+
+## Version 10.1.0 release checks
 
 The release checkout passed 95 automated tests. The dependency audit reported zero known advisories. A fresh Worker process completed strict live enumeration and both Coinbase reviews, checked the Bitcoin evidence, and reproduced the signed payout. Regression tests cover two temporary failures alongside a permanently unavailable RPC provider and a twelve-second Retry-After within the eighteen-second request budget. The deployment-specific checks and source hashes accompany the [GitHub release](https://github.com/XCapital/XCapital-Market-Integrity/releases/tag/v10.1.0).
 

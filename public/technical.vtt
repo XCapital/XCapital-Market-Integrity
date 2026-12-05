@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.254
+Start with the signed lifecycle file.
+
+00:00:02.254 --> 00:00:07.311
+Create, trade, resolve and claim each have a separate signature and finalized slot.
+
+00:00:07.311 --> 00:00:10.235
+The workbench links all four to Solana Explorer.
+
+00:00:11.100 --> 00:00:18.792
+The live verifier reads the existing transactions, checks the Bitcoin evidence, and verifies the redemption.
+
+00:00:18.792 --> 00:00:25.985
+Nine million five hundred ten thousand nine hundred eighty-nine base units equal 9.510989 test mUSDC.
+
+00:00:26.800 --> 00:00:28.979
+Now replay the saved Coinbase receipt.
+
+00:00:28.979 --> 00:00:31.101
+The account bytes and checksum match.
+
+00:00:31.101 --> 00:00:38.899
+Both Coinbase interfaces report a low of seventy-two dollars and twenty-three cents, and a high of seventy-two dollars and thirty cents.
+
+00:00:38.899 --> 00:00:40.791
+The minute touches the threshold.
+
+00:00:40.791 --> 00:00:42.970
+It cannot identify the governing tick.
+
+00:00:43.800 --> 00:00:46.241
+Remove the digest from a disposable copy.
+
+00:00:46.241 --> 00:00:48.325
+The same verifier returns an error.
+
+00:00:48.325 --> 00:00:54.101
+For an original receipt, the digest detects edits and a separate source replay checks provenance.
+
+00:00:54.101 --> 00:00:56.245
+The published evidence stays intact.

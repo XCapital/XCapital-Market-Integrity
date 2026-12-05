@@ -1,6 +1,6 @@
 {
   "name": "xcapital-market-integrity",
-  "version": "10.1.0",
+  "version": "10.1.1",
   "private": true,
   "type": "module",
   "description": "Reproducible settlement audits for prediction markets on Solana devnet",

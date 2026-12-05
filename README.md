@@ -6,7 +6,7 @@
 
 A Solana prediction market records which side won. Market Integrity helps the operator answer the next question a trader will ask: *why did that side pay?* Open a pm-AMM market address, compare its recorded winner with the evidence and export the review. No wallet is required.
 
-[Open the workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [Watch the 52-second demo](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [Inspect the payout](https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle) · [Download the release](https://github.com/XCapital/XCapital-Market-Integrity/releases/latest)
+[Open the workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [Watch the 52-second demo](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [Watch the technical replay](https://xcapital-market-integrity.skyguyeth.chatgpt.site/technical) · [Inspect the payout](https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle) · [Download the release](https://github.com/XCapital/XCapital-Market-Integrity/releases/latest)
 
 ## Two decisions an operator can make
 

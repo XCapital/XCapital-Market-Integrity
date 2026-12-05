@@ -25,3 +25,12 @@ The published 52-second narrated recording shows the two registry counts, Bitcoi
 From a public checkout after `npm ci`, run `npm run verify -- public/evidence/report-8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ.json`. To verify the original four signed transactions against devnet use `npm run verify:lifecycle -- --live`. Both are read-only.
 
 [Open the workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [Four signed transactions](https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle) · [Independent source checkout](https://xcapital-market-integrity.skyguyeth.chatgpt.site/source)
+
+## Filmed technical verification
+
+The [technical video](https://xcapital-market-integrity.skyguyeth.chatgpt.site/technical) shows four commands or groups of commands from the public tools. It has English narration, captions and a transcript.
+
+1. Read the stored slots for create, trade, resolve and claim in `public/evidence/lifecycle.json`.
+2. Run `npm run verify:lifecycle -- --live` to check the original four signatures and their payout against public sources.
+3. Run `npm run verify -- public/evidence/report-8mp*.json` to replay the archived threshold-touch receipt. Compare the recorded NO with the minute range.
+4. Remove only the digest from a disposable copy using `jq 'del(.digest)'` and verify the copy. The verifier exits with status 1. The source receipt remains usable.

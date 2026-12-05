@@ -60,7 +60,8 @@ jobs:
           version="${RELEASE_TAG#v}"
           archive="xcapital-market-integrity-$version.zip"
           curl --fail --silent --show-error --proto '=https' "$SITE/release.json" -o release.json
-          jq -e --arg version "$version" --arg digest "$EXPECTED_SHA256"             '.version == $version and .sha256 == $digest and .archive == "/xcapital-market-integrity.zip"' release.json
+          jq -e --arg version "$version" --arg digest "$EXPECTED_SHA256" \
+            '.version == $version and .sha256 == $digest and .archive == "/xcapital-market-integrity.zip"' release.json
           curl --fail --silent --show-error --proto '=https' "$SITE/xcapital-market-integrity.zip" -o "$archive"
           echo "$EXPECTED_SHA256  $archive" | sha256sum --check
       - name: Build a portable copy of the complete public history at the tag

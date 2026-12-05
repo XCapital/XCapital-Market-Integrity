@@ -12,4 +12,4 @@ A useful report identifies the affected release, route or verifier, the expected
 
 The web application is read-only. Solana RPC supplies finalized account state and execution metadata. Bitcoin indexers and the two public Coinbase interfaces supply the supported external observations. The interfaces belong to one trading venue. A receipt hash detects modifications. Source replay provides the separate provenance check.
 
-No signer is needed for review, testing or replay. The development lifecycle utility is separate from the deployed site. The Actions workflow has read-only repository permissions and verifies existing evidence offline. [Technical verification](docs/AUDIT.md)
+No signer is needed for review, testing or replay. The development lifecycle utility is separate from the deployed site. The verification job has read-only repository permissions and replays existing evidence offline. A separate release job can attach files to an existing GitHub Release after the published ZIP matches the build of its tag. Only an authorized repository dispatch runs that job. [Technical verification](docs/AUDIT.md)
