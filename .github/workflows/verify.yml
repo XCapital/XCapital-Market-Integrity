@@ -1,0 +1,34 @@
+name: Verify settlement evidence
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.22.3'
+      - run: npm ci --no-fund
+      - run: npm test
+      - run: npm run build
+      - name: Replay the four archived market reports
+        run: |
+          for receipt in public/evidence/report-*.json; do
+            npm run verify -- "$receipt"
+          done
+      - name: Verify the original signed payout offline
+        run: npm run verify:lifecycle
+      - name: Check reproducible source bytes
+        run: |
+          cp dist/download/xcapital-market-integrity.zip "$RUNNER_TEMP/first.zip"
+          npm run build
+          cmp "$RUNNER_TEMP/first.zip" dist/download/xcapital-market-integrity.zip
