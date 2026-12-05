@@ -24,18 +24,19 @@ const disallowedContent = [
 
 const staticAssets = new Set([
   'app.js', 'review-note.js', 'demo.html', 'technical.html', 'technical.vtt', 'technical.mp4', 'walkthrough.vtt', 'walkthrough.mp4', 'fingerprint.js', 'guide.css', 'icon.ico', 'index.html', 'rulebook.html',
-  'lifecycle.html', 'lifecycle.css', 'rulebook.js', 'source.html', 'source.js', 'styles.css', 'verify.html',
+  'guard.html', 'guard.js', 'guard.css', 'lifecycle.html', 'lifecycle.css', 'rulebook.js', 'source.html', 'source.js', 'styles.css', 'verify.html',
 ]);
 // Reviewed binary assets are content-pinned before they can enter either release.
 const binaryAssets = new Map([
+  ['docs/media/settlement-guard.webp', 'cdf147b513dafc9a6bb6bd78b837eef20083a4fe0a68e51d6dc673c0a26bf09d'],
   ['docs/media/banner.webp', '6f499780bcae49680a3595563ec92e5f362f673cdde7ae424be9363d394c39e1'],
   ['docs/media/bitcoin-review.webp', '510f8ea43f903e2f71dab3f55c16480b1da9dfbf05248b6b440eb50814062434'],
   ['docs/media/threshold-review.webp', 'ced6d33843a968c249040fcb55aa2c924b3f86742b9bec1ce9f1c05e093393b8'],
   ['public/icon.ico', '19043596cbc09bacec96708f0b6e86db47b79a36b2e88b3ce0d49e217d117ea8'],
-  ['public/technical.mp4', '953d2b2acf52df7e7a511f4ab2444f1288ba440298aa8695d94a73de92201aa8'],
-  ['public/walkthrough.mp4', '809044502f6b6fed64f13030cdc112f34f57e6472fce2400221bf73c02732372'],
+  ['public/technical.mp4', 'd89a8a74773e8b8c9996d9ea11345905bfe7f06368d395812deffc463d215249'],
+  ['public/walkthrough.mp4', '6511211e2c464fa9089201bb19c02fde6561834b87bdd53dd28e747c069454c3'],
 ]);
-const evidencePath = /^evidence\/(?:lifecycle|pm-amm-devnet-market|settlement-transaction|(?:raw|report)-[A-Za-z0-9][A-Za-z0-9-]{0,80})\.json$/;
+const evidencePath = /^evidence\/(?:settlement-guard-tape|lifecycle|pm-amm-devnet-market|settlement-transaction|(?:raw|report)-[A-Za-z0-9][A-Za-z0-9-]{0,80})\.json$/;
 
 const fixedDate = '2000-01-01T00:00:00Z';
 const gitEnvironment = {
@@ -118,7 +119,7 @@ export async function* readPublicAssets(projectRoot) {
 }
 
 export async function* readReviewerGuides(projectRoot) {
-  for(const name of ['DEMO.md','SUBMISSION.md','LIFECYCLE.md','COMPETITION.md','AUDIT.md','APPLICATION.md','LINEAGE.md','THIRD-PARTY.md']) {
+  for(const name of ['DEMO.md','SUBMISSION.md','LIFECYCLE.md','COMPETITION.md','AUDIT.md','OPERATIONS.md','APPLICATION.md','LINEAGE.md','THIRD-PARTY.md']) {
     for await(const file of approvedFiles(await fs.realpath(projectRoot),'docs/'+name)) {
       yield {route:'/'+file.relative,data:file.bytes};
     }

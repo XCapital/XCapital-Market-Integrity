@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b23">
+  <meta name="description" content="Rehearse a prediction market settlement against an explicit Coinbase minute-close rule, then replay the decision or inspect a live Solana devnet proposal.">
+  <title>Settlement Guard · XCapital Market Integrity</title>
+  <link rel="icon" href="/icon.ico">
+  <link rel="stylesheet" href="/guard.css">
+  <script type="module" src="/guard-bundle.js"></script>
+</head>
+<body>
+  <a class="skip" href="#scenarios">Skip to proposals</a>
+  <header class="mast">
+    <div class="topbar wrap">
+      <a class="wordmark" href="/" aria-label="XCapital Market Integrity home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong>XCapital</strong><span class="product-tag">Market Integrity</span></a>
+      <nav aria-label="Main navigation"><a href="/">Workbench</a><a href="/guard" aria-current="page">Settlement Guard</a><a href="/lifecycle">Market lifecycle</a></nav>
+    </div>
+    <div class="hero wrap">
+      <div><p class="kicker">Resolution authority workbench</p><h1>Settlement Guard<span>.</span></h1>
+        <p>Should this market settle yet? Check the proposed side against the rule and the time its evidence becomes available.</p></div>
+      <div class="rule-ticket"><span class="kicker">Rehearsal rule</span><strong id="active-threshold">SOL/USD minute close ≥ $72.30</strong><span class="ticket-date">Coinbase · 2 Dec 2026 · 10:35 UTC</span><div class="hero-tools"><a href="#prepare">Prepare a market rule</a><a href="#live">Check a live market</a></div></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript><p class="notice">Enable JavaScript to run the settlement checks. <a href="/source">Open the source and local verification commands.</a></p></noscript>
+    <section class="bench" aria-label="Settlement rehearsal">
+      <div class="picker panel" id="scenarios" tabindex="-1">
+        <p class="kicker">Captured evidence · rehearsal</p>
+        <h2>Choose a proposal</h2>
+        <p class="help">Each proposal uses the same archived Coinbase minute.</p>
+        <div class="choices" role="group" aria-label="Proposed settlement scenarios">
+          <button type="button" data-scenario="early" aria-pressed="true"><span><strong>Early proposal</strong><small>NO at 10:35:41 UTC</small></span><i aria-hidden="true"></i></button>
+          <button type="button" data-scenario="wrong-side" aria-pressed="false"><span><strong>Wrong side</strong><small>YES at 10:36:00 UTC</small></span><i aria-hidden="true"></i></button>
+          <button type="button" data-scenario="ready" aria-pressed="false"><span><strong>Ready proposal</strong><small>NO at 10:36:00 UTC</small></span><i aria-hidden="true"></i></button>
+        </div>
+        <button type="button" class="equality" data-scenario="equality" aria-pressed="false">Test equality at $72.24</button>
+      </div>
+      <article id="guard-result" class="result panel" data-state="loading" aria-labelledby="decision-word" aria-busy="true">
+        <div class="result-head"><span class="kicker">Guard decision</span><span class="mode">Rule rehearsal</span></div>
+        <div class="decision" role="status" aria-live="polite" aria-atomic="true">
+          <h2 id="decision-word">Checking…</h2>
+          <p id="decision-reason">Reading the saved Coinbase observations.</p>
+        </div>
+        <dl class="facts"><div><dt>Proposed side</dt><dd id="fact-side">—</dd></div><div><dt>Rule outcome</dt><dd id="fact-outcome">—</dd></div><div><dt>Instruction</dt><dd id="fact-instruction">—</dd></div></dl>
+        <div class="result-actions"><button type="button" class="action" id="export-report" disabled>Export decision JSON</button><a href="#replay">Replay a decision file</a></div>
+      </article>
+    </section>
+    <section class="context" aria-labelledby="evidence-heading">
+      <div class="context-head"><div><p class="kicker">Decision evidence</p><h2 id="evidence-heading">The settlement minute</h2></div><p>2 December 2026 · UTC</p></div>
+      <ol class="timeline" aria-label="Settlement minute event timeline">
+        <li><time datetime="2026-12-02T10:35:00Z">10:35:00</time><strong>Minute opens</strong></li>
+        <li id="point-early"><time datetime="2026-12-02T10:35:41Z">10:35:41</time><strong>Original NO · estimated block time</strong></li>
+        <li id="point-close"><time datetime="2026-12-02T10:36:00Z">10:36:00</time><strong>Close becomes eligible</strong></li>
+      </ol>
+      <div class="trade-insight" id="trade-insight">
+        <h3 id="trade-heading">Trade-by-trade evidence</h3><p id="trade-facts" role="status">Reading archived Coinbase executions.</p>
+        <dl class="trade-quotes" id="trade-quotes"></dl>
+        <a href="/evidence/settlement-guard-tape.json">Download the archived trade tape</a>
+      </div>
+      <div class="evidence-grid">
+        <div><h3>Which price counts?</h3><p>The rehearsal uses the completed one-minute candle. A close at or above the threshold gives YES. A lower close gives NO.</p>
+          <dl class="quotes"><div><dt>Minute high</dt><dd id="archived-high">—</dd></div><div><dt>Minute close</dt><dd id="archived-close">—</dd></div><div><dt>Rehearsal threshold</dt><dd id="fact-threshold">$72.30</dd></div></dl>
+          <p class="fine rule-name">Rehearsed market name <code id="bound-name"></code></p><p class="fine">Historical candles from Coinbase Exchange and Advanced Trade reflect one trading venue.</p></div>
+        <div><h3>What the original market said</h3><blockquote>“Will SOL be &gt;= $72.30 on Coinbase at 10:35 UTC, 2 Dec 2026?”</blockquote>
+          <p>Its wording leaves the price observation unspecified. The close rule is a hypothetical replacement. The original review remains ambiguous.</p>
+          <div class="links"><a href="/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&amp;mode=captured#inspection">Open original market review</a><a href="/evidence/report-8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ.json">Archived receipt</a></div></div>
+      </div>
+
+    </section>
+    <div class="tools">
+      <details class="tool" id="replay"><summary>Replay a decision file</summary><div class="tool-body">
+        <p>Choose an exported rehearsal decision. Your browser checks the inputs against the supplied archive and runs the guard again.</p>
+        <label for="replay-file">Decision JSON</label><input id="replay-file" type="file" accept=".json,application/json">
+        <p id="replay-status" class="feedback" role="status" aria-live="polite"></p>
+        <a href="/verify">Verify the original market receipt</a>
+      </div></details>
+      <details class="tool" id="prepare"><summary>Prepare a market rule</summary><div class="tool-body">
+        <p>Choose a future UTC observation minute and inclusive threshold before listing a SOL/USD market. The initial suggestion uses your device’s UTC clock. Paste the generated name into your pm-AMM market creator.</p>
+        <div class="compose-fields"><div><label for="policy-minute">Observation minute (UTC)</label><input id="policy-minute" type="datetime-local" step="60" required></div>
+        <div><label for="policy-threshold">Threshold (USD)</label><input id="policy-threshold" type="text" inputmode="decimal" value="72.30" maxlength="9" required></div></div>
+        <p class="fine" id="policy-clock"></p>
+        <label for="policy-name">Exact on-chain market name</label><input id="policy-name" type="text" readonly spellcheck="false">
+        <p id="policy-status" class="fine" role="status"></p><button class="action secondary" id="copy-rule" type="button" disabled>Copy market name</button>
+        <p class="fine">Create the market before the observation minute starts. Its trading deadline must fall by the end of that minute. This helper generates a name locally.</p>
+      </div></details>
+      <details class="tool" id="live"><summary>Check a live devnet proposal</summary><div class="tool-body">
+        <p>For market operators. Enter the address of an open pm-AMM market carrying an exact XCI2 close rule and its resolution authority’s public key. The guard reads the account and checks the proposal before preparing an unsigned instruction.</p>
+        <button class="action secondary" id="prefill-original" type="button">Use the original $72.30 market</button>
+        <p class="fine">This historical market carries the original free-text rule. A live check can demonstrate why the guard holds it.</p>
+        <form id="live-form">
+          <label for="market-address">Solana devnet market address</label><input id="market-address" name="market" required autocomplete="off" spellcheck="false" maxlength="44" placeholder="Market public key">
+          <label for="authority-address">Resolution authority public key</label><input id="authority-address" name="authority" required autocomplete="off" spellcheck="false" maxlength="44" placeholder="Authority public key">
+          <label for="live-side">Proposed winning side</label><select id="live-side" name="side"><option>NO</option><option>YES</option></select>
+          <button class="action" id="check-live" type="submit">Run read-only check</button>
+        </form>
+        <p id="live-status" class="feedback" role="status" aria-live="polite"></p>
+        <button id="export-live" class="action secondary" type="button" hidden>Export unsigned instruction JSON</button>
+      </div></details>
+    </div>
+  </main>
+  <footer class="wrap"><strong>XCapital Market Integrity</strong><div><a href="/">Market workbench</a><a href="/lifecycle">Signed payout</a><a href="/source">Source code</a></div></footer>
+</body>
+</html>

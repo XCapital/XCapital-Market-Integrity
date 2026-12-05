@@ -4,6 +4,7 @@ import {auditAccount} from './audit.js';
 import {auditMarketRule, parseRule} from './rules.js';
 
 import {readAdvancedMinute} from './coinbase.js';
+import {prepareGuardInstruction} from './settlement-guard.js';
 import {OWNED_MARKET} from './review-case.js';
 import {candleCache} from './candle-cache.js';
 import {directoryView,recentDirectory} from './directory-view.js';
@@ -105,6 +106,29 @@ export function createApi({captures = {}, queue = listRegistry, read = readMarke
   return async request => {
     const url = new URL(request.url);
     if(request.method!=='GET') return json({error:'Use GET for this read-only API.'},405);
+    if (url.pathname === '/api/guard') {
+      const fields = ['market', 'authority', 'side'];
+      const params = url.searchParams;
+      const marketAddress = params.get('market');
+      const authority = params.get('authority');
+      const proposedSide = params.get('side');
+      if ([...params.keys()].some(key => !fields.includes(key)) ||
+          fields.some(key => params.getAll(key).length !== 1) ||
+          !addressPattern.test(marketAddress ?? '') || !addressPattern.test(authority ?? '') ||
+          !['YES', 'NO'].includes(proposedSide)) {
+        return json({error:'Enter one devnet market address, one authority public key and a YES or NO proposal.'},400);
+      }
+      const endpoints = [...new Set([rpcUrl, RPC_URL, 'https://solana-devnet.gateway.tatum.io'].filter(Boolean))];
+      const deadline = AbortSignal.timeout(18000);
+      let result;
+      for (const endpoint of endpoints) {
+        const signal = AbortSignal.any([request.signal, deadline, AbortSignal.timeout(7000)]);
+        result = await prepareGuardInstruction({marketAddress, authority, proposedSide, signal},
+          {rpcUrl:endpoint, fetchImpl});
+        if (result.code !== 'ACCOUNT_UNAVAILABLE' || deadline.aborted || request.signal.aborted) break;
+      }
+      return json(result);
+    }
     if(url.pathname==='/api/coinbase/advanced') {
       const minute=url.searchParams.get('minute');
       if(!/^\d{9,10}$/.test(minute??'') || Number(minute)%60!==0 || Number(minute)+60>Date.now()/1000) return json({error:'Expected a completed UTC minute.'},400);

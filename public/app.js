@@ -207,6 +207,10 @@ function headline(report) {
   head.append(top,foot);
   const comparison=market.address===ownedAddress ? initial.find(r=>r.verdict.status==='ambiguous') :
     market.reference && initial.find(r=>r.market.reference && r.market.address!==market.address);
+  if (publicKey.test(market.address) && publicKey.test(market.authority)) {
+    const query = new URLSearchParams({market:market.address,authority:market.authority});
+    head.append(link('Check a proposal for this market','/guard?'+query+'#live','case-link'));
+  }
   if(market.address===ownedAddress) head.append(link('Trace the winning payout →','/lifecycle','case-link'));
   if(comparison) {
     const swap=action(comparison.verdict.status==='ambiguous'?'Compare the $72.30 threshold touch':'Compare the $100 settlement',()=>choose(comparison.market.address,'push'),'case-link');

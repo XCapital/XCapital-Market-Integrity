@@ -1,0 +1,2278 @@
+{
+  "schemaVersion": "xcapital.coinbase-trade-tape.v1",
+  "venue": "Coinbase",
+  "product": "SOL-USD",
+  "windowStart": "2026-12-02T10:35:00.000Z",
+  "windowEnd": "2026-12-02T10:36:00.000Z",
+  "recordedBlockTime": "2026-12-02T10:35:41.000Z",
+  "market": "8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ",
+  "threshold": "72.30",
+  "scope": "Supplement to the archived market report. Both interfaces report one venue. Block time is approximate. Price observations do not specify the settlement authority’s intended rule.",
+  "sources": [
+    {
+      "name": "Coinbase Advanced Trade",
+      "url": "https://api.coinbase.com/api/v3/brokerage/market/products/SOL-USD/ticker?start=1796207680&end=1796207780&limit=1000",
+      "fetchedAt": "2026-12-05T22:16:29Z",
+      "responseSha256": "11c375195c5aa8f2855687a2707f95f7b1eb0e619f68e27bc126b4d1c0ffa6ba",
+      "body": {
+        "trades": [
+          {
+            "trade_id": "363876353",
+            "product_id": "SOL-USD",
+            "price": "72.23",
+            "size": "0.35260626",
+            "time": "2026-12-02T10:36:16.381386Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876352",
+            "product_id": "SOL-USD",
+            "price": "72.24",
+            "size": "0.27680359",
+            "time": "2026-12-02T10:36:14.592626Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876351",
+            "product_id": "SOL-USD",
+            "price": "72.24",
+            "size": "0.4666633",
+            "time": "2026-12-02T10:36:14.427357Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876350",
+            "product_id": "SOL-USD",
+            "price": "72.24",
+            "size": "0.54817276",
+            "time": "2026-12-02T10:36:11.968454Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876349",
+            "product_id": "SOL-USD",
+            "price": "72.24",
+            "size": "0.5400718",
+            "time": "2026-12-02T10:36:11.478485Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876347",
+            "product_id": "SOL-USD",
+            "price": "72.24",
+            "size": "2.68603",
+            "time": "2026-12-02T10:36:09.869796Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876348",
+            "product_id": "SOL-USD",
+            "price": "72.24",
+            "size": "0.73957554",
+            "time": "2026-12-02T10:36:09.869796Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876345",
+            "product_id": "SOL-USD",
+            "price": "72.23",
+            "size": "0.07745645",
+            "time": "2026-12-02T10:36:07.599993Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876346",
+            "product_id": "SOL-USD",
+            "price": "72.23",
+            "size": "0.13649597",
+            "time": "2026-12-02T10:36:07.599993Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876344",
+            "product_id": "SOL-USD",
+            "price": "72.23",
+            "size": "0.00014758",
+            "time": "2026-12-02T10:36:07.599993Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876343",
+            "product_id": "SOL-USD",
+            "price": "72.23",
+            "size": "0.15669171",
+            "time": "2026-12-02T10:36:07.251338Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876342",
+            "product_id": "SOL-USD",
+            "price": "72.23",
+            "size": "0.00010829",
+            "time": "2026-12-02T10:36:07.251338Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876341",
+            "product_id": "SOL-USD",
+            "price": "72.23",
+            "size": "11.917371",
+            "time": "2026-12-02T10:36:07.166469Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876340",
+            "product_id": "SOL-USD",
+            "price": "72.23",
+            "size": "0.026029",
+            "time": "2026-12-02T10:36:07.166469Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876339",
+            "product_id": "SOL-USD",
+            "price": "72.23",
+            "size": "0.18457408",
+            "time": "2026-12-02T10:36:06.934461Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876338",
+            "product_id": "SOL-USD",
+            "price": "72.23",
+            "size": "0.00022592",
+            "time": "2026-12-02T10:36:06.934461Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876335",
+            "product_id": "SOL-USD",
+            "price": "72.23",
+            "size": "0.18883443",
+            "time": "2026-12-02T10:36:06.721828Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876337",
+            "product_id": "SOL-USD",
+            "price": "72.23",
+            "size": "0.09013645",
+            "time": "2026-12-02T10:36:06.721828Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876336",
+            "product_id": "SOL-USD",
+            "price": "72.23",
+            "size": "0.14475268",
+            "time": "2026-12-02T10:36:06.721828Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876334",
+            "product_id": "SOL-USD",
+            "price": "72.23",
+            "size": "14.34887644",
+            "time": "2026-12-02T10:36:06.721828Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876333",
+            "product_id": "SOL-USD",
+            "price": "72.23",
+            "size": "0.00013844",
+            "time": "2026-12-02T10:36:05.427120Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876332",
+            "product_id": "SOL-USD",
+            "price": "72.25",
+            "size": "1.31282907",
+            "time": "2026-12-02T10:36:04.872102Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876329",
+            "product_id": "SOL-USD",
+            "price": "72.24",
+            "size": "0.18884687",
+            "time": "2026-12-02T10:36:02.333542Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876331",
+            "product_id": "SOL-USD",
+            "price": "72.24",
+            "size": "0.02542679",
+            "time": "2026-12-02T10:36:02.333542Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876330",
+            "product_id": "SOL-USD",
+            "price": "72.24",
+            "size": "0.12644641",
+            "time": "2026-12-02T10:36:02.333542Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876328",
+            "product_id": "SOL-USD",
+            "price": "72.24",
+            "size": "6.42907993",
+            "time": "2026-12-02T10:36:02.333542Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876322",
+            "product_id": "SOL-USD",
+            "price": "72.24",
+            "size": "13.28785072",
+            "time": "2026-12-02T10:36:00.860883Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876327",
+            "product_id": "SOL-USD",
+            "price": "72.24",
+            "size": "11.06602604",
+            "time": "2026-12-02T10:36:00.860883Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876326",
+            "product_id": "SOL-USD",
+            "price": "72.24",
+            "size": "6.88610403",
+            "time": "2026-12-02T10:36:00.860883Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876325",
+            "product_id": "SOL-USD",
+            "price": "72.24",
+            "size": "0.0193485",
+            "time": "2026-12-02T10:36:00.860883Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876324",
+            "product_id": "SOL-USD",
+            "price": "72.24",
+            "size": "0.05538685",
+            "time": "2026-12-02T10:36:00.860883Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876323",
+            "product_id": "SOL-USD",
+            "price": "72.24",
+            "size": "0.13811075",
+            "time": "2026-12-02T10:36:00.860883Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876321",
+            "product_id": "SOL-USD",
+            "price": "72.24",
+            "size": "4.64841789",
+            "time": "2026-12-02T10:35:59.536883Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876320",
+            "product_id": "SOL-USD",
+            "price": "72.25",
+            "size": "0.47904169",
+            "time": "2026-12-02T10:35:58.472030Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876317",
+            "product_id": "SOL-USD",
+            "price": "72.23",
+            "size": "4.5721598",
+            "time": "2026-12-02T10:35:55.731390Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876319",
+            "product_id": "SOL-USD",
+            "price": "72.23",
+            "size": "60.77369249",
+            "time": "2026-12-02T10:35:55.731390Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876318",
+            "product_id": "SOL-USD",
+            "price": "72.23",
+            "size": "61.11919522",
+            "time": "2026-12-02T10:35:55.731390Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876316",
+            "product_id": "SOL-USD",
+            "price": "72.23",
+            "size": "20.17620735",
+            "time": "2026-12-02T10:35:55.731390Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876315",
+            "product_id": "SOL-USD",
+            "price": "72.23",
+            "size": "0.54320151",
+            "time": "2026-12-02T10:35:55.017437Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876314",
+            "product_id": "SOL-USD",
+            "price": "72.24",
+            "size": "0.00013217",
+            "time": "2026-12-02T10:35:51.098267Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876312",
+            "product_id": "SOL-USD",
+            "price": "72.24",
+            "size": "0.02403083",
+            "time": "2026-12-02T10:35:51.057210Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876313",
+            "product_id": "SOL-USD",
+            "price": "72.24",
+            "size": "0.01863137",
+            "time": "2026-12-02T10:35:51.057210Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876311",
+            "product_id": "SOL-USD",
+            "price": "72.24",
+            "size": "11.1682378",
+            "time": "2026-12-02T10:35:51.057210Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876308",
+            "product_id": "SOL-USD",
+            "price": "72.24",
+            "size": "0.016",
+            "time": "2026-12-02T10:35:51.053648Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876310",
+            "product_id": "SOL-USD",
+            "price": "72.24",
+            "size": "11.25209796",
+            "time": "2026-12-02T10:35:51.053648Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876309",
+            "product_id": "SOL-USD",
+            "price": "72.24",
+            "size": "0.31133294",
+            "time": "2026-12-02T10:35:51.053648Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876307",
+            "product_id": "SOL-USD",
+            "price": "72.25",
+            "size": "0.49006007",
+            "time": "2026-12-02T10:35:49.968201Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876306",
+            "product_id": "SOL-USD",
+            "price": "72.25",
+            "size": "0.56577301",
+            "time": "2026-12-02T10:35:49.450278Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876305",
+            "product_id": "SOL-USD",
+            "price": "72.25",
+            "size": "0.33439446",
+            "time": "2026-12-02T10:35:47.155398Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876304",
+            "product_id": "SOL-USD",
+            "price": "72.25",
+            "size": "0.45105529",
+            "time": "2026-12-02T10:35:45.933627Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876303",
+            "product_id": "SOL-USD",
+            "price": "72.25",
+            "size": "0.6560736",
+            "time": "2026-12-02T10:35:43.292946Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876301",
+            "product_id": "SOL-USD",
+            "price": "72.25",
+            "size": "0.15263203",
+            "time": "2026-12-02T10:35:42.455011Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876300",
+            "product_id": "SOL-USD",
+            "price": "72.25",
+            "size": "14.11337544",
+            "time": "2026-12-02T10:35:42.455011Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876302",
+            "product_id": "SOL-USD",
+            "price": "72.25",
+            "size": "0.02169253",
+            "time": "2026-12-02T10:35:42.455011Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876298",
+            "product_id": "SOL-USD",
+            "price": "72.25",
+            "size": "0.02119319",
+            "time": "2026-12-02T10:35:42.434762Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876299",
+            "product_id": "SOL-USD",
+            "price": "72.25",
+            "size": "13.58421926",
+            "time": "2026-12-02T10:35:42.434762Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876297",
+            "product_id": "SOL-USD",
+            "price": "72.26",
+            "size": "0.60707251",
+            "time": "2026-12-02T10:35:39.848856Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876296",
+            "product_id": "SOL-USD",
+            "price": "72.26",
+            "size": "1.36929461",
+            "time": "2026-12-02T10:35:37.704489Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876295",
+            "product_id": "SOL-USD",
+            "price": "72.26",
+            "size": "0.51414965",
+            "time": "2026-12-02T10:35:35.829581Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876294",
+            "product_id": "SOL-USD",
+            "price": "72.27",
+            "size": "1.3444715",
+            "time": "2026-12-02T10:35:32.847711Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876293",
+            "product_id": "SOL-USD",
+            "price": "72.26",
+            "size": "0.51208445",
+            "time": "2026-12-02T10:35:29.962864Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876290",
+            "product_id": "SOL-USD",
+            "price": "72.27",
+            "size": "0.02395567",
+            "time": "2026-12-02T10:35:29.946889Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876292",
+            "product_id": "SOL-USD",
+            "price": "72.27",
+            "size": "38.75406837",
+            "time": "2026-12-02T10:35:29.946889Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876291",
+            "product_id": "SOL-USD",
+            "price": "72.27",
+            "size": "0.0815047",
+            "time": "2026-12-02T10:35:29.946889Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876289",
+            "product_id": "SOL-USD",
+            "price": "72.27",
+            "size": "0.05767759",
+            "time": "2026-12-02T10:35:29.946889Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876288",
+            "product_id": "SOL-USD",
+            "price": "72.28",
+            "size": "0.10488797",
+            "time": "2026-12-02T10:35:27.112226Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876287",
+            "product_id": "SOL-USD",
+            "price": "72.28",
+            "size": "0.65607011",
+            "time": "2026-12-02T10:35:26.790677Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876286",
+            "product_id": "SOL-USD",
+            "price": "72.28",
+            "size": "0.02738589",
+            "time": "2026-12-02T10:35:26.224592Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876285",
+            "product_id": "SOL-USD",
+            "price": "72.27",
+            "size": "0.00013837",
+            "time": "2026-12-02T10:35:25.855122Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876284",
+            "product_id": "SOL-USD",
+            "price": "72.27",
+            "size": "0.00567317",
+            "time": "2026-12-02T10:35:25.845957Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876283",
+            "product_id": "SOL-USD",
+            "price": "72.29",
+            "size": "2.67914862",
+            "time": "2026-12-02T10:35:21.690343Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876280",
+            "product_id": "SOL-USD",
+            "price": "72.29",
+            "size": "0.50396065",
+            "time": "2026-12-02T10:35:20.418067Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876282",
+            "product_id": "SOL-USD",
+            "price": "72.29",
+            "size": "0.01790209",
+            "time": "2026-12-02T10:35:20.418067Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876281",
+            "product_id": "SOL-USD",
+            "price": "72.29",
+            "size": "0.03915901",
+            "time": "2026-12-02T10:35:20.418067Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876279",
+            "product_id": "SOL-USD",
+            "price": "72.29",
+            "size": "32.37120507",
+            "time": "2026-12-02T10:35:20.418067Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876278",
+            "product_id": "SOL-USD",
+            "price": "72.29",
+            "size": "25.59483985",
+            "time": "2026-12-02T10:35:20.411099Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876277",
+            "product_id": "SOL-USD",
+            "price": "72.3",
+            "size": "0.59305212",
+            "time": "2026-12-02T10:35:18.852898Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876276",
+            "product_id": "SOL-USD",
+            "price": "72.3",
+            "size": "0.65404892",
+            "time": "2026-12-02T10:35:14.696420Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876275",
+            "product_id": "SOL-USD",
+            "price": "72.3",
+            "size": "0.5870489",
+            "time": "2026-12-02T10:35:10.686369Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876274",
+            "product_id": "SOL-USD",
+            "price": "72.3",
+            "size": "43.41471612",
+            "time": "2026-12-02T10:35:09.476010Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876273",
+            "product_id": "SOL-USD",
+            "price": "72.3",
+            "size": "1.46528388",
+            "time": "2026-12-02T10:35:09.476010Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876272",
+            "product_id": "SOL-USD",
+            "price": "72.3",
+            "size": "0.64405365",
+            "time": "2026-12-02T10:35:06.668775Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876271",
+            "product_id": "SOL-USD",
+            "price": "72.3",
+            "size": "1.31210264",
+            "time": "2026-12-02T10:35:03.923483Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876270",
+            "product_id": "SOL-USD",
+            "price": "72.3",
+            "size": "0.6159606",
+            "time": "2026-12-02T10:35:02.621261Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876269",
+            "product_id": "SOL-USD",
+            "price": "72.29",
+            "size": "0.7374171",
+            "time": "2026-12-02T10:35:01.234456Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876268",
+            "product_id": "SOL-USD",
+            "price": "72.29",
+            "size": "12.36243242",
+            "time": "2026-12-02T10:35:01.234456Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876267",
+            "product_id": "SOL-USD",
+            "price": "72.29",
+            "size": "1.08640266",
+            "time": "2026-12-02T10:35:01.201430Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876266",
+            "product_id": "SOL-USD",
+            "price": "72.29",
+            "size": "0.59604432",
+            "time": "2026-12-02T10:34:58.549125Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876265",
+            "product_id": "SOL-USD",
+            "price": "72.29",
+            "size": "0.57605037",
+            "time": "2026-12-02T10:34:54.823440Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876264",
+            "product_id": "SOL-USD",
+            "price": "72.29",
+            "size": "0.08559275",
+            "time": "2026-12-02T10:34:53.807542Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876261",
+            "product_id": "SOL-USD",
+            "price": "72.28",
+            "size": "0.1641472",
+            "time": "2026-12-02T10:34:52.220058Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876263",
+            "product_id": "SOL-USD",
+            "price": "72.28",
+            "size": "63.17711092",
+            "time": "2026-12-02T10:34:52.220058Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876262",
+            "product_id": "SOL-USD",
+            "price": "72.28",
+            "size": "0.02919143",
+            "time": "2026-12-02T10:34:52.220058Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876260",
+            "product_id": "SOL-USD",
+            "price": "72.28",
+            "size": "0.03455045",
+            "time": "2026-12-02T10:34:52.220058Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876259",
+            "product_id": "SOL-USD",
+            "price": "72.29",
+            "size": "0.04998617",
+            "time": "2026-12-02T10:34:51.125520Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876258",
+            "product_id": "SOL-USD",
+            "price": "72.29",
+            "size": "0.60806396",
+            "time": "2026-12-02T10:34:49.450990Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876254",
+            "product_id": "SOL-USD",
+            "price": "72.28",
+            "size": "0.62857927",
+            "time": "2026-12-02T10:34:47.466933Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876257",
+            "product_id": "SOL-USD",
+            "price": "72.28",
+            "size": "2.6436556",
+            "time": "2026-12-02T10:34:47.466933Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876256",
+            "product_id": "SOL-USD",
+            "price": "72.28",
+            "size": "0.02919143",
+            "time": "2026-12-02T10:34:47.466933Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876255",
+            "product_id": "SOL-USD",
+            "price": "72.28",
+            "size": "0.45183245",
+            "time": "2026-12-02T10:34:47.466933Z",
+            "side": "BUY",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876253",
+            "product_id": "SOL-USD",
+            "price": "72.29",
+            "size": "0.60406354",
+            "time": "2026-12-02T10:34:45.433137Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876251",
+            "product_id": "SOL-USD",
+            "price": "72.29",
+            "size": "0.7374171",
+            "time": "2026-12-02T10:34:45.289593Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876252",
+            "product_id": "SOL-USD",
+            "price": "72.29",
+            "size": "0.11549755",
+            "time": "2026-12-02T10:34:45.289593Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876250",
+            "product_id": "SOL-USD",
+            "price": "72.29",
+            "size": "0.68474201",
+            "time": "2026-12-02T10:34:43.654754Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876249",
+            "product_id": "SOL-USD",
+            "price": "72.29",
+            "size": "13.12256779",
+            "time": "2026-12-02T10:34:43.213402Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          },
+          {
+            "trade_id": "363876248",
+            "product_id": "SOL-USD",
+            "price": "72.29",
+            "size": "0.48106137",
+            "time": "2026-12-02T10:34:41.382010Z",
+            "side": "SELL",
+            "bid": "",
+            "ask": "",
+            "exchange": "coinbase"
+          }
+        ],
+        "best_bid": "56.88",
+        "best_ask": "56.89"
+      }
+    },
+    {
+      "name": "Coinbase Exchange",
+      "url": "https://api.exchange.coinbase.com/products/SOL-USD/trades?after=363876365&limit=150",
+      "fetchedAt": "2026-12-05T22:16:30Z",
+      "responseSha256": "673fd7abba6da40c7f516253542fa937891d444cb1ad2bffd1427223a15ae03b",
+      "body": [
+        {
+          "trade_id": 363876364,
+          "side": "sell",
+          "size": "0.01370432",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:36:37.805648Z"
+        },
+        {
+          "trade_id": 363876363,
+          "side": "sell",
+          "size": "0.13128738",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:36:35.328732Z"
+        },
+        {
+          "trade_id": 363876362,
+          "side": "sell",
+          "size": "0.89078073",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:36:33.937422Z"
+        },
+        {
+          "trade_id": 363876361,
+          "side": "sell",
+          "size": "0.02816292",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:36:31.516201Z"
+        },
+        {
+          "trade_id": 363876360,
+          "side": "sell",
+          "size": "0.13704319",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:36:28.181141Z"
+        },
+        {
+          "trade_id": 363876359,
+          "side": "sell",
+          "size": "0.32817301",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:36:25.598545Z"
+        },
+        {
+          "trade_id": 363876358,
+          "side": "buy",
+          "size": "0.15230118",
+          "price": "72.23000000",
+          "time": "2026-12-02T10:36:22.983286Z"
+        },
+        {
+          "trade_id": 363876357,
+          "side": "buy",
+          "size": "0.14656952",
+          "price": "72.23000000",
+          "time": "2026-12-02T10:36:22.983286Z"
+        },
+        {
+          "trade_id": 363876356,
+          "side": "buy",
+          "size": "0.16793204",
+          "price": "72.23000000",
+          "time": "2026-12-02T10:36:22.983286Z"
+        },
+        {
+          "trade_id": 363876355,
+          "side": "buy",
+          "size": "9.18137717",
+          "price": "72.23000000",
+          "time": "2026-12-02T10:36:22.983286Z"
+        },
+        {
+          "trade_id": 363876354,
+          "side": "sell",
+          "size": "0.01370432",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:36:21.051207Z"
+        },
+        {
+          "trade_id": 363876353,
+          "side": "buy",
+          "size": "0.35260626",
+          "price": "72.23000000",
+          "time": "2026-12-02T10:36:16.381386Z"
+        },
+        {
+          "trade_id": 363876352,
+          "side": "sell",
+          "size": "0.27680359",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:36:14.592627Z"
+        },
+        {
+          "trade_id": 363876351,
+          "side": "sell",
+          "size": "0.46666330",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:36:14.427357Z"
+        },
+        {
+          "trade_id": 363876350,
+          "side": "sell",
+          "size": "0.54817276",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:36:11.968454Z"
+        },
+        {
+          "trade_id": 363876349,
+          "side": "sell",
+          "size": "0.54007180",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:36:11.478485Z"
+        },
+        {
+          "trade_id": 363876348,
+          "side": "sell",
+          "size": "0.73957554",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:36:09.869797Z"
+        },
+        {
+          "trade_id": 363876347,
+          "side": "sell",
+          "size": "2.68603000",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:36:09.869797Z"
+        },
+        {
+          "trade_id": 363876346,
+          "side": "buy",
+          "size": "0.13649597",
+          "price": "72.23000000",
+          "time": "2026-12-02T10:36:07.599993Z"
+        },
+        {
+          "trade_id": 363876345,
+          "side": "buy",
+          "size": "0.07745645",
+          "price": "72.23000000",
+          "time": "2026-12-02T10:36:07.599993Z"
+        },
+        {
+          "trade_id": 363876344,
+          "side": "buy",
+          "size": "0.00014758",
+          "price": "72.23000000",
+          "time": "2026-12-02T10:36:07.599993Z"
+        },
+        {
+          "trade_id": 363876343,
+          "side": "buy",
+          "size": "0.15669171",
+          "price": "72.23000000",
+          "time": "2026-12-02T10:36:07.251338Z"
+        },
+        {
+          "trade_id": 363876342,
+          "side": "buy",
+          "size": "0.00010829",
+          "price": "72.23000000",
+          "time": "2026-12-02T10:36:07.251338Z"
+        },
+        {
+          "trade_id": 363876341,
+          "side": "buy",
+          "size": "11.91737100",
+          "price": "72.23000000",
+          "time": "2026-12-02T10:36:07.166470Z"
+        },
+        {
+          "trade_id": 363876340,
+          "side": "buy",
+          "size": "0.02602900",
+          "price": "72.23000000",
+          "time": "2026-12-02T10:36:07.166470Z"
+        },
+        {
+          "trade_id": 363876339,
+          "side": "buy",
+          "size": "0.18457408",
+          "price": "72.23000000",
+          "time": "2026-12-02T10:36:06.934462Z"
+        },
+        {
+          "trade_id": 363876338,
+          "side": "buy",
+          "size": "0.00022592",
+          "price": "72.23000000",
+          "time": "2026-12-02T10:36:06.934462Z"
+        },
+        {
+          "trade_id": 363876337,
+          "side": "buy",
+          "size": "0.09013645",
+          "price": "72.23000000",
+          "time": "2026-12-02T10:36:06.721828Z"
+        },
+        {
+          "trade_id": 363876336,
+          "side": "buy",
+          "size": "0.14475268",
+          "price": "72.23000000",
+          "time": "2026-12-02T10:36:06.721828Z"
+        },
+        {
+          "trade_id": 363876335,
+          "side": "buy",
+          "size": "0.18883443",
+          "price": "72.23000000",
+          "time": "2026-12-02T10:36:06.721828Z"
+        },
+        {
+          "trade_id": 363876334,
+          "side": "buy",
+          "size": "14.34887644",
+          "price": "72.23000000",
+          "time": "2026-12-02T10:36:06.721828Z"
+        },
+        {
+          "trade_id": 363876333,
+          "side": "buy",
+          "size": "0.00013844",
+          "price": "72.23000000",
+          "time": "2026-12-02T10:36:05.427120Z"
+        },
+        {
+          "trade_id": 363876332,
+          "side": "sell",
+          "size": "1.31282907",
+          "price": "72.25000000",
+          "time": "2026-12-02T10:36:04.872103Z"
+        },
+        {
+          "trade_id": 363876331,
+          "side": "buy",
+          "size": "0.02542679",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:36:02.333543Z"
+        },
+        {
+          "trade_id": 363876330,
+          "side": "buy",
+          "size": "0.12644641",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:36:02.333543Z"
+        },
+        {
+          "trade_id": 363876329,
+          "side": "buy",
+          "size": "0.18884687",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:36:02.333543Z"
+        },
+        {
+          "trade_id": 363876328,
+          "side": "buy",
+          "size": "6.42907993",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:36:02.333543Z"
+        },
+        {
+          "trade_id": 363876327,
+          "side": "buy",
+          "size": "11.06602604",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:36:00.860883Z"
+        },
+        {
+          "trade_id": 363876326,
+          "side": "buy",
+          "size": "6.88610403",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:36:00.860883Z"
+        },
+        {
+          "trade_id": 363876325,
+          "side": "buy",
+          "size": "0.01934850",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:36:00.860883Z"
+        },
+        {
+          "trade_id": 363876324,
+          "side": "buy",
+          "size": "0.05538685",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:36:00.860883Z"
+        },
+        {
+          "trade_id": 363876323,
+          "side": "buy",
+          "size": "0.13811075",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:36:00.860883Z"
+        },
+        {
+          "trade_id": 363876322,
+          "side": "buy",
+          "size": "13.28785072",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:36:00.860883Z"
+        },
+        {
+          "trade_id": 363876321,
+          "side": "buy",
+          "size": "4.64841789",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:35:59.536884Z"
+        },
+        {
+          "trade_id": 363876320,
+          "side": "sell",
+          "size": "0.47904169",
+          "price": "72.25000000",
+          "time": "2026-12-02T10:35:58.472030Z"
+        },
+        {
+          "trade_id": 363876319,
+          "side": "sell",
+          "size": "60.77369249",
+          "price": "72.23000000",
+          "time": "2026-12-02T10:35:55.731390Z"
+        },
+        {
+          "trade_id": 363876318,
+          "side": "sell",
+          "size": "61.11919522",
+          "price": "72.23000000",
+          "time": "2026-12-02T10:35:55.731390Z"
+        },
+        {
+          "trade_id": 363876317,
+          "side": "sell",
+          "size": "4.57215980",
+          "price": "72.23000000",
+          "time": "2026-12-02T10:35:55.731390Z"
+        },
+        {
+          "trade_id": 363876316,
+          "side": "sell",
+          "size": "20.17620735",
+          "price": "72.23000000",
+          "time": "2026-12-02T10:35:55.731390Z"
+        },
+        {
+          "trade_id": 363876315,
+          "side": "sell",
+          "size": "0.54320151",
+          "price": "72.23000000",
+          "time": "2026-12-02T10:35:55.017438Z"
+        },
+        {
+          "trade_id": 363876314,
+          "side": "buy",
+          "size": "0.00013217",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:35:51.098268Z"
+        },
+        {
+          "trade_id": 363876313,
+          "side": "buy",
+          "size": "0.01863137",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:35:51.057210Z"
+        },
+        {
+          "trade_id": 363876312,
+          "side": "buy",
+          "size": "0.02403083",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:35:51.057210Z"
+        },
+        {
+          "trade_id": 363876311,
+          "side": "buy",
+          "size": "11.16823780",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:35:51.057210Z"
+        },
+        {
+          "trade_id": 363876310,
+          "side": "buy",
+          "size": "11.25209796",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:35:51.053649Z"
+        },
+        {
+          "trade_id": 363876309,
+          "side": "buy",
+          "size": "0.31133294",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:35:51.053649Z"
+        },
+        {
+          "trade_id": 363876308,
+          "side": "buy",
+          "size": "0.01600000",
+          "price": "72.24000000",
+          "time": "2026-12-02T10:35:51.053649Z"
+        },
+        {
+          "trade_id": 363876307,
+          "side": "sell",
+          "size": "0.49006007",
+          "price": "72.25000000",
+          "time": "2026-12-02T10:35:49.968201Z"
+        },
+        {
+          "trade_id": 363876306,
+          "side": "sell",
+          "size": "0.56577301",
+          "price": "72.25000000",
+          "time": "2026-12-02T10:35:49.450278Z"
+        },
+        {
+          "trade_id": 363876305,
+          "side": "sell",
+          "size": "0.33439446",
+          "price": "72.25000000",
+          "time": "2026-12-02T10:35:47.155398Z"
+        },
+        {
+          "trade_id": 363876304,
+          "side": "sell",
+          "size": "0.45105529",
+          "price": "72.25000000",
+          "time": "2026-12-02T10:35:45.933627Z"
+        },
+        {
+          "trade_id": 363876303,
+          "side": "sell",
+          "size": "0.65607360",
+          "price": "72.25000000",
+          "time": "2026-12-02T10:35:43.292946Z"
+        },
+        {
+          "trade_id": 363876302,
+          "side": "buy",
+          "size": "0.02169253",
+          "price": "72.25000000",
+          "time": "2026-12-02T10:35:42.455012Z"
+        },
+        {
+          "trade_id": 363876301,
+          "side": "buy",
+          "size": "0.15263203",
+          "price": "72.25000000",
+          "time": "2026-12-02T10:35:42.455012Z"
+        },
+        {
+          "trade_id": 363876300,
+          "side": "buy",
+          "size": "14.11337544",
+          "price": "72.25000000",
+          "time": "2026-12-02T10:35:42.455012Z"
+        },
+        {
+          "trade_id": 363876299,
+          "side": "buy",
+          "size": "13.58421926",
+          "price": "72.25000000",
+          "time": "2026-12-02T10:35:42.434762Z"
+        },
+        {
+          "trade_id": 363876298,
+          "side": "buy",
+          "size": "0.02119319",
+          "price": "72.25000000",
+          "time": "2026-12-02T10:35:42.434762Z"
+        },
+        {
+          "trade_id": 363876297,
+          "side": "sell",
+          "size": "0.60707251",
+          "price": "72.26000000",
+          "time": "2026-12-02T10:35:39.848856Z"
+        },
+        {
+          "trade_id": 363876296,
+          "side": "sell",
+          "size": "1.36929461",
+          "price": "72.26000000",
+          "time": "2026-12-02T10:35:37.704490Z"
+        },
+        {
+          "trade_id": 363876295,
+          "side": "sell",
+          "size": "0.51414965",
+          "price": "72.26000000",
+          "time": "2026-12-02T10:35:35.829582Z"
+        },
+        {
+          "trade_id": 363876294,
+          "side": "sell",
+          "size": "1.34447150",
+          "price": "72.27000000",
+          "time": "2026-12-02T10:35:32.847711Z"
+        },
+        {
+          "trade_id": 363876293,
+          "side": "buy",
+          "size": "0.51208445",
+          "price": "72.26000000",
+          "time": "2026-12-02T10:35:29.962865Z"
+        },
+        {
+          "trade_id": 363876292,
+          "side": "buy",
+          "size": "38.75406837",
+          "price": "72.27000000",
+          "time": "2026-12-02T10:35:29.946889Z"
+        },
+        {
+          "trade_id": 363876291,
+          "side": "buy",
+          "size": "0.08150470",
+          "price": "72.27000000",
+          "time": "2026-12-02T10:35:29.946889Z"
+        },
+        {
+          "trade_id": 363876290,
+          "side": "buy",
+          "size": "0.02395567",
+          "price": "72.27000000",
+          "time": "2026-12-02T10:35:29.946889Z"
+        },
+        {
+          "trade_id": 363876289,
+          "side": "buy",
+          "size": "0.05767759",
+          "price": "72.27000000",
+          "time": "2026-12-02T10:35:29.946889Z"
+        },
+        {
+          "trade_id": 363876288,
+          "side": "sell",
+          "size": "0.10488797",
+          "price": "72.28000000",
+          "time": "2026-12-02T10:35:27.112227Z"
+        },
+        {
+          "trade_id": 363876287,
+          "side": "sell",
+          "size": "0.65607011",
+          "price": "72.28000000",
+          "time": "2026-12-02T10:35:26.790677Z"
+        },
+        {
+          "trade_id": 363876286,
+          "side": "sell",
+          "size": "0.02738589",
+          "price": "72.28000000",
+          "time": "2026-12-02T10:35:26.224592Z"
+        },
+        {
+          "trade_id": 363876285,
+          "side": "buy",
+          "size": "0.00013837",
+          "price": "72.27000000",
+          "time": "2026-12-02T10:35:25.855123Z"
+        },
+        {
+          "trade_id": 363876284,
+          "side": "buy",
+          "size": "0.00567317",
+          "price": "72.27000000",
+          "time": "2026-12-02T10:35:25.845957Z"
+        },
+        {
+          "trade_id": 363876283,
+          "side": "sell",
+          "size": "2.67914862",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:35:21.690343Z"
+        },
+        {
+          "trade_id": 363876282,
+          "side": "buy",
+          "size": "0.01790209",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:35:20.418068Z"
+        },
+        {
+          "trade_id": 363876281,
+          "side": "buy",
+          "size": "0.03915901",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:35:20.418068Z"
+        },
+        {
+          "trade_id": 363876280,
+          "side": "buy",
+          "size": "0.50396065",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:35:20.418068Z"
+        },
+        {
+          "trade_id": 363876279,
+          "side": "buy",
+          "size": "32.37120507",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:35:20.418068Z"
+        },
+        {
+          "trade_id": 363876278,
+          "side": "buy",
+          "size": "25.59483985",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:35:20.411099Z"
+        },
+        {
+          "trade_id": 363876277,
+          "side": "sell",
+          "size": "0.59305212",
+          "price": "72.30000000",
+          "time": "2026-12-02T10:35:18.852898Z"
+        },
+        {
+          "trade_id": 363876276,
+          "side": "sell",
+          "size": "0.65404892",
+          "price": "72.30000000",
+          "time": "2026-12-02T10:35:14.696420Z"
+        },
+        {
+          "trade_id": 363876275,
+          "side": "sell",
+          "size": "0.58704890",
+          "price": "72.30000000",
+          "time": "2026-12-02T10:35:10.686369Z"
+        },
+        {
+          "trade_id": 363876274,
+          "side": "sell",
+          "size": "43.41471612",
+          "price": "72.30000000",
+          "time": "2026-12-02T10:35:09.476011Z"
+        },
+        {
+          "trade_id": 363876273,
+          "side": "sell",
+          "size": "1.46528388",
+          "price": "72.30000000",
+          "time": "2026-12-02T10:35:09.476011Z"
+        },
+        {
+          "trade_id": 363876272,
+          "side": "sell",
+          "size": "0.64405365",
+          "price": "72.30000000",
+          "time": "2026-12-02T10:35:06.668776Z"
+        },
+        {
+          "trade_id": 363876271,
+          "side": "sell",
+          "size": "1.31210264",
+          "price": "72.30000000",
+          "time": "2026-12-02T10:35:03.923484Z"
+        },
+        {
+          "trade_id": 363876270,
+          "side": "sell",
+          "size": "0.61596060",
+          "price": "72.30000000",
+          "time": "2026-12-02T10:35:02.621262Z"
+        },
+        {
+          "trade_id": 363876269,
+          "side": "sell",
+          "size": "0.73741710",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:35:01.234457Z"
+        },
+        {
+          "trade_id": 363876268,
+          "side": "sell",
+          "size": "12.36243242",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:35:01.234457Z"
+        },
+        {
+          "trade_id": 363876267,
+          "side": "sell",
+          "size": "1.08640266",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:35:01.201431Z"
+        },
+        {
+          "trade_id": 363876266,
+          "side": "sell",
+          "size": "0.59604432",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:58.549125Z"
+        },
+        {
+          "trade_id": 363876265,
+          "side": "sell",
+          "size": "0.57605037",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:54.823440Z"
+        },
+        {
+          "trade_id": 363876264,
+          "side": "sell",
+          "size": "0.08559275",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:53.807542Z"
+        },
+        {
+          "trade_id": 363876263,
+          "side": "buy",
+          "size": "63.17711092",
+          "price": "72.28000000",
+          "time": "2026-12-02T10:34:52.220059Z"
+        },
+        {
+          "trade_id": 363876262,
+          "side": "buy",
+          "size": "0.02919143",
+          "price": "72.28000000",
+          "time": "2026-12-02T10:34:52.220059Z"
+        },
+        {
+          "trade_id": 363876261,
+          "side": "buy",
+          "size": "0.16414720",
+          "price": "72.28000000",
+          "time": "2026-12-02T10:34:52.220059Z"
+        },
+        {
+          "trade_id": 363876260,
+          "side": "buy",
+          "size": "0.03455045",
+          "price": "72.28000000",
+          "time": "2026-12-02T10:34:52.220059Z"
+        },
+        {
+          "trade_id": 363876259,
+          "side": "sell",
+          "size": "0.04998617",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:51.125521Z"
+        },
+        {
+          "trade_id": 363876258,
+          "side": "sell",
+          "size": "0.60806396",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:49.450990Z"
+        },
+        {
+          "trade_id": 363876257,
+          "side": "buy",
+          "size": "2.64365560",
+          "price": "72.28000000",
+          "time": "2026-12-02T10:34:47.466933Z"
+        },
+        {
+          "trade_id": 363876256,
+          "side": "buy",
+          "size": "0.02919143",
+          "price": "72.28000000",
+          "time": "2026-12-02T10:34:47.466933Z"
+        },
+        {
+          "trade_id": 363876255,
+          "side": "buy",
+          "size": "0.45183245",
+          "price": "72.28000000",
+          "time": "2026-12-02T10:34:47.466933Z"
+        },
+        {
+          "trade_id": 363876254,
+          "side": "buy",
+          "size": "0.62857927",
+          "price": "72.28000000",
+          "time": "2026-12-02T10:34:47.466933Z"
+        },
+        {
+          "trade_id": 363876253,
+          "side": "sell",
+          "size": "0.60406354",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:45.433137Z"
+        },
+        {
+          "trade_id": 363876252,
+          "side": "sell",
+          "size": "0.11549755",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:45.289594Z"
+        },
+        {
+          "trade_id": 363876251,
+          "side": "sell",
+          "size": "0.73741710",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:45.289594Z"
+        },
+        {
+          "trade_id": 363876250,
+          "side": "sell",
+          "size": "0.68474201",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:43.654754Z"
+        },
+        {
+          "trade_id": 363876249,
+          "side": "sell",
+          "size": "13.12256779",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:43.213402Z"
+        },
+        {
+          "trade_id": 363876248,
+          "side": "sell",
+          "size": "0.48106137",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:41.382010Z"
+        },
+        {
+          "trade_id": 363876247,
+          "side": "sell",
+          "size": "0.40336884",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:38.940178Z"
+        },
+        {
+          "trade_id": 363876246,
+          "side": "sell",
+          "size": "0.58007401",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:38.470122Z"
+        },
+        {
+          "trade_id": 363876245,
+          "side": "sell",
+          "size": "0.30827085",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:37.652260Z"
+        },
+        {
+          "trade_id": 363876244,
+          "side": "sell",
+          "size": "0.58598833",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:34.293409Z"
+        },
+        {
+          "trade_id": 363876243,
+          "side": "sell",
+          "size": "0.55875250",
+          "price": "72.28000000",
+          "time": "2026-12-02T10:34:29.442539Z"
+        },
+        {
+          "trade_id": 363876242,
+          "side": "sell",
+          "size": "1.13595390",
+          "price": "72.28000000",
+          "time": "2026-12-02T10:34:29.442539Z"
+        },
+        {
+          "trade_id": 363876241,
+          "side": "buy",
+          "size": "0.39857049",
+          "price": "72.27000000",
+          "time": "2026-12-02T10:34:27.601909Z"
+        },
+        {
+          "trade_id": 363876240,
+          "side": "sell",
+          "size": "0.07120332",
+          "price": "72.28000000",
+          "time": "2026-12-02T10:34:26.792432Z"
+        },
+        {
+          "trade_id": 363876239,
+          "side": "sell",
+          "size": "0.59606347",
+          "price": "72.28000000",
+          "time": "2026-12-02T10:34:26.173127Z"
+        },
+        {
+          "trade_id": 363876238,
+          "side": "sell",
+          "size": "13.69294606",
+          "price": "72.28000000",
+          "time": "2026-12-02T10:34:22.844763Z"
+        },
+        {
+          "trade_id": 363876237,
+          "side": "sell",
+          "size": "0.50205467",
+          "price": "72.28000000",
+          "time": "2026-12-02T10:34:22.148195Z"
+        },
+        {
+          "trade_id": 363876236,
+          "side": "sell",
+          "size": "0.54305914",
+          "price": "72.28000000",
+          "time": "2026-12-02T10:34:19.136781Z"
+        },
+        {
+          "trade_id": 363876235,
+          "side": "sell",
+          "size": "0.06559829",
+          "price": "72.28000000",
+          "time": "2026-12-02T10:34:18.929168Z"
+        },
+        {
+          "trade_id": 363876234,
+          "side": "sell",
+          "size": "2.84558975",
+          "price": "72.28000000",
+          "time": "2026-12-02T10:34:18.379052Z"
+        },
+        {
+          "trade_id": 363876233,
+          "side": "sell",
+          "size": "2.64219680",
+          "price": "72.28000000",
+          "time": "2026-12-02T10:34:18.379052Z"
+        },
+        {
+          "trade_id": 363876232,
+          "side": "sell",
+          "size": "2.05452949",
+          "price": "72.28000000",
+          "time": "2026-12-02T10:34:18.187193Z"
+        },
+        {
+          "trade_id": 363876231,
+          "side": "sell",
+          "size": "0.14240664",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:12.411511Z"
+        },
+        {
+          "trade_id": 363876230,
+          "side": "buy",
+          "size": "0.04670616",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:10.819457Z"
+        },
+        {
+          "trade_id": 363876229,
+          "side": "buy",
+          "size": "0.05033471",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:10.819457Z"
+        },
+        {
+          "trade_id": 363876228,
+          "side": "buy",
+          "size": "0.05007453",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:10.819457Z"
+        },
+        {
+          "trade_id": 363876227,
+          "side": "buy",
+          "size": "104.40499368",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:10.819457Z"
+        },
+        {
+          "trade_id": 363876226,
+          "side": "buy",
+          "size": "0.24114937",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:09.597081Z"
+        },
+        {
+          "trade_id": 363876225,
+          "side": "buy",
+          "size": "0.04069979",
+          "price": "72.30000000",
+          "time": "2026-12-02T10:34:09.596348Z"
+        },
+        {
+          "trade_id": 363876224,
+          "side": "sell",
+          "size": "0.02766635",
+          "price": "72.30000000",
+          "time": "2026-12-02T10:34:08.986546Z"
+        },
+        {
+          "trade_id": 363876223,
+          "side": "sell",
+          "size": "19.17221399",
+          "price": "72.30000000",
+          "time": "2026-12-02T10:34:08.986546Z"
+        },
+        {
+          "trade_id": 363876222,
+          "side": "sell",
+          "size": "0.05075877",
+          "price": "72.30000000",
+          "time": "2026-12-02T10:34:08.986546Z"
+        },
+        {
+          "trade_id": 363876221,
+          "side": "sell",
+          "size": "63.16406100",
+          "price": "72.30000000",
+          "time": "2026-12-02T10:34:08.986546Z"
+        },
+        {
+          "trade_id": 363876220,
+          "side": "sell",
+          "size": "0.01600000",
+          "price": "72.30000000",
+          "time": "2026-12-02T10:34:08.986546Z"
+        },
+        {
+          "trade_id": 363876219,
+          "side": "sell",
+          "size": "0.63301596",
+          "price": "72.30000000",
+          "time": "2026-12-02T10:34:06.968335Z"
+        },
+        {
+          "trade_id": 363876218,
+          "side": "sell",
+          "size": "19.49524559",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:03.567718Z"
+        },
+        {
+          "trade_id": 363876217,
+          "side": "sell",
+          "size": "0.26183941",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:03.567718Z"
+        },
+        {
+          "trade_id": 363876216,
+          "side": "sell",
+          "size": "1.42849783",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:03.567718Z"
+        },
+        {
+          "trade_id": 363876215,
+          "side": "sell",
+          "size": "0.62310189",
+          "price": "72.29000000",
+          "time": "2026-12-02T10:34:02.925965Z"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "count": 55,
+    "firstTouch": {
+      "id": "363876270",
+      "time": "2026-12-02T10:35:02.621261Z",
+      "price": "72.30"
+    },
+    "lastTouch": {
+      "id": "363876277",
+      "time": "2026-12-02T10:35:18.852898Z",
+      "price": "72.30"
+    },
+    "previous": {
+      "id": "363876266",
+      "time": "2026-12-02T10:34:58.549125Z",
+      "price": "72.29"
+    },
+    "last": {
+      "id": "363876321",
+      "time": "2026-12-02T10:35:59.536883Z",
+      "price": "72.24"
+    },
+    "latestBeforeResolution": {
+      "id": "363876297",
+      "time": "2026-12-02T10:35:39.848856Z",
+      "price": "72.26"
+    },
+    "touches": 8
+  }
+}

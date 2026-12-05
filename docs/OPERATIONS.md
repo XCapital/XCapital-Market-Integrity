@@ -4,10 +4,28 @@ A support operator reviewing a prediction-market payout can start with one Solan
 
 [Open the workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [English submission description](SUBMISSION.md) · [Narrated demonstration with captions and transcript](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [English video scripts](DEMO.md) · [Devnet transaction evidence](DEVNET-RECEIPTS.md)
 
-Version 10 opens the operator-owned market. Select **Trace the winning payout** to inspect all four finalized transactions. Use **Open saved audit** to review a verified release receipt without external providers, or **Run live audit** to request a current account observation. Every report names its mode and observation time. The release snapshot contains 7,964 discovered binary markets. Four names match the supported Bitcoin or Coinbase rule formats at finalized slot 529,702,985 on 5 December 2026 UTC. The live directory calculates both counts from the same finalized bank. Rule coverage includes ambiguous or unresolved cases. On the owned market the evidence immediately below the verdict shows **3,050 > 3,000 → YES**, with both block records.
+The main workbench opens the operator-owned Bitcoin market, and the homepage links directly to the Settlement Guard. Select **Trace the winning payout** to inspect all four finalized transactions. Use **Open saved audit** to review a verified release receipt without external providers, or **Run live audit** to request a current account observation. Every report names its mode and observation time. The release snapshot contains 7,964 discovered binary markets. Four names match the supported Bitcoin or Coinbase rule formats at finalized slot 529,702,985 on 5 December 2026 UTC. The live directory calculates both counts from the same finalized bank. Rule coverage includes ambiguous or unresolved cases. On the owned market the evidence immediately below the verdict shows **3,050 > 3,000 → YES**, with both block records.
 
 
 For an operator handoff, select **Compare the $72.30 threshold touch**. Read the recorded side, reference outcome and candle range. **Download review note** gives the resolution authority the exact question to answer. Attach **Export JSON** from the same observation. The note includes its slot, timestamp, source links and receipt digest.
+
+## Check a proposal before signing
+
+The [Settlement Guard](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard) accepts a market address, the intended resolution authority's **public key** and a proposed side. It reads a finalized devnet bank. A market operator can also use the command line as a check before calling their own signer.
+
+Create the policy name before opening a market. The following dated example reproduces the name used in the rehearsal. For a new market, substitute your future UTC minute and threshold.
+
+```sh
+node scripts/guard.mjs rule 2026-12-02T10:35:00Z 72.30
+```
+
+The versioned name binds Coinbase SOL-USD, a completed UTC minute, its closing trade price and an inclusive dollar threshold. Create the market before that minute starts and set its trading deadline no later than the end of the minute. In an operator script, pass the exact name you intend along with your chosen market and side.
+
+```sh
+node --use-env-proxy scripts/guard.mjs check "$MARKET_ADDRESS" "$AUTHORITY_PUBLIC_KEY" "$PROPOSED_SIDE" "$EXPECTED_RULE"
+```
+
+The command prints JSON to standard output. Exit code 0 means the guard prepared an unsigned pm-AMM resolution instruction. Exit code 2 means HOLD with a reason and a null instruction. Invalid command arguments exit with code 1. The check never accepts a wallet or submits a transaction. The authority can use its own signing process and should refresh a decision before signing. An independently initiated resolution remains possible.
 
 ## Follow an XCapital-owned market
 

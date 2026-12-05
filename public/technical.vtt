@@ -1,43 +1,70 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.254
-Start with the signed lifecycle file.
+00:00:00.000 --> 00:00:02.182
+The disputed market recorded NO.
 
-00:00:02.254 --> 00:00:07.311
-Create, trade, resolve and claim each have a separate signature and finalized slot.
+00:00:02.182 --> 00:00:08.037
+To reproduce the review, start with the actual
+Coinbase trades and the archived Solana account.
 
-00:00:07.311 --> 00:00:10.235
-The workbench links all four to Solana Explorer.
+00:00:08.037 --> 00:00:12.190
+This offline command checks two archived responses
+from the same venue.
 
-00:00:11.100 --> 00:00:18.792
-The live verifier reads the existing transactions, checks the Bitcoin evidence, and verifies the redemption.
+00:00:12.190 --> 00:00:17.149
+55 trade IDs match, including eight executions at the
+threshold.
 
-00:00:18.792 --> 00:00:25.985
-Nine million five hundred ten thousand nine hundred eighty-nine base units equal 9.510989 test mUSDC.
+00:00:17.149 --> 00:00:20.802
+The last trade before expiry was $72.29.
 
-00:00:26.800 --> 00:00:28.979
-Now replay the saved Coinbase receipt.
+00:00:20.802 --> 00:00:24.199
+The first touch came 2.6 seconds into the minute.
 
-00:00:28.979 --> 00:00:31.101
-The account bytes and checksum match.
+00:00:24.199 --> 00:00:27.535
+The recorded block followed at 10:35:41.
 
-00:00:31.101 --> 00:00:38.899
-Both Coinbase interfaces report a low of seventy-two dollars and twenty-three cents, and a high of seventy-two dollars and thirty cents.
+00:00:27.535 --> 00:00:30.118
+Rehearse the proposed minute-close rule.
 
-00:00:38.899 --> 00:00:40.791
-The minute touches the threshold.
+00:00:30.118 --> 00:00:32.826
+The original resolution time is too early.
 
-00:00:40.791 --> 00:00:42.970
-It cannot identify the governing tick.
+00:00:32.826 --> 00:00:34.392
+The guard returns HOLD.
 
-00:00:43.800 --> 00:00:46.241
-Remove the digest from a disposable copy.
+00:00:34.392 --> 00:00:36.824
+The original market remains ambiguous.
 
-00:00:46.241 --> 00:00:48.325
-The same verifier returns an error.
+00:00:36.824 --> 00:00:39.304
+After the close, compare both sides.
 
-00:00:48.325 --> 00:00:54.101
-For an original receipt, the digest detects edits and a separate source replay checks provenance.
+00:00:39.304 --> 00:00:42.185
+YES disagrees with $72.24.
 
-00:00:54.101 --> 00:00:56.245
-The published evidence stays intact.
+00:00:42.185 --> 00:00:43.416
+NO passes.
+
+00:00:43.416 --> 00:00:46.660
+All three rehearsals produce zero instructions.
+
+00:00:46.660 --> 00:00:49.392
+The original market receipt replays locally.
+
+00:00:49.392 --> 00:00:53.606
+On a disposable copy, change the winner and recompute
+the checksum.
+
+00:00:53.606 --> 00:00:56.863
+The same replay rejects the inconsistent outcome.
+
+00:00:56.863 --> 00:01:01.969
+Separately, the lifecycle verifier checks four
+archived signatures for the Bitcoin market.
+
+00:01:01.969 --> 00:01:05.925
+The final transaction redeems just over nine and a
+half test tokens.
+
+00:01:05.925 --> 00:01:08.955
+One operator controlled this demonstration.

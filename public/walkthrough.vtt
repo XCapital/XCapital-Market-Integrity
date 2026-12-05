@@ -1,57 +1,68 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:01.975
-Start at a Solana market address.
+00:00:00.000 --> 00:00:01.658
+Solana recorded NO.
 
-00:00:01.975 --> 00:00:04.549
-The registry counts every discovered market
+00:00:01.658 --> 00:00:03.641
+Coinbase traded at the threshold.
 
-00:00:04.549 --> 00:00:08.200
-and separately counts the ones with a
-supported outcome rule.
+00:00:03.641 --> 00:00:05.464
+Would you sign this payout?
 
-00:00:08.591 --> 00:00:12.937
-Bitcoin block 840,000 contained 3,050
-transactions.
+00:00:05.464 --> 00:00:08.049
+The market expired at 10:35 UTC.
 
-00:00:12.937 --> 00:00:14.641
-Both indexers agree.
+00:00:08.049 --> 00:00:12.705
+The last trade before expiry was $72.29.
 
-00:00:14.641 --> 00:00:18.731
-That exceeds 3,000 and matches the recorded
-YES.
+00:00:12.705 --> 00:00:16.839
+Then eight trades hit $72.30, all before the
+resolution block.
 
-00:00:19.354 --> 00:00:24.142
-The final transaction records redemption of
-9.510989 test mUSDC.
+00:00:16.839 --> 00:00:20.160
+The original market never specified which trade to
+use.
 
-00:00:24.142 --> 00:00:27.134
-All four stages link to Solana Explorer.
+00:00:20.160 --> 00:00:22.317
+Rehearse a specific policy.
 
-00:00:27.925 --> 00:00:30.279
-Now review a different settlement.
+00:00:22.317 --> 00:00:23.840
+Use the minute close.
 
-00:00:30.279 --> 00:00:32.079
-The authority recorded NO.
+00:00:23.840 --> 00:00:27.659
+At the original resolution time, 19 seconds remain.
 
-00:00:32.079 --> 00:00:35.610
-The high touched the inclusive threshold of
-$72.30.
+00:00:27.659 --> 00:00:29.781
+The guard holds the proposal.
 
-00:00:36.017 --> 00:00:37.529
-Download the operator note.
+00:00:29.781 --> 00:00:32.435
+The minute closes at $72.24.
 
-00:00:37.529 --> 00:00:41.672
-It asks the authority which observation
-second or tick decided the payout.
+00:00:32.435 --> 00:00:34.174
+A proposed YES is held.
 
-00:00:42.185 --> 00:00:44.678
-Export the JSON from the same observation.
+00:00:34.174 --> 00:00:36.536
+A proposed NO is ready in rehearsal.
 
-00:00:44.678 --> 00:00:47.823
-The note and receipt carry the same slot
-and SHA-256.
+00:00:36.536 --> 00:00:38.754
+No instruction is created.
 
-00:00:47.823 --> 00:00:51.265
-Another reviewer can replay the decision
-without a wallet.
+00:00:38.754 --> 00:00:40.710
+Replay the original receipt.
+
+00:00:40.710 --> 00:00:43.481
+Change its winner and calculate a new checksum.
+
+00:00:43.481 --> 00:00:47.745
+The account bytes still record NO, so replay rejects
+the change.
+
+00:00:47.745 --> 00:00:50.997
+A separate Bitcoin market demonstrates a signed
+payout.
+
+00:00:50.997 --> 00:00:53.589
+Four devnet transactions end in this claim.
+
+00:00:53.589 --> 00:00:57.126
+Open the signature, or try a proposal yourself.

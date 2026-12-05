@@ -1,6 +1,4 @@
-# XCapital Market Integrity | Submission copy
-
-The [official event](https://hackathons.solana.com/hackathons/perps-and-prediction-markets) publishes the submission requirements. Field names and character limits below were checked against the public submission interface delivered by the site. The owner supplies private contact, wallet and team information when submitting.
+# XCapital Market Integrity · Hackathon submission
 
 ## Project Name
 
@@ -8,54 +6,37 @@ XCapital Market Integrity
 
 ## Short Description
 
-A trader questions a payout on Solana. XCapital helps operators review existing pm-AMM markets with supported rules, even if someone else created them. Send a note and a JSON receipt a colleague can replay in their browser. No wallet needed.
+Would you sign NO when SOL touched $72.30? Settlement Guard checks a proposed winner against the market rule and evidence before an operator signs. Try a premature proposal, a wrong side and a supported outcome on the same Coinbase minute.
 
 ## Full Description (Markdown)
 
-A Solana market recorded NO. Coinbase shows SOL touched the inclusive $72.30 threshold. What should the operator tell the trader?
+A prediction market asked whether SOL would be at least $72.30 on Coinbase at 10:35 UTC. Solana recorded NO in a block timestamped approximately 10:35:41. That minute, SOL traded at $72.30 and closed at $72.24. If you held the resolution key, when would you sign?
 
-XCapital Market Integrity opens the market from its address and checks the recorded outcome against the rule and evidence. Compare two possible rules on the same completed Coinbase minute: an any-trade rule gives YES at the $72.30 high, and a last-trade rule gives NO at the $72.24 close. Solana recorded NO at 10:35:41 UTC, 19 seconds before the minute ended. These are hypothetical comparisons; the candle does not timestamp its high and cannot establish which tick governed settlement. The operator can send the authority a note asking for that detail and attach a JSON receipt tied to the same finalized slot and digest. [Review the saved Coinbase case](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&mode=captured#inspection)
+**Settlement Guard** gives the operator a decision before signature. Open the wallet-free rehearsal and try a proposed minute-close rule on the archived market evidence. Propose NO at 10:35:41 and the Guard returns **HOLD** with 19 seconds remaining. Propose YES after the minute ends and it returns **HOLD** because the $72.24 close is below the inclusive $72.30 threshold. Propose NO after close and it returns **READY**. Download the decision and replay it. Two Coinbase interfaces agree on 55 trade IDs, including eight at the threshold before the estimated resolution block time. The historical authority's choice of tick remains unknown. The rehearsal is unsigned. [Try the three proposals](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard)
 
-Our own pm-AMM market shows a case the operator can close. The rule asked whether Bitcoin block 840,000 contained more than 3,000 transactions. Two indexers counted 3,050. Solana recorded YES. Four signed devnet transactions connect market creation, a trade, resolution and the redemption of 9.510989 test mUSDC. [Trace the payout](https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle)
+A creator can publish the explicit close rule in the market name. The live devnet check reads the current name and timing from the finalized account. Given a matching authority, an eligible finalized market and agreeing post-close observations, the Guard can prepare an unsigned pm-AMM resolution instruction. The operator controls the signing key. A signed settlement for a new market using this close rule remains a milestone. [Check an operator's market](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard#live)
 
-**Why Solana and pm-AMM.** The protocol links the market, settlement authority, collateral vault and outcome mints. Reading those accounts at one finalized slot establishes which tokens the authority settled. A second reviewer can [replay the exported JSON in their browser](https://xcapital-market-integrity.skyguyeth.chatgpt.site/verify). The saved Coinbase receipt reproduces the ambiguous verdict. Changing the recorded winner and recalculating the checksum fails because the account bytes still record NO. Replay checks consistency with the saved observations.
+**Why Solana?** On PREDICT pm-AMM, the designated authority resolves a particular market and holders redeem its winning tokens. The workbench checks the market account, authority, collateral vault and outcome mints. In our separate Bitcoin demonstration, two indexers counted 3,050 transactions in block 840,000. The market required more than 3,000. Four signed devnet transactions show creation, trade, resolution and the redemption of 9.510989 test mUSDC. One test wallet performed the run against a known historical result. [Follow the signed payout](https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle)
 
-During the hackathon we built the account reader, two rule adapters, wallet-free workbench, receipt verifier, operator exports, rule preflight, observation-rule comparison and signed lifecycle. Earlier XCapital research informed the review method. One operator controlled the demo wallet, seeded 50 test mUSDC and traded 5 test mUSDC gross against a known historical Bitcoin block. External users, attributable volume from other traders and fee revenue have yet to be demonstrated.
+**Who would use it?** A venue's resolution operator reviews a proposal before signing. If a trader later questions the payout, support can send the settlement rule, sources and recorded outcome to another reviewer. A pilot would measure time to a reproducible decision and count proposals that required a clearer rule. External operator adoption and revenue remain unmeasured.
+
+During the hackathon we built the Guard, pm-AMM account reader, Coinbase and Bitcoin adapters, operator workbench, receipt verifier and devnet lifecycle. Earlier XCapital research informed the review method. The December 5 capture contains 7,964 binary market accounts. Four matched a supported outcome rule. [Replay a receipt](https://xcapital-market-integrity.skyguyeth.chatgpt.site/verify) · [Inspect the source](https://github.com/XCapital/XCapital-Market-Integrity)
 
 ## Links
 
 | Official field | Value |
 | --- | --- |
 | GitHub Repository | https://github.com/XCapital/XCapital-Market-Integrity |
-| Demo URL | https://xcapital-market-integrity.skyguyeth.chatgpt.site/ |
+| Demo URL | https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard |
 | Pitch Video URL | https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo |
 | Technical Video URL | https://xcapital-market-integrity.skyguyeth.chatgpt.site/technical |
 
-Both video pages have English narration, selectable captions, transcripts and downloadable MP4s. If a direct media link is preferred, the files are [pitch MP4](https://xcapital-market-integrity.skyguyeth.chatgpt.site/walkthrough.mp4) and [technical MP4](https://xcapital-market-integrity.skyguyeth.chatgpt.site/technical.mp4).
+## Sponsor track
 
-## Bounty Tracks
+**Best use of the pm-AMM by PREDICT · Spark.** The protocol supplies the binary market, authority, vault, mints and payout state that bind an outcome review to one settlement. The judge can inspect four finalized transactions from one demo wallet. The wallet seeded 50 test mUSDC and made one gross purchase of 5 test mUSDC. The swap put 4.90 test mUSDC into the vault. Its 0.10 test mUSDC fee was split equally between the protocol and the creator, who also made the purchase. [Archived trade balances](https://xcapital-market-integrity.skyguyeth.chatgpt.site/evidence/lifecycle.json)
 
-**Best use of the pm-AMM by PREDICT** (Spark). The project also addresses the main prediction-markets competition.
+The build has no documented external traders, external volume or commercial fee revenue. The sponsor assigns its greatest weight to attributable users, trades, volume and fees. [Official sponsor brief](https://hackathons.solana.com/hackathons/perps-and-prediction-markets)
 
-## Contact for judges and Team
+## Team and contact
 
-The project owner enters their private email or Telegram in **How can judges reach you?** (300 characters maximum). Team lead, registered hackathon usernames, invitations, roles and linked wallet belong to the applicant. The official project name is **XCapital Market Integrity**, the team brand is **XCapital**, and the public maintainer profile is https://github.com/XCapital.
-
-## Supplementary material
-
-- Tagline: Don't trust the outcome. Verify it.
-- Current reproducible source and checksum: https://xcapital-market-integrity.skyguyeth.chatgpt.site/source
-- Preserved preceding release and public history: https://github.com/XCapital/XCapital-Market-Integrity/releases/tag/v10.1.2
-- Short Description is 241 of 280 characters. Full Description is 2375 of 5,000 characters, including Markdown links. The counts apply to the text blocks above.
-
-## Business potential and next milestone
-
-The first customer to validate is a market operator handling payout questions. A pilot would use dispute tickets the operator already handles and measure whether a second reviewer can reproduce the decision and what missing rule prevents closure. The project has no documented paid customers or pilot results to report.
-
-## Instructions for a judge
-
-Open the $72.30 review, compare the two hypothetical observation rules, and download the operator note and JSON. Compare their slot and digest. Select the exported JSON in the [browser verifier](https://xcapital-market-integrity.skyguyeth.chatgpt.site/verify), then try the altered copy. For a confirmed payout, follow the Bitcoin claim. [Workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [Review the $72.30 case](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&mode=captured#inspection)
-
-## Limits and disclosures
-
-The app reviews supported rules on Solana devnet. The owned-market demonstration used known historical Bitcoin data and one operator. External RPC availability varies. A receipt can document a disagreement and has no power to reverse a payout. The operator retains authority over settlement.
+The public team name is **XCapital**. The applicant supplies their registered teammates, linked wallet and preferred private contact in the official entry form. [Public maintainer profile](https://github.com/XCapital)

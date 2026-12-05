@@ -20,6 +20,7 @@ const manifest={version,publicCommit:release,archive:'/xcapital-market-integrity
 await writeFile(resolve(dist,'download','release.json'),JSON.stringify(manifest)+'\n');
 const assets={'/registry-client.js':(await browserModule(root,'registry-client.js')).toString('base64')},captures={};
 assets['/receipt-review.js']=(await browserModule(root,'receipt-review.js')).toString('base64');
+assets['/guard-bundle.js']=(await browserModule(root,'guard.js','public')).toString('base64');
 async function scan(dir,base=dir) {
   for(const entry of await readdir(dir,{withFileTypes:true})) {
     const path=resolve(dir,entry.name);

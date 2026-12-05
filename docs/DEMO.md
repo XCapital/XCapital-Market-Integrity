@@ -1,36 +1,37 @@
-# English demonstration scripts
+# Settlement Guard demonstration
 
-## 35-second product introduction
+## Watch the recorded demonstrations
 
-| Time | On screen | Voiceover |
+The 57-second pitch opens with the Coinbase payout question, shows trades at the threshold, then rehearses HOLD and READY. At about 39 seconds it tests an altered receipt. At 48 seconds it opens the separate Bitcoin payout. The 69-second technical recording shows the source replay, both Guard decisions, receipt verification and the signed Bitcoin evidence. Each player includes the English transcript, captions and downloadable video. [Product recording](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [Technical recording](https://xcapital-market-integrity.skyguyeth.chatgpt.site/technical)
+
+## The first 30 seconds of a live walkthrough
+
+| Time | Show | Say |
 | --- | --- | --- |
-| 0–7 s | Open the workbench on the owned Bitcoin market. Frame the recorded and reference outcomes. | “A trader asks why YES paid. I can check the settlement from its Solana address without connecting a wallet.” |
-| 7–16 s | Open **Trace the winning payout**. Show the fourth Explorer link and redemption amount. | “Our pm-AMM market recorded YES. These four signed devnet transactions take it from funding to redemption of 9.510989 test mUSDC.” |
-| 16–27 s | Open **Review the $72.30 decision**. Show the candle high and the recorded NO. | “This other market also settled, but the high touched its inclusive threshold. Which trade did the creator mean? The minute alone cannot tell us.” |
-| 27–35 s | Select **Download review note**, then **Export JSON**. | “I send the authority that precise question. A second reviewer gets the sources, slot and receipt needed to reproduce my finding.” |
+| 0–7 s | The original Coinbase market and estimated resolution block time of 10:35:41 UTC. | “Solana recorded NO. Coinbase traded at the $72.30 threshold that minute. If you held the resolution key, when would you sign?” |
+| 7–15 s | The early proposal in the Guard. | “Try a rule that uses the close. This operator proposed NO with 19 seconds left. HOLD. The price could still change.” |
+| 15–23 s | Select **Wrong side**. | “Now the minute is complete. It closed at $72.24. Proposing YES still gives HOLD.” |
+| 23–30 s | Select **Ready proposal**. | “Propose NO and the Guard returns READY. You can give another operator the exact decision to replay.” |
 
-The published 52-second narrated recording shows the two registry counts, Bitcoin comparison, four transaction links, Coinbase threshold touch and both real file exports. The player includes English captions, a full transcript and downloadable media. [Watch the operator demonstration](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo)
+These are talking points for a live walkthrough. The original third-party market did not specify a minute-close rule. The Guard rehearses a proposed policy on dated observations. A READY rehearsal creates an unsigned decision record and zero transaction instructions. [Start the walkthrough](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard)
 
-## 105-second technical walkthrough
+If a reviewer asks about equality, switch to a different proposed threshold of $72.24. At the $72.24 close, an inclusive comparison supports YES. This fourth case is available interactively. The recordings follow the original $72.30 proposals. [Rehearse equality](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard?scenario=equality)
 
-| Time | On screen | Voiceover |
-| --- | --- | --- |
-| 0–12 s | Open the workbench. Point to the mode, observation time, slot and account address. | “Support has a payout question. I start with its actual market address. This label tells me when the account was observed and whether I am reading a saved receipt.” |
-| 12–30 s | Expand the owned market’s integrity checks. Show the two Bitcoin links. | “One finalized Solana read ties the market to the vault and both outcome mints. The on-chain name binds block 840,000 to a strict threshold of 3,000 transactions. Both indexers counted 3,050.” |
-| 30–47 s | Open the lifecycle and the fourth transaction, then return. | “The same test wallet supplied liquidity and bought YES. After expiry the authority resolved YES. The last transaction burns 9.510989 YES and returns the same amount of test collateral. The historical block was known when this demonstration started.” |
-| 47–71 s | Select **Review the $72.30 decision**. Point to the time, inclusive threshold and both source rows. | “This third-party market recorded NO. The minute ranged from 72 dollars and 23 cents to exactly 72 dollars and 30 cents. Equality qualifies. Both Coinbase interfaces describe one venue, and a minute candle cannot identify the intended tick.” |
-| 71–86 s | Download the note and JSON from this saved report. Show their matching SHA-256. | “I can hand the resolution authority a specific request for the observation second or tick rule. The slot, sources and digest travel with the review. The JSON preserves the underlying evidence.” |
-| 86–105 s | Show the source page and run the offline verification command below. Show **Run live audit** separately. | “Anyone can check the receipt locally, then request fresh readings. A live read has its own timestamp. If providers are unavailable, the saved observation retains its original date and the strict live check reports the outage.” |
+## Show what a second reviewer can check
 
-From a public checkout after `npm ci`, run `npm run verify -- public/evidence/report-8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ.json`. To verify the original four signed transactions against devnet use `npm run verify:lifecycle -- --live`. Both are read-only.
+1. **Replay the operator's decision.** Export the Guard decision JSON, then load it into the Guard's decision-file replay. Match the market, rule, chosen side, time and result. [Ready proposal](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard?scenario=ready)
+2. **Inspect the original market.** Open the saved Coinbase review and read the market's recorded NO. An inclusive high of $72.30 gives YES under a touch rule. The $72.24 close gives NO under a close rule. The supplementary Coinbase tape puts eight $72.30 trades before the estimated resolution block time. The authority's governing tick remains unknown. Export the market receipt and replay it in the browser verifier. [Original review](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&mode=captured#inspection) · [Market receipt verifier](https://xcapital-market-integrity.skyguyeth.chatgpt.site/verify)
+3. **Follow an actual signature.** Open the separate Bitcoin case. Two indexers counted 3,050 transactions against a rule of more than 3,000. Follow the fourth transaction on Solana devnet. It redeemed 9.510989 YES for 9.510989 test mUSDC. One test wallet performed this historical demonstration. [Signed payout](https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle)
 
-[Open the workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [Four signed transactions](https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle) · [Independent source checkout](https://xcapital-market-integrity.skyguyeth.chatgpt.site/source)
+## Reproduce the archived evidence
 
-## Filmed technical verification
+From the repository root, install the locked dependencies with `npm ci`. The first three commands replay the archived material locally. The fourth makes fresh, read-only requests for the Bitcoin lifecycle.
 
-The [technical video](https://xcapital-market-integrity.skyguyeth.chatgpt.site/technical) shows four commands or groups of commands from the public tools. It has English narration, captions and a transcript.
+```sh
+node scripts/verify-trade-tape.mjs
+npm run verify -- public/evidence/report-8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ.json
+npm run verify:lifecycle
+npm run verify:lifecycle -- --live
+```
 
-1. Read the stored slots for create, trade, resolve and claim in `public/evidence/lifecycle.json`.
-2. Run `npm run verify:lifecycle -- --live` to check the original four signatures and their payout against public sources.
-3. Run `npm run verify -- public/evidence/report-8mp*.json` to replay the archived threshold-touch receipt. Compare the recorded NO with the minute range.
-4. Remove only the digest from a disposable copy using `jq 'del(.digest)'` and verify the copy. The verifier exits with status 1. The source receipt remains usable.
+[Product video and captions](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [Technical video and captions](https://xcapital-market-integrity.skyguyeth.chatgpt.site/technical) · [Source and release manifest](https://xcapital-market-integrity.skyguyeth.chatgpt.site/source)

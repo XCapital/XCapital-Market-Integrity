@@ -1,16 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Operator demo · XCapital Market Integrity</title><link rel="icon" href="/icon.ico"><link rel="stylesheet" href="/guide.css"></head>
-<body><header><div><a href="/"><strong>XCapital</strong> Market Integrity</a><a href="/#workbench">Workbench</a></div></header>
-<main><h1>Review a settlement.</h1><p>In 52 seconds, follow a verified Bitcoin payout and a Coinbase settlement that needs clarification. See the operator export a review note and its matching JSON receipt.</p>
-<video class="walkthrough" controls playsinline preload="metadata" aria-label="Settlement review demonstration with English narration" aria-describedby="demo-format">
+<title>Would you sign this payout? · XCapital Market Integrity</title><link rel="icon" href="/icon.ico"><link rel="stylesheet" href="/guide.css"></head>
+<body><header><div><a href="/"><strong>XCapital</strong> Market Integrity</a><a href="/guard">Settlement Guard</a></div></header>
+<main><h1>Would you sign this payout?</h1><p>Follow a disputed SOL/USD settlement from its 55 archived Coinbase trades to the operator’s decision. The 57-second film shows the Guard running on a proposed minute-close rule and the separate Bitcoin devnet payout.</p>
+<video class="walkthrough" controls playsinline preload="metadata" aria-label="Would you sign this payout? English narration" aria-describedby="demo-format">
 <source src="/walkthrough.mp4" type="video/mp4"><track kind="captions" src="/walkthrough.vtt" srclang="en" label="English" default>
-<a href="/walkthrough.mp4">Download the demonstration video</a></video>
+<a href="/walkthrough.mp4">Download the video</a></video>
 <p id="demo-format">English audio and selectable captions. <a href="/walkthrough.mp4" download>Download MP4</a> · <a href="/walkthrough.vtt" download>Download captions</a></p>
-<section class="panel"><h2>English transcript</h2><ol id="transcript"><li>Start at a Solana market address. The registry counts every discovered market, and separately counts the ones with a supported outcome rule.</li>
-<li>Bitcoin block 840,000 contained 3,050 transactions. Both indexers agree. That exceeds 3,000 and matches the recorded YES.</li>
-<li>The final transaction records redemption of 9.510989 test mUSDC. All four stages link to Solana Explorer.</li>
-<li>Now review a different settlement. The authority recorded NO. The high touched the inclusive threshold of $72.30.</li>
-<li>Download the operator note. It asks the authority which observation second or tick decided the payout.</li>
-<li>Export the JSON from the same observation. The note and receipt carry the same slot and SHA-256. Another reviewer can replay the decision without a wallet.</li></ol></section>
-<p><a class="action" href="/#workbench">Open the workbench</a> · <a href="/technical">Watch the technical replay</a> · <a href="/lifecycle">Inspect the four transactions</a> · <a href="https://github.com/XCapital/XCapital-Market-Integrity">Source on GitHub</a></p></main></body></html>
+<p><a href="/guard?scenario=early">Open the early proposal</a> · <a href="/verify">Replay the original receipt</a> · <a href="/lifecycle">Trace the Bitcoin payout</a> · <a href="/technical">Watch the technical replay</a></p>
+<section class="panel"><h2>English transcript</h2><ol id="transcript">
+<li><time>0:00</time> Solana recorded NO. Coinbase traded at the threshold. Would you sign this payout?</li>
+<li><time>0:05</time> The market expired at 10:35 UTC. The last trade before expiry was $72.29.</li>
+<li><time>0:12</time> Then eight trades hit $72.30, all before the resolution block. The original market never specified which trade to use.</li>
+<li><time>0:20</time> Rehearse a specific policy. Use the minute close. At the original resolution time, 19 seconds remain. The guard holds the proposal.</li>
+<li><time>0:29</time> The minute closes at $72.24. A proposed YES is held. A proposed NO is ready in rehearsal. No instruction is created.</li>
+<li><time>0:38</time> Replay the original receipt. Change its winner and calculate a new checksum. The account bytes still record NO, so replay rejects the change.</li>
+<li><time>0:47</time> A separate Bitcoin market demonstrates a signed payout. Four devnet transactions end in this claim. Open the signature, or try a proposal yourself.</li>
+</ol></section>
+
+</main></body></html>

@@ -1,36 +1,56 @@
-<a href="https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle"><img src="docs/media/banner.webp" width="100%" alt="XCapital Market Integrity. Don't trust the outcome. Verify it. A signed Solana devnet redemption paid 9.510989 test mUSDC at slot 529,158,265."></a>
+# XCapital Market Integrity · Settlement Guard
 
-# Settlement reviews for Solana prediction markets
+A Solana prediction market recorded **NO**. Its resolution block has an estimated time of **10:35:41 UTC**. The question asked whether SOL would be at least **$72.30** on Coinbase. During that minute the price touched **$72.30** and closed at **$72.24**. If you held the resolution key, when would you sign?
 
-A trader asks, “Why did NO pay when SOL touched $72.30?” **XCapital Market Integrity** gives a market operator the recorded winner, the rule and the evidence needed to answer. The operator can send a plain-text review and a matching JSON receipt that another reviewer can replay. No wallet required.
+Settlement Guard lets a prediction-market operator check a proposed winner before signing. **HOLD** gives the reason to wait or correct the proposal. **READY** identifies the side supported by a specified rule and the evidence available at the time. The resolution authority controls the signature.
 
-[Review the $72.30 case](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&mode=captured#inspection) · [Watch the 52-second pitch](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [Watch the technical replay](https://xcapital-market-integrity.skyguyeth.chatgpt.site/technical)
+[Try the Guard](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard) · [Watch the 57-second pitch](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [Watch the 69-second technical demonstration](https://xcapital-market-integrity.skyguyeth.chatgpt.site/technical)
 
-| Open a saved case | What the evidence says | Operator decision |
+[![Settlement Guard showing HOLD for a NO proposal at 10:35:41 UTC. The minute is still open, the rule outcome is pending and there is no instruction.](docs/media/settlement-guard.webp)](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard?scenario=early)
+
+## Make the settlement decision
+
+The original SOL market left the observation method unspecified. In this **unsigned historical rehearsal**, a proposed rule uses the **close of the 10:35 UTC minute, inclusive at $72.30**, on December 2, 2026. You can try each decision without a wallet.
+
+| Operator proposal | Decision | Reason |
 | --- | --- | --- |
-| [Coinbase SOL/USD at $72.30](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&mode=captured#inspection) | The market recorded NO. The minute low was **$72.23**, and the high touched the inclusive **$72.30** threshold. | Compare two hypothetical observation rules: minute high **$72.30 ≥ $72.30 → YES**; minute close **$72.24 < $72.30 → NO**. Ask which tick governed settlement. The original verdict remains ambiguous. |
-| [Bitcoin block 840,000](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=XoUEPy1BbPF274K34qiQn4BcEPi4511XDq6NpJF8izg&mode=captured#inspection) | Two indexers counted **3,050 transactions**. The rule required **more than 3,000**. The market recorded YES. | Explain the payout. Follow the signed claim for **9.510989 test mUSDC**. |
+| [NO at 10:35:41](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard?scenario=early) | **HOLD** | The minute still has 19 seconds to run. The closing trade is unknown at this point. |
+| [YES after the minute ends](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard?scenario=wrong-side) | **HOLD** | The completed minute closed at $72.24, below the $72.30 threshold. |
+| [NO after the minute ends](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard?scenario=ready) | **READY · NO** | The closing observation supports the proposed side. Export the decision JSON and replay it. |
 
-The Coinbase comparison uses the same completed minute from both Coinbase interfaces (one venue). Solana recorded NO in a block at 10:35:41 UTC, 19 seconds before the minute ended. The candle does not identify the time of its high. These hypothetical rules do not establish which observation the authority used.
+To check the inclusive boundary, try a separate proposed threshold of $72.24 on the same candle. The $72.24 close equals that threshold, so a proposed YES returns READY. [Try equality](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard?scenario=equality)
 
-Pass the downloaded JSON to a second reviewer. In the [browser verifier](https://xcapital-market-integrity.skyguyeth.chatgpt.site/verify), they can replay the archived account bytes and observations on their own device. The $72.30 example also shows why changing the recorded outcome and calculating a new checksum still fails replay.
+The rehearsal produces decision records and zero transaction instructions. Its proposed rule does not establish how the original operator chose NO. The original settlement transaction, market account bytes and Coinbase observations are available for a separate review. [Inspect the original market](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&mode=captured#inspection) · [Replay a market receipt](https://xcapital-market-integrity.skyguyeth.chatgpt.site/verify)
 
-Both links open dated evidence. The workbench also supports fresh reads. Each exported note and receipt share a finalized slot and SHA-256 digest.
+### What the trade records establish
 
-![Public workbench showing the recorded YES and the two-source Bitcoin proof](docs/media/bitcoin-review.webp)
+The archived Coinbase Exchange and Advanced Trade responses agree on 55 trade IDs in the minute. Eight trades printed at $72.30 between 10:35:02.621261 and 10:35:18.852898 UTC, before the estimated Solana resolution block time. The last trade before that estimate was $72.26. The minute's final trade was $72.24. Both interfaces report one venue. A reviewer can now establish when the threshold was touched. The original authority's choice of tick remains unknown. [Archived responses](https://xcapital-market-integrity.skyguyeth.chatgpt.site/evidence/settlement-guard-tape.json) · [Offline tape verifier](scripts/verify-trade-tape.mjs)
 
 <details>
-<summary>See the ambiguous Coinbase settlement</summary>
+<summary>See the original Coinbase market in the workbench</summary>
 
-![Public workbench showing the recorded NO, the threshold touch and the request for the observation rule](docs/media/threshold-review.webp)
+This saved review from v10.1.2 shows the authority's recorded NO beside the ambiguous reference outcome. The trade tape above adds timestamps to the threshold touches.
 
-These screenshots show the v10.1.2 workbench in **saved evidence** mode. The current workbench adds a comparison of hypothetical observation rules to the ambiguous case; the original receipts and their observation times are unchanged.
+![Saved Coinbase market with recorded NO, an undetermined reference outcome and a request for the governing observation rule.](docs/media/threshold-review.webp)
 
 </details>
 
-## Follow the signed payout
+### Connect an operator's own market
 
-The demo operator funded one market with 50 test mUSDC, bought YES with 5 test mUSDC gross, resolved the market after expiry and redeemed 9.510989 YES for 9.510989 test mUSDC. One test wallet performed the demonstration using a known historical Bitcoin block. These transactions establish protocol execution. Community adoption and fee revenue require separate evidence.
+Version 11.0.0 also includes a read-only devnet integration. A creator can bind a rule in a new market's actual name. For example, `XCI2:CB:SOL-USD:1M:CLOSE:20261202T1035Z:GE:72.30` names the product, time, closing-price method and inclusive threshold. A compatible market must start before its observation minute and stop trading by the close.
+
+Open **Check a live devnet proposal** with the market address, the intended authority's public key and the proposed side. The Guard verifies the finalized account, authority, market timing and agreement between two post-close Coinbase responses. On a qualifying READY it can return an **unsigned** pm-AMM resolution instruction for the operator's signer. An unsupported market or a failed check returns HOLD with no instruction. The account read establishes the current name and timing fields. Historical proof of the name at creation would require its original transaction. Protocol tests exercise both YES and NO instruction layouts with controlled account and venue responses. No new XCI2 market transaction was submitted for this release. The demo wallet had test mUSDC, but no devnet SOL for fees and rent, and free faucet funding was unavailable. Signing stays with the operator. [Operator check](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard#live) · [Integration source](src/settlement-guard.js)
+
+For a venue integration, the CLI takes the operator's expected rule as its fourth argument and compares it with the rule read from the finalized account. Exit status `0` means READY with an unsigned instruction, `2` means HOLD and `1` indicates invalid arguments. [CLI and operating details](docs/OPERATIONS.md)
+
+```sh
+node scripts/guard.mjs rule 2026-12-02T10:35:00Z 72.30
+node --use-env-proxy scripts/guard.mjs check "$MARKET_ADDRESS" "$AUTHORITY_PUBLIC_KEY" "$PROPOSED_SIDE" "$EXPECTED_RULE"
+```
+
+## Follow an actual signed payout
+
+Our earlier Bitcoin demonstration ran a separate pm-AMM market on Solana devnet. The market name bound block **840,000** to a strict threshold of **more than 3,000 transactions**. Two public Bitcoin indexers reported **3,050**. One operator seeded 50 test mUSDC, bought YES with 5 test mUSDC, resolved YES after expiry and redeemed **9.510989 test mUSDC**. The Bitcoin result was known when this test market was created. [Open the transaction timeline](https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle)
 
 | Signed action | Finalized slot | Devnet transaction |
 | --- | ---: | --- |
@@ -39,28 +59,15 @@ The demo operator funded one market with 50 test mUSDC, bought YES with 5 test m
 | Resolve YES | 529,158,256 | [Open 4vsXTjM…gdJwU7](https://explorer.solana.com/tx/4vsXTjMWrjynEmQakTd6kNPbCt4gsnNsu9RYGxj5KKEMEiDohkqARtMXfQyKQxVSCXqzffScuGZKbkCBvXgdJwU7?cluster=devnet) |
 | Claim winnings | 529,158,265 | [Open 4ikAzh9…ceFH68](https://explorer.solana.com/tx/4ikAzh94y7Gm4RNW8VkR65Q7MaJ6Fpsr5qAQAeUhjPRCqMiZAje6C268dvK2qUWvsGE5qWnn6xXadhMPr4ceFH68?cluster=devnet) |
 
-## Who would use it
+## Where an operator would use it
 
-The first prospective user is the operator handling payout questions for a prediction-market venue. Today that reviewer can inspect protocol transactions in an explorer and prices or block data at the source. Market Integrity connects those records to the exact market and produces a handoff the next reviewer can verify. A pilot could use existing settlement tickets to measure time to a reproducible answer and identify rules that repeatedly need clarification. External adoption and revenue have yet to be demonstrated.
+A venue's resolution operator reviews the proposed side before authorizing a payout. The same venue's support team can use a saved note and receipt when a trader asks which price determined the winner. A pilot could measure how many proposals need clarification and whether a second reviewer can reproduce the decision from the exported evidence. External operator adoption and revenue remain unmeasured.
 
-## How verification works
-
-```mermaid
-flowchart LR
-    W["Wallet-free workbench"] --> A["Read-only audit"]
-    S["Solana devnet: pm-AMM market, vault, YES and NO mints"] --> A
-    B["Bitcoin block records"] --> R["Rule comparison"]
-    C["Coinbase spot candles"] --> R
-    A --> R
-    R --> N["Operator note and JSON receipt"]
-    N --> V["Independent offline or live replay"]
-```
-
-The account reader checks the devnet genesis, program owner, account layout, derived addresses, token authorities and resolution fields. The directory counts every discovered binary market separately from those matching a supported rule. Each live review displays the slot and time. A saved receipt keeps its original observation. The strict directory endpoint returns an error when it cannot supply a full read within its two-minute freshness window. [Architecture and operating details](docs/OPERATIONS.md)
+PREDICT's authority selects the winning side. Its Solana program ties that choice to a market, collateral vault and two outcome mints. The workbench checks their identities and reads the recorded winner. The outcome adapters cover specified Coinbase SOL-USD minute questions and Bitcoin block transaction counts. At finalized slot 529,702,985, four of 7,964 discovered binary market accounts matched a supported rule format. [Protocol](https://predict-pm-amm.dev/) · [Architecture and operating details](docs/OPERATIONS.md)
 
 ## Run it locally
 
-Install Node.js 24.5 or later, Git and npm. The release was tested on Node.js 24.22.3. Clone the current public source to reproduce the current site. The immutable v10.1.2 release is also available for reproducing the preceding presentation.
+Install Node.js 24.5 or later, Git and npm.
 
 ```sh
 git clone https://github.com/XCapital/XCapital-Market-Integrity.git
@@ -75,14 +82,13 @@ Open `http://localhost:3000`. Verify the original four signed transactions and r
 
 ```sh
 npm run verify:lifecycle
+node scripts/verify-trade-tape.mjs
 npm run verify -- public/evidence/report-8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ.json
 npm run verify:lifecycle -- --live
 npm run smoke -- https://xcapital-market-integrity.skyguyeth.chatgpt.site
 ```
 
 The current public site exposes a reproducible source ZIP and SHA-256 manifest. Compare `dist/download/xcapital-market-integrity.zip` from the corresponding public source with the site ZIP. The manifest also identifies its synthetic source snapshot. GitHub’s automatically generated archives use GitHub’s own packaging. [Release manifest](https://xcapital-market-integrity.skyguyeth.chatgpt.site/release.json) · [CI runs](https://github.com/XCapital/XCapital-Market-Integrity/actions/workflows/verify.yml)
-
-The preceding [v10.1.2](https://github.com/XCapital/XCapital-Market-Integrity/releases/tag/v10.1.2) and v10.1.1 releases retain their own source ZIPs, Git bundles and checksums. [Reproduce v10.1.1](https://github.com/XCapital/XCapital-Market-Integrity/releases/tag/v10.1.1)
 
 ## Review materials
 
