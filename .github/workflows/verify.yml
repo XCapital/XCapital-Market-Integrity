@@ -2,10 +2,14 @@ name: Verify settlement evidence
 on:
   push:
   pull_request:
+  repository_dispatch:
+    types: [publish-release-assets]
 permissions:
   contents: read
 jobs:
   verify:
+    outputs:
+      source_sha256: ${{ steps.reproducible.outputs.sha256 }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -13,6 +17,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          ref: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.tag || github.sha }}
       - name: Install Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -28,7 +33,58 @@ jobs:
       - name: Verify the original signed payout offline
         run: npm run verify:lifecycle
       - name: Check reproducible source bytes
+        id: reproducible
         run: |
           cp dist/download/xcapital-market-integrity.zip "$RUNNER_TEMP/first.zip"
           npm run build
           cmp "$RUNNER_TEMP/first.zip" dist/download/xcapital-market-integrity.zip
+          echo "sha256=$(sha256sum dist/download/xcapital-market-integrity.zip | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+  publish-assets:
+    if: github.event_name == 'repository_dispatch'
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      RELEASE_TAG: ${{ github.event.client_payload.tag }}
+      EXPECTED_SHA256: ${{ needs.verify.outputs.source_sha256 }}
+      SITE: https://xcapital-market-integrity.skyguyeth.chatgpt.site
+    steps:
+      - name: Match the public demo download to the tagged build
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$EXPECTED_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          version="${RELEASE_TAG#v}"
+          archive="xcapital-market-integrity-$version.zip"
+          curl --fail --silent --show-error --proto '=https' "$SITE/release.json" -o release.json
+          jq -e --arg version "$version" --arg digest "$EXPECTED_SHA256"             '.version == $version and .sha256 == $digest and .archive == "/xcapital-market-integrity.zip"' release.json
+          curl --fail --silent --show-error --proto '=https' "$SITE/xcapital-market-integrity.zip" -o "$archive"
+          echo "$EXPECTED_SHA256  $archive" | sha256sum --check
+      - name: Build a portable copy of the complete public history at the tag
+        run: |
+          set -euo pipefail
+          bundle="xcapital-market-integrity-${RELEASE_TAG#v}.bundle"
+          git init --quiet --bare history
+          git -C history fetch --quiet --no-tags "https://github.com/$GITHUB_REPOSITORY.git" "refs/tags/$RELEASE_TAG:refs/tags/$RELEASE_TAG"
+          git -C history update-ref refs/heads/main "refs/tags/$RELEASE_TAG^{commit}"
+          git -C history bundle create "../$bundle" refs/heads/main "refs/tags/$RELEASE_TAG"
+          git -C history bundle verify "../$bundle"
+          sha256sum xcapital-market-integrity-*.zip "$bundle" release.json > SHA256SUMS
+      - name: Attach the verified files to the existing release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir previously-uploaded
+          gh release view "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' > existing-assets
+          for asset in xcapital-market-integrity-*.zip xcapital-market-integrity-*.bundle release.json SHA256SUMS; do
+            if grep -Fxq "$asset" existing-assets; then
+              gh release download "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" -p "$asset" -D previously-uploaded
+              cmp "$asset" "previously-uploaded/$asset"
+            else
+              gh release upload "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" "$asset"
+            fi
+          done
