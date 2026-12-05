@@ -17,6 +17,48 @@ export function operatorAction(status) {
   return Object.hasOwn(guidance,status) ? guidance[status] : null;
 }
 
+// Counterfactual rule semantics, never a new settlement or change to a receipt.
+export function coinbaseRuleComparison(report) {
+  const {rule,market,verdict,chain,evidence}=report;
+  if(verdict?.status!=='ambiguous' || report.expected!==null ||
+     rule?.kind!=='coinbase-minute-range' || rule.product!=='SOL-USD' ||
+     !market?.resolved || !['YES','NO'].includes(report.actual) || market.side!==report.actual ||
+     chain?.cluster!=='devnet' || chain.commitment!=='finalized' ||
+     !Number.isFinite(rule.threshold) || rule.threshold<=0 ||
+     !Number.isSafeInteger(rule.timestamp) || rule.timestamp<=0 || rule.timestamp%60!==0 ||
+     Date.parse(rule.minuteUTC)!==rule.timestamp*1000 || !Array.isArray(evidence))return null;
+  const end=rule.timestamp+60;
+  if(!(Date.parse(report.evidenceCheckedAt)>=end*1000))return null;
+  const sources=['Coinbase Exchange','Coinbase Advanced Trade'].map(name=>
+    evidence.filter(s=>s.name===name && s.source===name));
+  const keys=['low','high','open','close'];
+  if(!sources.every(matches=>matches.length===1))return null;
+  const candles=sources.map(matches=>matches[0]);
+  if(!candles.every(s=>s.venue==='Coinbase SOL-USD spot' && s.error===null &&
+    s.candle?.timestamp===rule.timestamp &&
+    keys.every(k=>Number.isFinite(s.candle[k]) && s.candle[k]>0) &&
+    s.candle.low<=Math.min(s.candle.open,s.candle.close) &&
+    s.candle.high>=Math.max(s.candle.open,s.candle.close)))return null;
+  const c=candles[0].candle;
+  if(!keys.every(k=>candles[1].candle[k]===c[k]) ||
+    !(c.high>=rule.threshold && c.close<rule.threshold))return null;
+  const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:20});
+  const rows=[
+    {label:'Any trade in the minute',observation:'Minute high',expression:money(c.high)+' ≥ '+money(rule.threshold),outcome:'YES'},
+    {label:'Last trade in the minute',observation:'Minute close',expression:money(c.close)+' < '+money(rule.threshold),outcome:'NO'}
+  ];
+  const tx=evidence.filter(s=>s.source==='Settlement transaction');
+  const t=tx[0]?.blockTime;
+  const utc=n=>new Date(n*1000).toISOString().slice(11,19)+' UTC';
+  const timing=tx.length===1 && /^[1-9A-HJ-NP-Za-km-z]{64,88}$/.test(tx[0].signature??'') &&
+    Number.isSafeInteger(tx[0].slot) && tx[0].slot<=chain.slot &&
+    Number.isSafeInteger(t) && t>=rule.timestamp && t<end
+    ? 'Solana recorded '+report.actual+' in a block at '+utc(t)+', '+(end-t)+' seconds before the minute ended at '+utc(end)+'. The candle does not timestamp its high.'
+    : 'The candle does not timestamp its high; it cannot establish the exact tick at settlement.';
+  return {rows,timing,caution:'Illustrative rules for the completed minute, not a finding about the original rule. Both Coinbase interfaces agree; they cover one venue.',
+    recommendation:'For future markets, specify the observation method before trading and wait until the specified observation is complete.'};
+}
+
 // A plain-text handoff refers back to the exact receipt that was on screen.
 export function reviewNote(report) {
   const clean=value=>String(value).replace(/[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]/gu,' ').trim();
@@ -29,8 +71,15 @@ export function reviewNote(report) {
     'Reference outcome: '+(report.expected ?? 'Undetermined'),
     'Assessment: '+clean(report.verdict.label),clean(report.verdict.detail),
     'Next step: '+(operatorAction(report.verdict.status) ?? 'Inspect the receipt and its evidence.'),
-    '', 'Evidence',
+    '',
   ];
+  const comparison=coinbaseRuleComparison(report);
+  if(comparison) {
+    lines.push('Compare observation rules',comparison.caution);
+    for(const row of comparison.rows)lines.push(row.label+' | '+row.observation+' | '+row.expression+' → '+row.outcome+' (hypothetical)');
+    lines.push(comparison.timing,comparison.recommendation,'');
+  }
+  lines.push('Evidence');
   for(const entry of report.evidence ?? []) {
     if(!entry.url || !URL.canParse(entry.url)) continue;
     const url=new URL(entry.url);

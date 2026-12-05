@@ -1,4 +1,4 @@
-import {operatorAction,reviewNote,bitcoinComparison} from './review-note.js';
+import {operatorAction,reviewNote,bitcoinComparison,coinbaseRuleComparison} from './review-note.js';
 
 const $ = id => document.getElementById(id);
 const registry = $('queue-items');
@@ -236,6 +236,22 @@ function conclusion(report) {
       const cell=el('div','outcome'); cell.append(el('span','',label),el('strong','',value)); outcomes.append(cell);
     }
     block.append(outcomes);
+  }
+  const comparison=coinbaseRuleComparison(report);
+  if(comparison) {
+    const details=el('details','observation-compare');
+    details.open=true;
+    details.append(el('summary','','Compare observation rules'),el('p','compare-caption',comparison.caution));
+    const grid=el('div','compare-grid');
+    for(const row of comparison.rows) {
+      const card=el('div','compare-card');
+      card.append(el('h4','',row.label),el('span','compare-label',row.observation),
+        el('strong','compare-formula',row.expression+' → '+row.outcome),
+        el('span','compare-label','Hypothetical outcome'));
+      grid.append(card);
+    }
+    details.append(grid,el('p','compare-timing',comparison.timing),el('p','compare-caption',comparison.recommendation));
+    block.append(details);
   }
   const guidance=operatorAction(verdict.status);
   if(guidance) {

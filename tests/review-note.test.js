@@ -26,3 +26,36 @@ test('headline Bitcoin proof requires two agreeing, sufficiently confirmed readi
   }
   const tie=structuredClone(owned);tie.rule.threshold=3050;tie.expected='NO';assert.equal(bitcoinComparison(tie).expression,'3,050 ≤ 3,050 → NO');
 });
+
+test('Coinbase comparison displays contradictory hypothetical rules without changing the saved verdict or digest',async()=>{
+  const {coinbaseRuleComparison}=await import('../public/review-note.js');
+  const before=JSON.stringify(report);
+  const c=coinbaseRuleComparison(report);
+  assert.deepEqual(c.rows.map(r=>[r.expression,r.outcome]),[['$72.30 ≥ $72.30','YES'],['$72.24 < $72.30','NO']]);
+  assert.match(c.timing,/10:35:41 UTC, 19 seconds before the minute ended at 10:36:00 UTC/);
+  assert.match(c.caution,/one venue/);
+  const note=reviewNote(report);
+  for(const item of ['Compare observation rules','≥ $72.30 → YES (hypothetical)','< $72.30 → NO (hypothetical)','19 seconds',report.digest,'Outcome ambiguous','Reference outcome: Undetermined'])assert.ok(note.includes(item),item);
+  assert.equal(JSON.stringify(report),before);
+});
+
+test('Coinbase comparison fails closed on incomplete or inconsistent evidence',async()=>{
+  const {coinbaseRuleComparison}=await import('../public/review-note.js');
+  for(const change of [
+    r=>r.rule.product='BTC-USD',r=>r.rule.kind='other',r=>r.rule.threshold=NaN,
+    r=>r.rule.timestamp++,r=>r.rule.minuteUTC='bad',r=>r.expected='YES',
+    r=>r.market.resolved=false,r=>r.market.side='YES',r=>r.verdict.status='match',
+    r=>r.chain.commitment='confirmed',r=>r.evidenceCheckedAt=r.rule.minuteUTC,
+    r=>r.evidence.pop(),r=>r.evidence.push(r.evidence.at(-1)),r=>r.evidence.at(-1).error='429',
+    r=>r.evidence.at(-1).venue='another venue',r=>r.evidence.at(-1).candle.timestamp--,
+    r=>r.evidence.at(-1).candle.high=72.31,r=>r.evidence.at(-1).candle.close=Infinity,
+    r=>r.evidence.slice(-2).forEach(s=>s.candle.low=73),
+    r=>r.evidence.slice(-2).forEach(s=>s.candle.close=72.3),
+  ]) {const copy=structuredClone(report);change(copy);assert.equal(coinbaseRuleComparison(copy),null,change.toString());}
+  const missing=structuredClone(report);
+  missing.evidence=missing.evidence.filter(e=>e.source!=='Settlement transaction');
+  assert.doesNotMatch(coinbaseRuleComparison(missing).timing,/19 seconds|10:35:41/);
+  const late=structuredClone(report);
+  late.evidence.find(e=>e.source==='Settlement transaction').blockTime=report.rule.timestamp+60;
+  assert.doesNotMatch(coinbaseRuleComparison(late).timing,/before the minute/);
+});

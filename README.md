@@ -9,7 +9,9 @@ A trader asks, “Why did NO pay when SOL touched $72.30?” **XCapital Market I
 | Open a saved case | What the evidence says | Operator decision |
 | --- | --- | --- |
 | [Bitcoin block 840,000](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=XoUEPy1BbPF274K34qiQn4BcEPi4511XDq6NpJF8izg&mode=captured#inspection) | Two indexers counted **3,050 transactions**. The rule required **more than 3,000**. The market recorded YES. | Explain the payout. Follow the signed claim for **9.510989 test mUSDC**. |
-| [Coinbase SOL/USD at $72.30](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&mode=captured#inspection) | The market recorded NO. The minute low was **$72.23**, and the high touched the inclusive **$72.30** threshold. | Ask the authority which tick governed settlement. The candle alone leaves that question open. |
+| [Coinbase SOL/USD at $72.30](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&mode=captured#inspection) | The market recorded NO. The minute low was **$72.23**, and the high touched the inclusive **$72.30** threshold. | Compare two hypothetical observation rules: minute high **$72.30 ≥ $72.30 → YES**; minute close **$72.24 < $72.30 → NO**. Ask which tick governed settlement. The original verdict remains ambiguous. |
+
+The Coinbase comparison uses the same completed minute from both Coinbase interfaces (one venue). Solana recorded NO in a block at 10:35:41 UTC, 19 seconds before the minute ended. The candle does not identify the time of its high. These hypothetical rules do not establish which observation the authority used.
 
 Both links open dated evidence. The workbench also supports fresh reads. Each exported note and receipt share a finalized slot and SHA-256 digest.
 
@@ -20,7 +22,7 @@ Both links open dated evidence. The workbench also supports fresh reads. Each ex
 
 ![Public workbench showing the recorded NO, the threshold touch and the request for the observation rule](docs/media/threshold-review.webp)
 
-Both screenshots were taken from the public workbench in **saved evidence** mode. They retain the time of the displayed observation.
+These screenshots show the v10.1.2 workbench in **saved evidence** mode. The current workbench adds a comparison of hypothetical observation rules to the ambiguous case; the original receipts and their observation times are unchanged.
 
 </details>
 
@@ -56,10 +58,10 @@ The account reader checks the devnet genesis, program owner, account layout, der
 
 ## Run it locally
 
-Install Node.js 24.5 or later, Git and npm. The release was tested on Node.js 24.22.3. To reproduce this presentation release, clone its tag.
+Install Node.js 24.5 or later, Git and npm. The release was tested on Node.js 24.22.3. Clone the current public source to reproduce the current site. The immutable v10.1.2 release is also available for reproducing the preceding presentation.
 
 ```sh
-git clone --branch v10.1.2 https://github.com/XCapital/XCapital-Market-Integrity.git
+git clone https://github.com/XCapital/XCapital-Market-Integrity.git
 cd XCapital-Market-Integrity
 npm ci
 npm test
@@ -76,9 +78,9 @@ npm run verify:lifecycle -- --live
 npm run smoke -- https://xcapital-market-integrity.skyguyeth.chatgpt.site
 ```
 
-The public release includes a reproducible ZIP and SHA-256 checksums. Compare `dist/download/xcapital-market-integrity.zip` from the tagged checkout with the published ZIP. GitHub’s automatically generated archives use GitHub’s own packaging. [Release manifest](https://xcapital-market-integrity.skyguyeth.chatgpt.site/release.json) · [CI runs](https://github.com/XCapital/XCapital-Market-Integrity/actions/workflows/verify.yml)
+The current public site exposes a reproducible source ZIP and SHA-256 manifest. Compare `dist/download/xcapital-market-integrity.zip` from the corresponding public source with the site ZIP. The manifest also identifies its synthetic source snapshot. GitHub’s automatically generated archives use GitHub’s own packaging. [Release manifest](https://xcapital-market-integrity.skyguyeth.chatgpt.site/release.json) · [CI runs](https://github.com/XCapital/XCapital-Market-Integrity/actions/workflows/verify.yml)
 
-The preceding v10.1.1 release has its own source ZIP, Git bundle and checksums. [Reproduce v10.1.1](https://github.com/XCapital/XCapital-Market-Integrity/releases/tag/v10.1.1)
+The preceding [v10.1.2](https://github.com/XCapital/XCapital-Market-Integrity/releases/tag/v10.1.2) and v10.1.1 releases retain their own source ZIPs, Git bundles and checksums. [Reproduce v10.1.1](https://github.com/XCapital/XCapital-Market-Integrity/releases/tag/v10.1.1)
 
 ## Review materials
 

@@ -14,13 +14,13 @@ When a trader questions a payout, XCapital helps the market operator verify the 
 
 A Solana market recorded NO. Coinbase shows SOL touched the inclusive $72.30 threshold. What should the operator tell the trader?
 
-XCapital Market Integrity opens the market from its address and checks the recorded outcome against the rule and evidence. In this case the minute ranged from $72.23 to $72.30. The candle alone cannot establish which tick governed settlement. The operator can send the authority a note asking for that detail and attach a JSON receipt tied to the same finalized slot and digest. [Review the saved Coinbase case](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&mode=captured#inspection)
+XCapital Market Integrity opens the market from its address and checks the recorded outcome against the rule and evidence. Compare two possible rules on the same completed Coinbase minute: an any-trade rule gives YES at the $72.30 high, and a last-trade rule gives NO at the $72.24 close. Solana recorded NO at 10:35:41 UTC, 19 seconds before the minute ended. These are hypothetical comparisons; the candle does not timestamp its high and cannot establish which tick governed settlement. The operator can send the authority a note asking for that detail and attach a JSON receipt tied to the same finalized slot and digest. [Review the saved Coinbase case](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&mode=captured#inspection)
 
 Our own pm-AMM market shows a case the operator can close. The rule asked whether Bitcoin block 840,000 contained more than 3,000 transactions. Two indexers counted 3,050. Solana recorded YES. Four signed devnet transactions connect market creation, a trade, resolution and the redemption of 9.510989 test mUSDC. [Trace the payout](https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle)
 
 **Why Solana and pm-AMM.** The protocol links the market, settlement authority, collateral vault and outcome mints. Reading those accounts at one finalized slot establishes which tokens the authority settled. A second reviewer can replay the archived account bytes and evidence offline or request fresh observations without a wallet.
 
-During the hackathon we built the account reader, two rule adapters, wallet-free workbench, receipt verifier, operator exports, rule preflight and signed lifecycle. Earlier XCapital research informed the review method. One operator controlled the demo wallet, seeded 50 test mUSDC and traded 5 test mUSDC gross against a known historical Bitcoin block. External users, attributable volume from other traders and fee revenue have yet to be demonstrated.
+During the hackathon we built the account reader, two rule adapters, wallet-free workbench, receipt verifier, operator exports, rule preflight, observation-rule comparison and signed lifecycle. Earlier XCapital research informed the review method. One operator controlled the demo wallet, seeded 50 test mUSDC and traded 5 test mUSDC gross against a known historical Bitcoin block. External users, attributable volume from other traders and fee revenue have yet to be demonstrated.
 
 ## Links
 
@@ -44,8 +44,9 @@ The project owner enters their private email or Telegram in **How can judges rea
 ## Supplementary material
 
 - Tagline: Don't trust the outcome. Verify it.
-- Reproducible source, checksum and full public history: https://github.com/XCapital/XCapital-Market-Integrity/releases/tag/v10.1.2
-- Short Description is 233 of 280 characters. Full Description is 1868 of 5,000 characters, including Markdown links. The counts apply to the text blocks above.
+- Current reproducible source and checksum: https://xcapital-market-integrity.skyguyeth.chatgpt.site/source
+- Preserved preceding release and public history: https://github.com/XCapital/XCapital-Market-Integrity/releases/tag/v10.1.2
+- Short Description is 233 of 280 characters. Full Description is 2143 of 5,000 characters, including Markdown links. The counts apply to the text blocks above.
 
 ## Business potential and next milestone
 
@@ -53,7 +54,7 @@ The first customer to validate is a market operator handling payout questions. A
 
 ## Instructions for a judge
 
-Open the workbench, read the Bitcoin comparison and follow the winning payout. Open the $72.30 review, check the inclusive threshold against the minute high, and download the operator note and JSON. Compare their slot and digest. Use the repository’s offline verifier to replay the same observation. [Workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [Second case](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&mode=captured#inspection)
+Open the workbench, read the Bitcoin comparison and follow the winning payout. Open the $72.30 review, compare the two hypothetical observation rules, and download the operator note and JSON. Compare their slot and digest. Use the repository’s offline verifier to replay the same observation. [Workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [Second case](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&mode=captured#inspection)
 
 ## Limits and disclosures
 

@@ -5,7 +5,7 @@ Give a Solana prediction-market reviewer a reproducible answer to “Does the ev
 
 ## Product pitch
 
-A trader asks why NO paid when SOL touched $72.30. The operator has a signed settlement and a Coinbase candle. Which trade governed the payout? XCapital Market Integrity checks both records, exposes the missing rule and exports a note the authority can act on. [Inspect this real case](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&mode=captured#inspection)
+A trader asks why NO paid when SOL touched $72.30. The operator has a signed settlement and a Coinbase candle. Which trade governed the payout? XCapital Market Integrity checks both records, compares the hypothetical minute-high YES and minute-close NO rules without changing the ambiguous verdict, and exports a note the authority can act on. [Inspect this real case](https://xcapital-market-integrity.skyguyeth.chatgpt.site/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&mode=captured#inspection)
 
 The Bitcoin case can be closed from the evidence. Two indexers counted 3,050 transactions in block 840,000 against a threshold of 3,000. The market recorded YES. The signed claim paid 9.510989 test mUSDC. [Inspect the payout](https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle)
 
@@ -22,4 +22,4 @@ The workbench displays the total number of discovered accounts alongside the num
 
 ## Judge walkthrough
 
-Open **Review the Bitcoin payout** from the homepage. Follow the winning payout, then use **Review the $72.30 decision** to inspect the threshold touch. Download the review note and JSON from the same observation. The signed payout and the ambiguous price case give the operator two different decisions to make. [Workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [Narrated product video and transcript](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [Source and verification](https://xcapital-market-integrity.skyguyeth.chatgpt.site/source)
+Open **Review the Bitcoin payout** from the homepage. Follow the winning payout, then use **Review the $72.30 decision** to compare the two possible observation rules and inspect the timing. Download the review note and JSON from the same observation. The signed payout and the ambiguous price case give the operator two different decisions to make. [Workbench](https://xcapital-market-integrity.skyguyeth.chatgpt.site/) · [Narrated product video and transcript](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [Source and verification](https://xcapital-market-integrity.skyguyeth.chatgpt.site/source)

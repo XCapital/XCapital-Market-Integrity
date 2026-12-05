@@ -205,7 +205,7 @@ test('the featured settlement links open the saved reports that support the home
     assert.equal(saved.verdict.status,'ambiguous');
     const quote=n=>'$'+n.toFixed(2);
     const exchange=saved.evidence.find(s=>s.name==='Coinbase Exchange');
-    assert.ok(html.includes('Did SOL reach '+quote(saved.rule.threshold)+'?'));
+    assert.ok(html.includes('Was SOL at or above '+quote(saved.rule.threshold)+' at 10:35 UTC?'));
     assert.ok(html.includes('<dt>Recorded side</dt><dd>'+saved.actual+'</dd>'));
     assert.ok(html.includes('<dt>Minute low</dt><dd>'+quote(exchange.candle.low)+'</dd>'));
     assert.ok(html.includes('<dt>Minute high</dt><dd>'+quote(exchange.candle.high)+'</dd>'));
