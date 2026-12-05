@@ -4,11 +4,20 @@ import {auditAccount} from './audit.js';
 // Solana and Exchange allow cross-origin public reads. Advanced Trade is fetched by
 // the same-origin server adapter because its public candle endpoint does not enable CORS.
 export async function workbenchAudit(address,serverRead,{origin,signal,fetchImpl=globalThis.fetch}={}){
-  let fallback,serverError;
+  let fallback,serverError,advancedRetryAt;
   try{
-    fallback=await serverRead();
+    fallback=await serverRead(headers=>{
+      const delay=Number(headers.get('X-Coinbase-Advanced-Retry-After'));
+      const time=Date.now()+delay*1000;
+      if(Number.isSafeInteger(delay) && delay>0 && Number.isFinite(new Date(time).getTime()))advancedRetryAt=time;
+    });
     if(!fallback || fallback.market?.address!==address || !['live','captured'].includes(fallback.mode))throw Error('Unexpected account receipt.');
     if(fallback.mode==='live' && fallback.ruleStatus!=='unavailable')return {report:fallback,transport:'server'};
+    if(advancedRetryAt>Date.now() && fallback.rule?.kind==='coinbase-minute-range'){
+      const saved=fallback.mode==='captured';
+      const relayLimited=fallback.evidence?.some(source=>source.name==='Coinbase Advanced Trade' && /^HTTP 429\b/.test(source.error??''));
+      if(saved || relayLimited)return {report:fallback,transport:saved?'saved':'server',advancedRetryAt};
+    }
   }catch(error){fallback=null;serverError=error;}
   signal?.throwIfAborted();
   try{

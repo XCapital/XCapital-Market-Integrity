@@ -57,12 +57,13 @@ function setAddress(address, mode) {
   else url.searchParams.delete('market');
   history[mode === 'push' ? 'pushState' : 'replaceState']({},'',url);
 }
-async function request(path, signal) {
+async function request(path, signal, onHeaders) {
   const timeout = AbortSignal.timeout(60000);
   const response = await fetch(path,{signal:signal ? AbortSignal.any([signal,timeout]) : timeout, cache:'no-store', headers:{Accept:'application/json'}});
   let result;
   try { result = await response.json(); } catch { throw new Error('The service returned an unreadable response.'); }
   if (!response.ok) throw new Error(typeof result.error === 'string' ? result.error : result.error?.message || 'The audit service returned HTTP ' + response.status + '.');
+  onHeaders?.(response.headers);
   return result;
 }
 function box(title, message, retry) {
@@ -368,7 +369,7 @@ function renderReport(report,warning) {
   const notice=el('div','mode-note audit-mode');
   notice.append(el('span','',label+' · '+(formatDate(report.chain.observedAt)||'time unavailable')+(warning?' · '+warning:'')));
   const params=new URLSearchParams({market:report.market.address,mode:archived?'live':'captured'});
-  if(archived||initial.some(r=>r.market.address===report.market.address)) notice.append(link(archived?'Run live audit':'Open saved audit','/?'+params+'#workbench'));
+  if(archived||initial.some(r=>r.market.address===report.market.address)) notice.append(link(archived?'Run live audit':'Open saved audit','/?'+params+'#inspection'));
   pieces.push(notice);
   pieces.push(headline(report),conclusion(report));
   if(report.rule) pieces.push(ruleCard(report));
@@ -404,19 +405,23 @@ async function choose(address,mode='push',force=false) {
     if (viewMode==='captured' || viewMode==='live') query.set('mode',viewMode);
     const signal=reportController.signal;
     const {workbenchAudit}=await import('./registry-client.js');
-    const remote=()=>request('/api/audit?'+query,signal);
+    const remote=onHeaders=>request('/api/audit?'+query,signal,onHeaders);
     const data=viewMode==='captured'?{report:await remote(),transport:'saved'}:await workbenchAudit(address,remote,{origin:location.origin,signal});
 
     if(id!==state.reportRequest) return;
     const report=data.report || data;
     if(report?.market?.address!==address || !report.chain || !report.verdict) throw new Error('The receipt does not identify the requested market.');
-    renderReport(report,data.transport==='browser-rpc'?'Account read directly from Solana devnet.':report.mode==='captured' && viewMode!=='captured'?'Live sources are temporarily unavailable.':null);
+    let warning=null;
+    if(data.advancedRetryAt)warning='Coinbase Advanced Trade is rate-limiting this site. Retry after '+formatDate(data.advancedRetryAt)+'.';
+    else if(data.transport==='browser-rpc')warning='Account read directly from Solana devnet.';
+    else if(report.mode==='captured' && viewMode!=='captured')warning='Live sources are temporarily unavailable.';
+    renderReport(report,warning);
   } catch(error) {
     if(id!==state.reportRequest || error.name==='AbortError') return;
     panel.setAttribute('aria-busy','false');
     if(saved && viewMode!=='live'){renderReport(saved,'Live service unavailable.');return;}
     const unavailable=box('Live audit unavailable',error.message,() => choose(address,'replace',true));
-    if(saved) unavailable.append(link('Open verified saved audit','/?'+new URLSearchParams({market:address,mode:'captured'})+'#workbench'));
+    if(saved) unavailable.append(link('Open verified saved audit','/?'+new URLSearchParams({market:address,mode:'captured'})+'#inspection'));
     panel.replaceChildren(unavailable,guide());
     mark('Audit unavailable');
   }

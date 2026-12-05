@@ -108,8 +108,15 @@ export function createApi({captures = {}, queue = listRegistry, read = readMarke
     if(url.pathname==='/api/coinbase/advanced') {
       const minute=url.searchParams.get('minute');
       if(!/^\d{9,10}$/.test(minute??'') || Number(minute)%60!==0 || Number(minute)+60>Date.now()/1000) return json({error:'Expected a completed UTC minute.'},400);
-      const source=await readAdvancedMinute(Number(minute),fetchImpl,candleCache(candles,url.origin));
-      if(source.error)return json({error:source.error},503);
+      const candleStore=candleCache(candles,url.origin);
+      const source=await readAdvancedMinute(Number(minute),fetchImpl,candleStore);
+      if(source.error){
+        if(/^HTTP 429\b/.test(source.error)){
+          const wait=candleStore.waitSeconds(source.links.data);
+          return json({error:source.error},429,wait>0?{'Retry-After':String(wait)}:{});
+        }
+        return json({error:source.error},503);
+      }
       const rows=[source.previous,source.candle].map(c=>({start:c.timestamp,low:c.low,high:c.high,open:c.open,close:c.close,volume:c.volume}));
       // A CDN can replace the HTTP Date of this proxy response.
       return Response.json({candles:rows},{headers:{'Cache-Control':'no-store',
@@ -153,8 +160,16 @@ export function createApi({captures = {}, queue = listRegistry, read = readMarke
     const capture=captures[address];
     if(url.searchParams.get('mode')==='captured') return capture ? json(capture) : json({error:'No capture exists for this address.'},404);
     try {
-      const report=await memoize(cache,`a:${address}`,12000,async()=>auditAccount(await readCached(address),{fetchImpl,candles:candleCache(candles,url.origin)}),r=>r.ruleStatus!=='unavailable');
-      if(capture && url.searchParams.get('mode')!=='live' && report.ruleStatus==='unavailable') return json(capture);
+      const candleStore=candleCache(candles,url.origin);
+      const report=await memoize(cache,`a:${address}`,12000,async()=>auditAccount(await readCached(address),{fetchImpl,candles:candleStore}),r=>r.ruleStatus!=='unavailable');
+      // The browser uses this same Advanced Trade relay. Throttle information
+      // is HTTP transport metadata, separate from the reproducible receipt.
+      if(report.ruleStatus==='unavailable'){
+        const source=report.evidence.find(s=>s.name==='Coinbase Advanced Trade' && /^HTTP 429\b/.test(s.error??''));
+        const wait=source?candleStore.waitSeconds(source.url):0;
+        const selected=capture && url.searchParams.get('mode')!=='live'?capture:report;
+        return json(selected,200,wait>0?{'X-Coinbase-Advanced-Retry-After':String(wait)}:{});
+      }
       return json(report);
     } catch (error) {
       if(capture && url.searchParams.get('mode')!=='live') return json(capture);

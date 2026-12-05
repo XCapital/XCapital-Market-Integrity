@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {workbenchAudit} from '../src/workbench-audit.js';
 import {createApi} from '../src/api.js';
 import owned from '../public/evidence/report-XoUEPy1BbPF274K34qiQn4BcEPi4511XDq6NpJF8izg.json' with {type:'json'};
-import {DEVNET_GENESIS,RPC_URL} from '../src/chain.js';
+import threshold from '../public/evidence/report-8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ.json' with {type:'json'};
+import {DEVNET_GENESIS,RPC_URL,verifyRawMarket} from '../src/chain.js';
 import {verifyReceipt} from '../scripts/verify.mjs';
 
 const origin='https://audit.test',address=owned.market.address;
@@ -46,4 +47,53 @@ test('the Advanced Trade relay forwards only the upstream HTTP Date and preserve
     const res=await api(new Request(origin+'/api/coinbase/advanced?minute='+minute));assert.equal(res.status,200);
     assert.equal(res.headers.get('X-Coinbase-Http-Date'),stamp?new Date(stamp).toISOString():null);
   }
+});
+
+test('a shared Advanced Trade cooldown preserves the live and saved receipts and avoids redundant browser RPC',async()=>{
+  const address=threshold.market.address;
+  const account=await verifyRawMarket(threshold.raw);
+  const counts={advanced:0,exchange:0,browser:0};
+  const api=createApi({
+    captures:{[address]:threshold},
+    read:async()=>({...account,verifiedAt:new Date().toISOString()}),
+    fetchImpl:async url=>{
+      counts[new URL(url).hostname==='api.coinbase.com'?'advanced':'exchange']++;
+      return Response.json({message:'Rate limit exceeded'},{status:429,headers:{'Retry-After':'90'}});
+    },
+  });
+  const server=mode=>async onHeaders=>{
+    const response=await api(new Request(origin+'/api/audit?market='+address+mode));
+    assert.equal(response.status,200);
+    onHeaders(response.headers);
+    return response.json();
+  };
+  const browser={origin,fetchImpl:async()=>{counts.browser++;throw Error('Unexpected browser retry');}};
+  const live=await workbenchAudit(address,server('&mode=live'),browser);
+  assert.equal(live.transport,'server');
+  assert.equal(live.report.mode,'live');
+  assert.equal(live.report.verdict.status,'unavailable');
+  assert.ok(live.advancedRetryAt>Date.now());
+  await verifyReceipt(live.report);
+
+  const saved=await workbenchAudit(address,server(''),browser);
+  assert.equal(saved.transport,'saved');
+  assert.deepEqual(saved.report,threshold);
+  const relay=await api(new Request(origin+'/api/coinbase/advanced?minute='+threshold.rule.timestamp));
+  assert.equal(relay.status,429);
+  const remaining=Number(relay.headers.get('Retry-After'));
+  assert.ok(remaining>0 && remaining<=90);
+  assert.deepEqual(counts,{advanced:1,exchange:1,browser:0});
+});
+
+test('a live Exchange-only error keeps the independent browser path available',async()=>{
+  const receipt={...threshold,mode:'live',ruleStatus:'unavailable',
+    evidence:[{name:'Coinbase Exchange',error:'HTTP 429'}]};
+  let browserCalls=0;
+  const result=await workbenchAudit(threshold.market.address,async onHeaders=>{
+    onHeaders(new Headers());
+    return receipt;
+  },{origin,fetchImpl:async()=>{browserCalls++;throw Error('Offline');}});
+  assert.ok(browserCalls>0);
+  assert.equal(result.advancedRetryAt,undefined);
+  assert.equal(result.report,receipt);
 });

@@ -57,6 +57,8 @@ The [release manifest](https://xcapital-market-integrity.skyguyeth.chatgpt.site/
 
 Strict enumeration uses the configured devnet RPC, when supplied, and public providers including the Uniblock devnet gateway. Account reads have a separate provider order. The API honors Retry-After, applies a cooldown to repeatedly throttled providers and permits up to two bounded retries on eligible throttled providers. During an outage it can reuse a previous successful full read inside its original two-minute freshness window. The response retains the original slot and timestamp and marks a deferred refresh. Beyond that limit, a strict request fails with HTTP 503. Set the server-only `SOLANA_DEVNET_RPC_URL` to a project endpoint with finalized `getProgramAccounts` for additional capacity.
 
+The browser and server share a relay for Coinbase Advanced Trade. When this relay is rate-limited, it returns HTTP 429 with the remaining retry delay. The workbench displays the retry time and avoids repeating the same blocked request through the visitor’s browser. A strict live review retains its unavailable verdict. The saved-audit link opens the original dated observation directly. An Exchange-only or RPC outage still permits the independent browser path. The retry timer travels in HTTP headers and does not change receipt verification.
+
 
 ## Public source and security
 
