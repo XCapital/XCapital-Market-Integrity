@@ -1,6 +1,6 @@
 {
   "name": "xcapital-market-integrity",
-  "version": "11.3.0",
+  "version": "11.4.0",
   "private": true,
   "type": "module",
   "description": "Pre-sign settlement checks and replayable evidence for prediction markets on Solana devnet",

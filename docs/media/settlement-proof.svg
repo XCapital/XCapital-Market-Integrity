@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="294" viewBox="0 0 1200 294" role="img" aria-labelledby="title desc">
+  <title id="title">The winning position redeemed 9.510799 test mUSDC</title>
+  <desc id="desc">The signed Coinbase rule required a SOL closing price at or above 61.43 dollars. The minute closed at 61.85 dollars. The operator signed YES on public Solana devnet on December 6, 2026.</desc>
+  <rect width="1200" height="294" rx="8" fill="#102b27"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g fill="#a8e4bf" transform="translate(40 29)">
+      <path d="M0 22h5l4-13H4zM8 22h5l6-20h-5zM16 22h5l4-15h-5zM24 22h5l7-22h-5z"/>
+    </g>
+    <text x="86" y="49" fill="#f5f2e8" font-weight="700" font-size="25">XCapital</text>
+    <text x="1158" y="47" text-anchor="end" fill="#bdd4c5" font-size="15" font-family="monospace">PUBLIC SOLANA DEVNET  /  06 DEC 2026</text>
+    <path d="M40 72H1160" stroke="#416155"/>
+    <text x="39" y="119" fill="#bdd4c5" font-size="19">Winning position redeemed</text>
+    <text x="34" y="217" fill="#f5f2e8" font-size="96" font-weight="700" letter-spacing="-4">9.510799</text>
+    <text x="445" y="216" fill="#a8e4bf" font-size="46" font-family="Georgia, serif" font-style="italic">test mUSDC</text>
+    <path d="M763 103V230" stroke="#416155"/>
+    <text x="802" y="129" fill="#bdd4c5" font-size="18">Signed rule</text>
+    <text x="1159" y="129" text-anchor="end" fill="#f5f2e8" font-size="23" font-weight="700">Close ≥ $61.43</text>
+    <text x="802" y="172" fill="#bdd4c5" font-size="18">Minute close</text>
+    <text x="1159" y="172" text-anchor="end" fill="#f5f2e8" font-size="23" font-weight="700">$61.85</text>
+    <text x="802" y="215" fill="#bdd4c5" font-size="18">Signed outcome</text>
+    <text x="1159" y="215" text-anchor="end" fill="#a8e4bf" font-size="23" font-weight="700">YES</text>
+    <path d="M40 250H1160" stroke="#416155"/>
+    <text x="40" y="276" fill="#bdd4c5" font-size="14" font-family="monospace">STUDIO EDITION v11.4.0  /  PREDICT PM-AMM</text>
+    <text x="1159" y="276" text-anchor="end" fill="#dcb36e" font-size="14" font-family="monospace">FIVE FINALIZED TRANSACTIONS</text>
+  </g>
+</svg>

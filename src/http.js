@@ -1,4 +1,4 @@
-const kinds = {html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',json:'application/json',mp4:'video/mp4',vtt:'text/vtt; charset=utf-8',ico:'image/x-icon',png:'image/png',woff2:'font/woff2',zip:'application/zip',svg:'image/svg+xml',md:'text/markdown; charset=utf-8'};
+const kinds = {html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',json:'application/json',mp4:'video/mp4',vtt:'text/vtt; charset=utf-8',ico:'image/x-icon',png:'image/png',webp:'image/webp',jpg:'image/jpeg',woff2:'font/woff2',zip:'application/zip',svg:'image/svg+xml',md:'text/markdown; charset=utf-8'};
 export function contentType(path) {
   if(path.startsWith('/source.git/')) return /\/HEAD$|\/info\/(refs|packs)$/.test(path) ? 'text/plain' : 'application/octet-stream';
   return kinds[path.split('.').at(-1)] ?? 'application/octet-stream';

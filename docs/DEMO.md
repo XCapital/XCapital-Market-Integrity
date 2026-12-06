@@ -1,8 +1,13 @@
-# Settlement Guard demonstration
+# Settlement Guard films and demonstration guide
 
-## Watch the December 6 recordings
+## Watch the Studio Edition films
 
-The 43-second product pitch opens on the ambiguous $72.30 historical market. It follows the new market’s signed creation, early HOLD, post-close side check, YES resolution and 9.510799 test mUSDC redemption on public devnet. The 55-second technical recording follows the five signed transactions and shows what can be verified offline and through a fresh finalized RPC read. Both clips have English narration, selectable captions and a transcript. [Watch the pitch](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [Watch the technical recording](https://xcapital-market-integrity.skyguyeth.chatgpt.site/technical)
+| Film | What to look for | Playback and captions |
+| --- | --- | --- |
+| **Product pitch · 54 seconds** | The historical trade tape, the separate market’s signed closing rule and a winning position that redeemed 9.510799 test mUSDC. The proof viewer rejects a changed winner and accepts the restored original. | [Watch with transcript](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [MP4](../public/walkthrough.mp4) · [English VTT](../public/walkthrough.vtt) |
+| **Technical walkthrough · 82 seconds** | Five signed devnet transactions through one wallet, the pre-sign checks, the vault debit and wallet credit, offline replay, a negative test and a comparison with finalized RPC records. | [Watch with transcript](https://xcapital-market-integrity.skyguyeth.chatgpt.site/technical) · [MP4](../public/technical.mp4) · [English VTT](../public/technical.vtt) |
+
+The public verifier loads the original packet in the browser. Choose **Try a changed proposal**, inspect `SIDE_MISMATCH`, then choose **Replay the recorded settlement**. These actions run without a wallet or transaction submission. [Open the proof](https://xcapital-market-integrity.skyguyeth.chatgpt.site/proof)
 
 ## The first 30 seconds of a live walkthrough
 

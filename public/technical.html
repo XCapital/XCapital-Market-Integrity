@@ -1,24 +1,31 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verify the public devnet settlement · XCapital Market Integrity</title><link rel="icon" href="/icon.ico"><link rel="stylesheet" href="/guide.css"></head>
-<body><header><div><a href="/"><strong>XCapital</strong> Market Integrity</a><a href="/guard">Settlement Guard</a></div></header>
-<main><h1>Verify the public devnet settlement</h1><p>Replay five signed Solana devnet transactions. Check the original market rule, closing price, proposed winner and the collateral paid to the winning position.</p>
-<video class="walkthrough" controls playsinline preload="metadata" aria-label="Verify the public devnet settlement English narration" aria-describedby="demo-format">
-<source src="/technical.mp4" type="video/mp4"><track kind="captions" src="/technical.vtt" srclang="en" label="English" default>
-<a href="/technical.mp4">Download the video</a></video>
-<p id="demo-format">55 seconds · English audio and captions. <a href="/technical.mp4" download>Download MP4</a> · <a href="/technical.vtt" download>Download captions</a></p>
-<p><a href="/proof?case=public">Replay the public settlement</a> · <a href="https://explorer.solana.com/tx/4vndPRUkYz44TF2LpEg44DpWWFkcFgXwFHmRjtbZDwxciaH2U2tE2gkEoRauLraW1bUpkT7Ycn4Fs6yDWCzwcw4B?cluster=devnet">Open the finalized claim</a> · <a href="/guard?scenario=early">Try the historical rehearsal</a></p>
-<section class="panel"><h2>English transcript</h2><ol id="transcript">
-<li><time>0:00</time> These five public devnet transactions belong to a single market and operator. The authority created it, bought both sides, resolved once and claimed.</li>
-<li><time>0:09</time> Creation at 15:22:53 UTC bound the exact closing-minute rule. The Guard’s captured pre-close check returned HOLD without an instruction.</li>
-<li><time>0:18</time> Both Coinbase interfaces reported the same $61.85 close. The wrong-side check withheld an instruction. The matching YES proposal got READY.</li>
-<li><time>0:28</time> The submitted signature covers that exact instruction. Its recorded payout agrees with the vault decrease and the wallet credit of 9.510799 test mUSDC.</li>
-<li><time>0:39</time> Offline replay checks the supplied signatures and metadata. Add --live to compare the record with fresh finalized transaction reads.</li>
-<li><time>0:48</time> Change the winner in a copy. Verification rejects it. Restore the original to verify it again.</li>
-</ol></section>
-<section class="panel"><h2>Run the evidence check</h2><p>From a checkout with the locked dependencies installed, verify the signatures offline. Use the second command to compare the record with finalized public devnet data.</p>
-<pre><code>npm run verify:public -- public/evidence/xci2-public-lifecycle.json
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102b27">
+  <title>Inside the signed settlement. · XCapital Market Integrity</title>
+  <link rel="icon" href="/icon.ico"><link rel="stylesheet" href="/studio.css">
+</head>
+<body class="studio-film">
+  <a class="film-skip" href="#player">Skip to film</a>
+  <header class="studio-mast">
+    <div class="studio-bar shell"><a class="studio-wordmark" href="/" aria-label="XCapital Market Integrity home"><span class="studio-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>XCapital</a><span class="studio-product">Market Integrity</span>
+      <nav class="studio-nav" aria-label="Main navigation"><a href="/guard">Guard</a><a href="/proof">Proof</a><a href="/demo">Product film</a></nav>
+    </div>
+  </header>
+  <main class="film-main shell">
+    <div class="film-heading"><div><p class="studio-label">Technical film · 1:22</p><h1>Inside the signed <em>settlement.</em></h1></div><p>Check the market rule, the unsigned instruction, the operator’s signature and the amount that reached the winning wallet.</p></div>
+    <video id="player" class="walkthrough" controls playsinline preload="metadata" poster="/technical-poster.jpg" aria-label="Inside the signed settlement. English narration" aria-describedby="demo-format">
+      <source src="/technical.mp4" type="video/mp4"><track kind="captions" src="/technical.vtt" srclang="en" label="English" default>
+      <a href="/technical.mp4">Download the video</a>
+    </video>
+    <div class="film-below"><div class="film-actions"><a class="film-primary" href="/proof?case=public">Replay the signed payout</a><a href="/guard?scenario=early">Try Settlement Guard</a></div>
+      <p class="film-formats" id="demo-format">English audio and captions <span aria-hidden="true">·</span> <a href="/technical.mp4" download>MP4</a> <span aria-hidden="true">·</span> <a href="/technical.vtt" download>WebVTT</a></p></div>
+    <details class="film-transcript"><summary>English transcript</summary><ol id="transcript"><li><time>0:00</time><span>Five signed transactions. One payout.</span></li><li><time>0:02</time><span>Can we prove that the winning account received it?</span></li><li><time>0:05</time><span>The authority created one market, bought both sides,</span></li><li><time>0:09</time><span>resolved it, and claimed.</span></li><li><time>0:11</time><span>The creation transaction fixed the rule before the price window opened.</span></li><li><time>0:16</time><span>Before the minute closes, the Guard returns no instruction.</span></li><li><time>0:19</time><span>It also holds a proposed winner that disagrees with the close.</span></li><li><time>0:23</time><span>Here, the close cleared the threshold.</span></li><li><time>0:26</time><span>Only a yes proposal produced an unsigned resolution</span></li><li><time>0:29</time><span>for the operator to sign.</span></li><li><time>0:31</time><span>Run the verifier on the original packet.</span></li><li><time>0:34</time><span>It checks all five signatures offline.</span></li><li><time>0:37</time><span>The result gives the winning side and the payout in base units.</span></li><li><time>0:41</time><span>Follow the collateral.</span></li><li><time>0:42</time><span>The vault lost exactly what the winning account gained.</span></li><li><time>0:46</time><span>This line of code requires both changes to match the recorded payout.</span></li><li><time>0:51</time><span>Now change the proposed winner in a copy.</span></li><li><time>0:53</time><span>Keep the signed transaction untouched.</span></li><li><time>0:56</time><span>The verifier reports a side mismatch and exits with an error.</span></li><li><time>1:01</time><span>Try the same change in the browser. The proof is rejected.</span></li><li><time>1:04</time><span>Replay the original. The signed payout verifies again.</span></li><li><time>1:09</time><span>Finally, add --live to fetch the finalized</span></li><li><time>1:12</time><span>transactions from Solana devnet.</span></li><li><time>1:15</time><span>All five matched.</span></li><li><time>1:16</time><span>The historical prices still come from</span></li><li><time>1:18</time><span>the captured Coinbase responses.</span></li></ol></details>
+
+    <section class="film-command"><h2>Run the evidence check</h2><p>Replay the captured signatures offline, then compare them with finalized devnet transactions.</p>
+    <pre><code>npm run verify:public -- public/evidence/xci2-public-lifecycle.json
 npm run verify:public -- public/evidence/xci2-public-lifecycle.json --live</code></pre>
-<p>Coinbase Exchange and Advanced Trade are two interfaces to one venue. Historical account snapshots and original price responses are replayed from the capture.</p>
-<a href="/source">Get the release source</a></section>
-</main></body></html>
+    <a href="/source">Get the release source</a></section>
+    <footer><a href="https://explorer.solana.com/tx/4vndPRUkYz44TF2LpEg44DpWWFkcFgXwFHmRjtbZDwxciaH2U2tE2gkEoRauLraW1bUpkT7Ycn4Fs6yDWCzwcw4B?cluster=devnet">Open the finalized claim on Solana Explorer</a></footer>
+  </main>
+</body></html>

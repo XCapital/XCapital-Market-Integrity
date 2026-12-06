@@ -23,18 +23,22 @@ const disallowedContent = [
 ];
 
 const staticAssets = new Set([
-  'app.js', 'review-note.js', 'demo.html', 'technical.html', 'technical.vtt', 'technical.mp4', 'walkthrough.vtt', 'walkthrough.mp4', 'fingerprint.js', 'guide.css', 'icon.ico', 'index.html', 'rulebook.html',
+  'studio.css', 'walkthrough-poster.jpg', 'technical-poster.jpg', 'coinbase-tape.webp', 'app.js', 'review-note.js', 'demo.html', 'technical.html', 'technical.vtt', 'technical.mp4', 'walkthrough.vtt', 'walkthrough.mp4', 'fingerprint.js', 'guide.css', 'icon.ico', 'index.html', 'rulebook.html',
   'guard.html', 'guard.js', 'guard.css', 'proof.html', 'proof.css', 'lifecycle.html', 'lifecycle.css', 'rulebook.js', 'source.html', 'source.js', 'styles.css', 'verify.html',
 ]);
 // Reviewed binary assets are content-pinned before they can enter either release.
 const binaryAssets = new Map([
+  ['public/technical-poster.jpg', 'f26d60295332009fe334cdca33bf5bca0ac2c16646ba2352a34010dc2a55cd78'],
+  ['public/walkthrough-poster.jpg', 'ac30cae820b0e608c9be3476f570d7d3c39c2202c9ac792b3ee276ecd245776a'],
+  ['public/coinbase-tape.webp', '7deafe695d8aeb1479ce956e1744b282f4ee56656860c4caf740eb3752eef955'],
+  ['docs/media/settlement-replay.webp', 'a9b26ae6d678c020a5ce2f4cc7892ee277dc0ebac45415197b5389f0e4bf5b37'],
   ['docs/media/settlement-guard.webp', '8df1c4e360578b347e5940ba956cd33d66b62f74ed444e245e290664af66b345'],
   ['docs/media/banner.webp', '6f499780bcae49680a3595563ec92e5f362f673cdde7ae424be9363d394c39e1'],
   ['docs/media/bitcoin-review.webp', '510f8ea43f903e2f71dab3f55c16480b1da9dfbf05248b6b440eb50814062434'],
   ['docs/media/threshold-review.webp', 'ced6d33843a968c249040fcb55aa2c924b3f86742b9bec1ce9f1c05e093393b8'],
   ['public/icon.ico', '19043596cbc09bacec96708f0b6e86db47b79a36b2e88b3ce0d49e217d117ea8'],
-  ['public/technical.mp4', '71094f1d61356e9ba29cb0dce8de6a8964bfc38564f18516068f6ef75e3b4207'],
-  ['public/walkthrough.mp4', '0e9249ed6869348863c840e61365a88817366f4cd550f77ef37d80867f812ba8'],
+  ['public/technical.mp4', '38843a41a9f91ae74ad6e1187d105e65f81a826f06928d3b570de00b9b36c77f'],
+  ['public/walkthrough.mp4', '1f99b4604ff234c8977189b77e6be2d48e77b44cb8f8359f145305a434d8ef61'],
 ]);
 const evidencePath = /^evidence\/(?:xci2-lifecycle|xci2-public-lifecycle|settlement-position|settlement-guard-tape|lifecycle|pm-amm-devnet-market|settlement-transaction|(?:raw|report)-[A-Za-z0-9][A-Za-z0-9-]{0,80})\.json$/;
 
@@ -121,7 +125,7 @@ export async function* readPublicAssets(projectRoot) {
 }
 
 export async function* readReviewerGuides(projectRoot) {
-  for(const name of ['DEMO.md','SUBMISSION.md','LIFECYCLE.md','COMPETITION.md','AUDIT.md','OPERATIONS.md','APPLICATION.md','LINEAGE.md','THIRD-PARTY.md']) {
+  for(const name of ['DEMO.md','STUDIO-EDITION.md','SUBMISSION.md','LIFECYCLE.md','COMPETITION.md','AUDIT.md','OPERATIONS.md','APPLICATION.md','LINEAGE.md','THIRD-PARTY.md']) {
     for await(const file of approvedFiles(await fs.realpath(projectRoot),'docs/'+name)) {
       yield {route:'/'+file.relative,data:file.bytes};
     }

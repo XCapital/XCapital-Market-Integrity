@@ -1,19 +1,91 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:09.042
-These five public devnet transactions belong to a single market and operator. The authority created it, bought both sides, resolved once and claimed.
+00:00:00.180 --> 00:00:02.726
+Five signed transactions. One payout.
 
-00:00:09.042 --> 00:00:18.750
-Creation at 15:22:53 UTC bound the exact closing-minute rule. The Guard’s captured pre-close check returned HOLD without an instruction.
+00:00:02.867 --> 00:00:05.270
+Can we prove that the winning account
+received it?
 
-00:00:18.750 --> 00:00:28.500
-Both Coinbase interfaces reported the same $61.85 close. The wrong-side check withheld an instruction. The matching YES proposal got READY.
+00:00:05.972 --> 00:00:09.722
+The authority created one market, bought
+both sides,
 
-00:00:28.500 --> 00:00:39.750
-The submitted signature covers that exact instruction. Its recorded payout agrees with the vault decrease and the wallet credit of 9.510799 test mUSDC.
+00:00:09.722 --> 00:00:11.475
+resolved it, and claimed.
 
-00:00:39.750 --> 00:00:48.583
-Offline replay checks the supplied signatures and metadata. Add --live to compare the record with fresh finalized transaction reads.
+00:00:11.615 --> 00:00:15.434
+The creation transaction fixed the rule
+before the price window opened.
 
-00:00:48.583 --> 00:00:54.667
-Change the winner in a copy. Verification rejects it. Restore the original to verify it again.
+00:00:16.055 --> 00:00:19.526
+Before the minute closes, the Guard returns
+no instruction.
+
+00:00:19.666 --> 00:00:23.567
+It also holds a proposed winner that
+disagrees with the close.
+
+00:00:23.707 --> 00:00:26.397
+Here, the close cleared the threshold.
+
+00:00:26.397 --> 00:00:29.427
+Only a yes proposal produced
+an unsigned resolution
+
+00:00:29.427 --> 00:00:31.130
+for the operator to sign.
+
+00:00:31.847 --> 00:00:34.387
+Run the verifier on the original packet.
+
+00:00:34.387 --> 00:00:36.901
+It checks all five signatures offline.
+
+00:00:37.041 --> 00:00:40.721
+The result gives the winning side and the
+payout in base units.
+
+00:00:41.638 --> 00:00:42.848
+Follow the collateral.
+
+00:00:42.848 --> 00:00:45.938
+The vault lost exactly what
+the winning account gained.
+
+00:00:46.078 --> 00:00:50.467
+This line of code requires both changes to
+match the recorded payout.
+
+00:00:51.222 --> 00:00:53.722
+Now change the proposed winner in a copy.
+
+00:00:53.722 --> 00:00:56.380
+Keep the signed transaction untouched.
+
+00:00:56.520 --> 00:01:00.340
+The verifier reports a side mismatch and
+exits with an error.
+
+00:01:01.222 --> 00:01:04.662
+Try the same change in the browser. The
+proof is rejected.
+
+00:01:04.802 --> 00:01:08.626
+Replay the original. The signed payout
+verifies again.
+
+00:01:09.472 --> 00:01:12.932
+Finally, add --live to fetch the finalized
+
+00:01:12.932 --> 00:01:15.161
+transactions from Solana devnet.
+
+00:01:15.301 --> 00:01:16.581
+All five matched.
+
+00:01:16.581 --> 00:01:18.921
+The historical prices still come from
+
+00:01:18.921 --> 00:01:21.144
+the captured Coinbase responses.

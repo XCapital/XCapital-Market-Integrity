@@ -3,47 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111a24">
-  <meta name="description" content="Review a prediction-market outcome before signing. Replay a disputed Solana settlement, inspect the Coinbase evidence and export the decision.">
+  <meta name="theme-color" content="#102b27">
+  <meta name="description" content="Check a proposed prediction-market winner before signing. Replay a public Solana devnet settlement with five signed transactions and a verified test-token payout.">
   <title>XCapital · Market Integrity</title>
   <link rel="icon" href="/icon.ico" sizes="32x32">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/studio.css">
   <script type="module" src="/app.js"></script>
 </head>
-<body>
+<body class="studio-home">
   <a href="#workbench" class="skip">Skip to workbench</a>
-  <header class="mast">
-    <div class="topbar wrap">
-      <a class="wordmark" href="/" aria-label="XCapital Market Integrity home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">XCapital<span class="product-tag">Market Integrity</span></span></a>
-      <nav aria-label="Main navigation"><a href="#workbench" class="nav-active">Workbench</a><a href="/lifecycle">Market lifecycle</a><a href="/rulebook" class="nav-rulebook">Rulebook</a><button type="button" class="nav-method" data-method>Methodology</button></nav>
-      <span class="cluster"><b aria-hidden="true"></b>Solana devnet</span>
+  <header class="studio-mast">
+    <div class="studio-bar shell">
+      <a class="studio-wordmark" href="/" aria-label="XCapital Market Integrity home"><span class="studio-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>XCapital</a>
+      <span class="studio-product">Market Integrity</span>
+      <nav class="studio-nav" aria-label="Main navigation"><a href="#workbench">Workbench</a><a href="/demo">Pitch</a><a href="/technical">Technical film</a></nav>
     </div>
-    <div class="hero wrap">
-      <div class="hero-copy">
-        <p class="eyebrow hero-label">Prediction market settlement</p>
-        <h1>Would you sign this payout<span>?</span></h1>
-        <p class="intro">Solana recorded NO. Coinbase traded at the $72.30 threshold. Decide whether the market operator has enough evidence to sign, then replay the decision without a wallet.</p>
-        <div class="hero-actions">
-          <a class="guard-primary" href="/guard">Try Settlement Guard</a>
-          <a class="proof-link" href="/proof">Replay a signed settlement</a>
-        </div>
+    <div class="studio-hero shell">
+      <div class="studio-story">
+        <p class="studio-label"><span class="scope-dot" aria-hidden="true"></span>Prediction markets on Solana devnet</p>
+        <h1>Would you sign<br>this <em>payout?</em></h1>
+        <p class="studio-deck">SOL touched $72.30 and closed at $72.24. The market settled NO. Settlement Guard helps the operator check the proposed winner before signing.</p>
+        <div class="studio-actions"><a class="studio-button" href="/guard">Try Settlement Guard</a><a class="studio-text" href="/proof">Replay a signed settlement</a></div>
       </div>
-      <article class="case-file" aria-labelledby="case-file-title">
-        <div class="case-file-head"><span>Coinbase · SOL/USD</span><span>Saved review</span></div>
-        <h2 id="case-file-title">Was SOL at or above $72.30 at 10:35 UTC?</h2>
-        <p class="case-time">2 December 2026 · 10:35 UTC</p>
-        <dl class="case-values">
-          <div><dt>Recorded side</dt><dd>NO</dd></div>
-          <div><dt>Minute high</dt><dd>$72.30</dd></div>
-          <div><dt>Minute close</dt><dd>$72.24</dd></div>
-        </dl>
-        <p class="case-question">The high touched the threshold. The minute closed below it. Which price determined the payout?</p>
-        <a class="case-primary" href="/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&amp;mode=captured#inspection">Open the original case</a>
-        <a class="case-evidence" href="/demo">Watch the demo</a>
-      </article>
+      <figure class="market-trace">
+        <div class="trace-heading"><div><p class="studio-label"><a class="trace-source" href="/evidence/settlement-guard-tape.json">Coinbase · 55 trades</a></p><h2>SOL <span>/</span> USD</h2></div><p class="trace-date"><time datetime="2026-12-02T10:35:00Z">02 Dec 2026<br>10:35 UTC</time></p></div>
+        <figcaption class="sr">Was SOL at or above $72.30 at 10:35 UTC? The first threshold touch preceded the estimated resolution time. The minute closed at $72.24. The original observation rule was unspecified.</figcaption>
+        <div class="trace-plot"><span class="price-key">Threshold $72.30</span><img src="/coinbase-tape.webp" alt="The 55 Coinbase trades first reach $72.30 about three seconds into the minute and end at $72.24." width="1536" height="532"></div>
+        <div class="trace-time" aria-hidden="true"><span>0s</span><span>15s</span><span>30s</span><span>45s</span><span>60s</span></div>
+        <p class="trace-note"><span aria-hidden="true"></span>Estimated resolution at 10:35:41 UTC</p>
+        <dl class="trace-facts"><div><dt>Recorded side</dt><dd>NO</dd></div><div><dt>Minute high</dt><dd>$72.30</dd></div><div><dt>Minute close</dt><dd>$72.24</dd></div></dl>
+        <a class="case-primary" href="/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&amp;mode=captured#inspection">Inspect the original market</a>
+      </figure>
     </div>
   </header>
-  <main class="wrap main" id="workbench" tabindex="-1">
+  <main>
+    <section class="settled-case shell" aria-labelledby="signed-case">
+      <div class="settled-title"><p class="studio-label">Signed settlement · 06 Dec 2026</p><h2 id="signed-case">The winning claim.</h2></div>
+      <div class="settled-amount"><strong>9.510799</strong><span>test mUSDC redeemed</span></div>
+      <div class="settled-copy"><p>In a second market, the signed rule required a close of at least $61.43. SOL closed at $61.85. One test wallet signed YES and claimed the payout on Solana devnet.</p><a href="/proof">Verify the signed payout</a></div>
+    </section>
+    <div class="wrap main" id="workbench" tabindex="-1">
     <div class="bench-head"><div class="bench-path"><span class="grid-icon" aria-hidden="true"><b></b><b></b><b></b><b></b></span><strong>Workbench</strong><span class="sep">/</span><span>Market audit</span></div><div class="bench-controls"><span class="sync" id="sync"></span><button type="button" id="refresh" class="btn"><span class="ic ic-refresh" aria-hidden="true">↻</span>Refresh</button></div></div>
     <noscript><p class="notice">Enable JavaScript to read the market queue and audit reports.</p></noscript>
     <div class="workspace">
@@ -61,7 +61,8 @@
         <div class="panel idle"><span class="idle-icon" aria-hidden="true">◎</span><h2>Reading market registry</h2><p>Connecting to the devnet audit service…</p></div>
       </section>
     </div>
-    <footer><span><b>XCapital</b> Market Integrity</span><div class="footer-links"><a class="case-secondary" href="/?market=XoUEPy1BbPF274K34qiQn4BcEPi4511XDq6NpJF8izg&amp;mode=captured#inspection">Bitcoin market receipt</a><a href="/lifecycle">Devnet payout</a><a href="/source">Verify the source</a><a href="https://github.com/XCapital/XCapital-Market-Integrity">GitHub</a><a href="https://predict-pm-amm.dev/hackathon.md" rel="noopener noreferrer" target="_blank">pm-AMM documentation</a></div></footer>
+    <footer><span><b>XCapital</b> Market Integrity</span><div class="footer-links"><a href="/rulebook">Rulebook</a><button type="button" class="method-link" data-method>Methodology</button><a class="case-secondary" href="/?market=XoUEPy1BbPF274K34qiQn4BcEPi4511XDq6NpJF8izg&amp;mode=captured#inspection">Bitcoin market receipt</a><a href="/lifecycle">Devnet payout</a><a href="/source">Verify the source</a><a href="https://github.com/XCapital/XCapital-Market-Integrity">GitHub</a><a href="https://predict-pm-amm.dev/hackathon.md" rel="noopener noreferrer" target="_blank">pm-AMM documentation</a></div></footer>
+    </div>
   </main>
   <!--verified-cases-->
   <div id="announce" class="sr" role="status" aria-live="polite"></div>

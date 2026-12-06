@@ -1,20 +1,27 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Would you sign this payout? · XCapital Market Integrity</title><link rel="icon" href="/icon.ico"><link rel="stylesheet" href="/guide.css"></head>
-<body><header><div><a href="/"><strong>XCapital</strong> Market Integrity</a><a href="/guard">Settlement Guard</a></div></header>
-<main><h1>Would you sign this payout?</h1><p>Follow a Solana prediction-market operator from a rule signed before the closing-price observation to a public devnet payout.</p>
-<video class="walkthrough" controls playsinline preload="metadata" aria-label="Would you sign this payout? English narration" aria-describedby="demo-format">
-<source src="/walkthrough.mp4" type="video/mp4"><track kind="captions" src="/walkthrough.vtt" srclang="en" label="English" default>
-<a href="/walkthrough.mp4">Download the video</a></video>
-<p id="demo-format">43 seconds · English audio and captions. <a href="/walkthrough.mp4" download>Download MP4</a> · <a href="/walkthrough.vtt" download>Download captions</a></p>
-<p><a href="/proof?case=public">Replay the public settlement</a> · <a href="https://explorer.solana.com/tx/4vndPRUkYz44TF2LpEg44DpWWFkcFgXwFHmRjtbZDwxciaH2U2tE2gkEoRauLraW1bUpkT7Ycn4Fs6yDWCzwcw4B?cluster=devnet">Open the finalized claim</a> · <a href="/guard?scenario=early">Try the historical rehearsal</a></p>
-<section class="panel"><h2>English transcript</h2><ol id="transcript">
-<li><time>0:00</time> A Solana market recorded NO after SOL touched its Coinbase price threshold. Would you sign before the minute had closed?</li>
-<li><time>0:07</time> We created a second market on public Solana devnet. Before the price was known, its signed rule set a $61.43 threshold for the close.</li>
-<li><time>0:16</time> The Guard held the early proposal. The minute closed at $61.85. It withheld the wrong side and approved YES.</li>
-<li><time>0:24</time> The operator signed the matching instruction. The winning position redeemed 9.510799 test mUSDC on public devnet.</li>
-<li><time>0:33</time> Open the proof. Check the original decision and its transaction signatures.</li>
-<li><time>0:38</time> Change the proposed side. Replay rejects the altered record.</li>
-</ol></section>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102b27">
+  <title>Would you sign this payout? · XCapital Market Integrity</title>
+  <link rel="icon" href="/icon.ico"><link rel="stylesheet" href="/studio.css">
+</head>
+<body class="studio-film">
+  <a class="film-skip" href="#player">Skip to film</a>
+  <header class="studio-mast">
+    <div class="studio-bar shell"><a class="studio-wordmark" href="/" aria-label="XCapital Market Integrity home"><span class="studio-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>XCapital</a><span class="studio-product">Market Integrity</span>
+      <nav class="studio-nav" aria-label="Main navigation"><a href="/guard">Guard</a><a href="/proof">Proof</a><a href="/technical">Technical film</a></nav>
+    </div>
+  </header>
+  <main class="film-main shell">
+    <div class="film-heading"><div><p class="studio-label">Product film · 0:54</p><h1>Would you sign this <em>payout?</em></h1></div><p>Follow a prediction-market operator from an ambiguous price rule to a signed payout on Solana devnet.</p></div>
+    <video id="player" class="walkthrough" controls playsinline preload="metadata" poster="/walkthrough-poster.jpg" aria-label="Would you sign this payout? English narration" aria-describedby="demo-format">
+      <source src="/walkthrough.mp4" type="video/mp4"><track kind="captions" src="/walkthrough.vtt" srclang="en" label="English" default>
+      <a href="/walkthrough.mp4">Download the video</a>
+    </video>
+    <div class="film-below"><div class="film-actions"><a class="film-primary" href="/proof?case=public">Replay the signed payout</a><a href="/guard?scenario=early">Try Settlement Guard</a></div>
+      <p class="film-formats" id="demo-format">English audio and captions <span aria-hidden="true">·</span> <a href="/walkthrough.mp4" download>MP4</a> <span aria-hidden="true">·</span> <a href="/walkthrough.vtt" download>WebVTT</a></p></div>
+    <details class="film-transcript"><summary>English transcript</summary><ol id="transcript"><li><time>0:00</time><span>A market operator signed NO.</span></li><li><time>0:02</time><span>The rule left a question open.</span></li><li><time>0:05</time><span>SOL touched the threshold, then closed below it.</span></li><li><time>0:08</time><span>One YES position redeemed for zero.</span></li><li><time>0:11</time><span>We tested Settlement Guard on a second devnet market.</span></li><li><time>0:15</time><span>The operator signed the closing-price rule in advance.</span></li><li><time>0:19</time><span>Before the close, the Guard held the proposal.</span></li><li><time>0:22</time><span>There was no instruction to sign.</span></li><li><time>0:25</time><span>Coinbase closed at $61.85.</span></li><li><time>0:29</time><span>The Guard held NO and prepared YES for the operator to sign.</span></li><li><time>0:34</time><span>The operator signed YES.</span></li><li><time>0:36</time><span>The winning position redeemed over nine and a half test tokens.</span></li><li><time>0:41</time><span>Change the proposed winner.</span></li><li><time>0:43</time><span>The proof fails.</span></li><li><time>0:45</time><span>Restore the original, and it verifies.</span></li><li><time>0:49</time><span>Open the public proof.</span></li><li><time>0:50</time><span>You can replay it without a wallet.</span></li></ol></details>
 
-</main></body></html>
+    <footer><a href="https://explorer.solana.com/tx/4vndPRUkYz44TF2LpEg44DpWWFkcFgXwFHmRjtbZDwxciaH2U2tE2gkEoRauLraW1bUpkT7Ycn4Fs6yDWCzwcw4B?cluster=devnet">Open the finalized claim on Solana Explorer</a></footer>
+  </main>
+</body></html>

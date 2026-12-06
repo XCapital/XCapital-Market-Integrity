@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Source and verification · XCapital</title><link rel="stylesheet" href="/guide.css"><script type="module" src="/source.js"></script></head>
-<body><header><div><a href="/"><strong>XCapital</strong> Market Integrity</a><a href="/">Workbench</a></div></header>
+<body><header><div><a href="/"><strong>XCapital</strong> Market Integrity</a><a href="/#workbench">Workbench</a></div></header>
 <main><h1>Source &amp; verification.</h1>
 <p>Inspect the settlement checks, run the tests and reproduce a report with your own connection to Solana devnet.</p>
 <section class="panel"><h2>Get the source</h2>
 <pre id="clone">git clone ./source.git xcapital-market-integrity</pre>
 <a class="action" href="/xcapital-market-integrity.zip" download>Download source ZIP</a>
-<p><a href="https://github.com/XCapital/XCapital-Market-Integrity">GitHub repository and development history</a> · <a href="/release.json">Release manifest</a> · <a href="/docs/THIRD-PARTY.md">Bundled dependency notices</a></p><pre id="release-details" hidden></pre>
+<p><a href="https://github.com/XCapital/XCapital-Market-Integrity/tree/v11.4.0">Studio Edition v11.4.0 on GitHub</a> · <a href="https://github.com/XCapital/XCapital-Market-Integrity/tree/7b9f6c49b1606f5da006b87745ff88e972559573">Original v11.3.0 evidence source</a> · <a href="/release.json">Studio Edition release manifest</a> · <a href="/docs/STUDIO-EDITION.md">Edition notes</a> · <a href="/docs/THIRD-PARTY.md">Dependency and media credits</a></p><pre id="release-details" hidden></pre>
 </section>
 <section class="panel"><h2>Judge’s guide</h2>
-<p>Try a proposed outcome in Settlement Guard. The rehearsal replays a captured Coinbase minute. The separate Bitcoin lifecycle shows a signed pm-AMM redemption.</p>
-<ul><li><a href="/proof">Verify a signed XCI2 settlement</a></li><li><a href="/guard">Check an outcome before signing</a></li><li><a href="/demo">Watch the narrated operator demo with captions and transcript</a></li><li><a href="/lifecycle">XCapital’s market, from creation to payout</a></li><li><a href="/docs/DEMO.md">Short and technical video scripts</a></li><li><a href="/docs/APPLICATION.md">Competition submission copy</a></li><li><a href="/docs/COMPETITION.md">Judging criteria and product assessment</a></li><li><a href="/docs/OPERATIONS.md">Operator CLI, rule names and decision codes</a></li><li><a href="/docs/AUDIT.md">Technical audit and verification commands</a></li></ul>
+<p>Try a proposed outcome in Settlement Guard. The rehearsal replays a captured Coinbase minute. The signed Coinbase example follows five public devnet transactions through redemption.</p>
+<ul><li><a href="/proof">Verify a signed XCI2 settlement</a></li><li><a href="/guard">Check an outcome before signing</a></li><li><a href="/demo">Watch the narrated operator demo with captions and transcript</a></li><li><a href="/technical">Watch the technical film</a></li><li><a href="/lifecycle">XCapital’s market, from creation to payout</a></li><li><a href="/docs/DEMO.md">Short and technical video scripts</a></li><li><a href="/docs/APPLICATION.md">Competition submission copy</a></li><li><a href="/docs/COMPETITION.md">Judging criteria and product assessment</a></li><li><a href="/docs/OPERATIONS.md">Operator CLI, rule names and decision codes</a></li><li><a href="/docs/AUDIT.md">Technical audit and verification commands</a></li></ul>
 </section>
 <section class="panel"><h2>Verify a downloaded report</h2>
 <p><a class="action" href="/verify">Verify a receipt in your browser</a></p>
@@ -21,4 +21,4 @@ npm test
 npm run verify -- /path/to/report.json
 npm run verify -- /path/to/report.json --live</pre>
 <p>The checksum detects changes to the exported fields. Use the live replay and the linked chain accounts to establish where the observations came from.</p></section>
-<footer><a href="/">Open the market workbench</a></footer></main></body></html>
+<footer><a href="/#workbench">Open the market workbench</a></footer></main></body></html>

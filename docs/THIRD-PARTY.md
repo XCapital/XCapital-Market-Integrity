@@ -27,6 +27,12 @@ THE SOFTWARE.
 
 The root MIT license applies to XCapital's original software and documentation. Dependencies retain their own licenses. The public Solana and Bitcoin records and Coinbase observations are included as evidence with links to their providers. XCapital grants no rights it does not hold in third-party material, service names or marks. Original interface screenshots and the demo illustrate the released workbench. The pm-AMM program is an external protocol. Its source and notices are maintained upstream. [pm-AMM](https://github.com/sparkfun-labs/pm-amm)
 
+## Studio Edition media
+
+XCapital produced the scripts, motion graphics, captions, screen recordings and sound cues for the two Studio Edition films. The on-screen verifier and terminal demonstrate the project's own software. The historical chart uses the archived December 2 Coinbase prints. The December 6 prices, transaction references and balances come from the public devnet proof packet. Provider names identify the sources of those records. [Trade tape](../public/evidence/settlement-guard-tape.json) · [Signed settlement packet](../public/evidence/xci2-public-lifecycle.json)
+
+English narration was synthesized locally with Bryce Beattie's Piper **LJSpeech High** voice. Its training data was the LJ Speech Dataset, with recordings by Linda Johnson and alignment and annotation by Keith Ito. The dataset publisher identifies the recordings and annotations as public domain in the United States. The release includes the rendered narration in the films. [Voice model card](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/high/MODEL_CARD) · [Voice training notes](https://brycebeattie.com/files/tts/) · [Dataset and credits](https://keithito.com/LJ-Speech-Dataset/)
+
 ## Browser proof verifier
 
 The offline proof verifier uses the following modules from the locked npm packages. The list comes from the production browser build. Solana SDK sources were bundled from the published TypeScript for transaction and public-key handling. The Node CLI uses the published Node entry point.

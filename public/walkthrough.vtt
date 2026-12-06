@@ -1,19 +1,58 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:07.125
-A Solana market recorded NO after SOL touched its Coinbase price threshold. Would you sign before the minute had closed?
+00:00:00.280 --> 00:00:02.265
+A market operator signed NO.
 
-00:00:07.125 --> 00:00:16.500
-We created a second market on public Solana devnet. Before the price was known, its signed rule set a $61.43 threshold for the close.
+00:00:02.485 --> 00:00:04.378
+The rule left a question open.
 
-00:00:16.500 --> 00:00:24.083
-The Guard held the early proposal. The minute closed at $61.85. It withheld the wrong side and approved YES.
+00:00:05.113 --> 00:00:08.422
+SOL touched the threshold, then closed
+below it.
 
-00:00:24.083 --> 00:00:33.250
-The operator signed the matching instruction. The winning position redeemed 9.510799 test mUSDC on public devnet.
+00:00:08.642 --> 00:00:10.848
+One YES position redeemed for zero.
 
-00:00:33.250 --> 00:00:38.250
-Open the proof. Check the original decision and its transaction signatures.
+00:00:11.572 --> 00:00:15.229
+We tested Settlement Guard on a second
+devnet market.
 
-00:00:38.250 --> 00:00:42.583
-Change the proposed side. Replay rejects the altered record.
+00:00:15.449 --> 00:00:18.851
+The operator signed the closing-price
+rule in advance.
+
+00:00:19.572 --> 00:00:22.335
+Before the close, the Guard held the
+proposal.
+
+00:00:22.555 --> 00:00:24.482
+There was no instruction to sign.
+
+00:00:25.197 --> 00:00:29.051
+Coinbase closed at $61.85.
+
+00:00:29.271 --> 00:00:33.567
+The Guard held NO and prepared YES for
+the operator to sign.
+
+00:00:34.280 --> 00:00:36.114
+The operator signed YES.
+
+00:00:36.334 --> 00:00:40.375
+The winning position redeemed over nine
+and a half test tokens.
+
+00:00:41.133 --> 00:00:42.608
+Change the proposed winner.
+
+00:00:43.233 --> 00:00:44.429
+The proof fails.
+
+00:00:45.383 --> 00:00:48.147
+Restore the original, and it verifies.
+
+00:00:49.322 --> 00:00:50.587
+Open the public proof.
+
+00:00:50.807 --> 00:00:52.665
+You can replay it without a wallet.
