@@ -21,27 +21,31 @@
     </div>
     <div class="proof-hero wrap">
       <div><p class="kicker">Independent verification</p><h1>Replay a settlement<span>.</span></h1>
-      <p>Follow the price rule from the market account to the instruction the authority signed. Check the original evidence or test a changed proposal.</p></div>
+      <p>Did the authority sign the winner its price rule supports? Replay the signed instruction, then change the proposed winner and check it again.</p></div>
     </div>
   </header>
   <main class="wrap proof-main" id="check">
     <noscript><p class="notice">Enable JavaScript to replay the evidence here, or run the <a href="/docs/OPERATIONS.md">local verification command</a>.</p></noscript>
     <section class="proof-grid" aria-label="Verify a proof packet">
-      <div class="panel proof-picker">
-        <h2>Choose a proof</h2>
-        <p>Start with the recorded market, or open a decision exported by Settlement Guard.</p>
-        <button class="action" id="example" type="button">Replay the recorded settlement</button>
-        <button class="action secondary" id="altered" type="button">Try a changed proposal</button>
-        <a class="proof-download" href="/evidence/xci2-lifecycle.json" download>Download the original JSON</a>
-        <div class="proof-upload"><label for="proof-file">Open your own proof</label>
-        <input id="proof-file" type="file" accept=".json,application/json"><small>Up to 4 MiB. Files are checked on this device.</small></div>
-      </div>
       <article class="panel proof-result" id="proof-result" data-state="working" aria-labelledby="outcome-title">
         <p class="kicker" id="proof-scope">Verification result</p>
         <h2 id="outcome-title" role="status" aria-live="polite">Checking the example…</h2>
         <p id="proof-summary"></p>
+        <a id="rehearsal-replay" href="/guard#replay" hidden>Open rehearsal replay</a>
         <dl id="proof-facts" class="proof-facts"></dl>
       </article>
+      <div class="panel proof-picker">
+        <h2>Test the recorded settlement</h2>
+        <p>The original packet loads automatically. Try changing the proposed winner while keeping the signed transaction.</p>
+        <button class="action" id="altered" type="button">Try a changed proposal</button>
+        <button class="action secondary" id="example" type="button">Replay the recorded settlement</button>
+        <a class="proof-download" href="/evidence/xci2-lifecycle.json" download>Download the original JSON</a>
+        <details class="proof-upload"><summary>Check a saved file</summary>
+          <label for="proof-file">Settlement proof or live Guard export</label>
+          <input id="proof-file" type="file" accept=".json,application/json" aria-describedby="upload-help">
+          <small id="upload-help">Up to 4 MiB. Files stay on this device. <a href="/guard#replay">Replay rehearsal JSON in the Guard.</a></small>
+        </details>
+      </div>
     </section>
     <section class="panel proof-record" id="proof-details" hidden>
       <h2>Evidence trail</h2><ol id="proof-trail"></ol>

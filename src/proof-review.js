@@ -95,10 +95,19 @@ async function check(load) {
   element('proof-scope').textContent = 'Verification result';
   element('outcome-title').textContent = 'Verifying evidence…';
   element('proof-summary').textContent = '';
+  element('rehearsal-replay').hidden = true;
   element('proof-facts').replaceChildren();
   element('proof-details').hidden = true;
   try {
     const uploaded = await load();
+    if (run !== activeCheck) return;
+    if (uploaded?.schema === 'xcapital.settlement-guard-rehearsal/1') {
+      element('proof-result').dataset.state = 'rehearsal';
+      element('outcome-title').textContent = 'Rehearsal file selected';
+      element('proof-summary').textContent = 'Open the Guard’s rehearsal replay and choose this file to reproduce the archived proposal.';
+      element('rehearsal-replay').hidden = false;
+      return;
+    }
     const result = await verifyGuardProof(uploaded);
     if (run !== activeCheck) return;
     showVerified(result, uploaded.proof ?? uploaded);

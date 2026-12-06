@@ -44,7 +44,11 @@
           <p id="decision-reason">Reading the saved Coinbase observations.</p>
         </div>
         <dl class="facts"><div><dt>Proposed side</dt><dd id="fact-side">—</dd></div><div><dt>Rule outcome</dt><dd id="fact-outcome">—</dd></div><div><dt>Instruction</dt><dd id="fact-instruction">—</dd></div></dl>
-        <div class="result-actions"><button type="button" class="action" id="export-report" disabled>Export decision JSON</button><a href="#replay">Replay a decision file</a></div>
+        <div class="result-actions">
+          <a class="action" href="/proof">Verify a signed settlement from another market</a>
+          <button type="button" class="action secondary" id="export-report" disabled>Export rehearsal JSON</button>
+          <a href="#replay">Replay rehearsal JSON</a>
+        </div>
       </article>
     </section>
     <section class="context" aria-labelledby="evidence-heading">
@@ -63,18 +67,20 @@
         <div><h3>Which price counts?</h3><p>The rehearsal uses the completed one-minute candle. A close at or above the threshold gives YES. A lower close gives NO.</p>
           <dl class="quotes"><div><dt>Minute high</dt><dd id="archived-high">—</dd></div><div><dt>Minute close</dt><dd id="archived-close">—</dd></div><div><dt>Rehearsal threshold</dt><dd id="fact-threshold">$72.30</dd></div></dl>
           <p class="fine rule-name">Rehearsed market name <code id="bound-name"></code></p><p class="fine">Historical candles from Coinbase Exchange and Advanced Trade reflect one trading venue.</p></div>
-        <div><h3>What the original market said</h3><blockquote>“Will SOL be &gt;= $72.30 on Coinbase at 10:35 UTC, 2 Dec 2026?”</blockquote>
-          <p>Its wording leaves the price observation unspecified. The close rule is a hypothetical replacement. The original review remains ambiguous.</p>
+        <div id="original-position"><h3>Why did this position pay zero?</h3><blockquote>“Will SOL be &gt;= $72.30 on Coinbase at 10:35 UTC, 2 Dec 2026?”</blockquote>
+          <p>Two trades left this position with 4.627804 YES tokens and no NO tokens. The market recorded NO. Redemption burned those YES tokens and transferred 0 test mUSDC.</p>
+          <p>The original question left the price observation unspecified. The minute-close rule above is a rehearsal.</p>
+          <div class="links"><a href="https://explorer.solana.com/tx/4Yn6EFWf96AJtxeaS2d7PwAS6GGHLTeCbLePJ2XubVjnnAmbvxrPmfg848tGVTa31B163DR8TDFSNJWQwQzhTmbo?cluster=devnet">View the redemption on Solana Explorer</a><a href="/evidence/settlement-position.json">Download the position history</a></div>
           <div class="links"><a href="/?market=8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ&amp;mode=captured#inspection">Open original market review</a><a href="/evidence/report-8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ.json">Archived receipt</a></div></div>
       </div>
 
     </section>
     <div class="tools">
-      <details class="tool" id="replay"><summary>Replay a decision file</summary><div class="tool-body">
-        <p>Choose an exported rehearsal decision. Your browser checks the inputs against the supplied archive and runs the guard again.</p>
-        <label for="replay-file">Decision JSON</label><input id="replay-file" type="file" accept=".json,application/json">
+      <details class="tool" id="replay"><summary>Replay rehearsal JSON</summary><div class="tool-body">
+        <p>Choose the file saved by <strong>Export rehearsal JSON</strong>. Your browser checks the archived inputs and runs the Guard again.</p>
+        <label for="replay-file">Rehearsal JSON</label><input id="replay-file" type="file" accept=".json,application/json">
         <p id="replay-status" class="feedback" role="status" aria-live="polite"></p>
-        <a href="/verify">Verify the original market receipt</a>
+        <a href="/proof">Open a settlement proof</a> · <a href="/verify">Verify the original market receipt</a>
       </div></details>
       <details class="tool" id="prepare"><summary>Prepare a market rule</summary><div class="tool-body">
         <p>Choose a future UTC observation minute and inclusive threshold before listing a SOL/USD market. The initial suggestion uses your device’s UTC clock. Paste the generated name into your pm-AMM market creator.</p>
@@ -101,6 +107,6 @@
       </div></details>
     </div>
   </main>
-  <footer class="wrap"><strong>XCapital Market Integrity</strong><div><a href="/">Market workbench</a><a href="/lifecycle">Signed payout</a><a href="/proof">Replay a signed settlement</a><a href="/source">Source code</a></div></footer>
+  <footer class="wrap"><strong>XCapital Market Integrity</strong><div><a href="/">Market workbench</a><a href="/lifecycle">Bitcoin devnet payout</a><a href="/proof">Replay a signed settlement</a><a href="/source">Source code</a></div></footer>
 </body>
 </html>

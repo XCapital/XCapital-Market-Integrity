@@ -3,16 +3,19 @@
 .proof-hero h1 span {color:var(--mint)}
 .proof-hero p:last-child {color:#dae6df;max-width:59ch;margin:0;font-size:1.04rem}
 .proof-main {padding-block:2rem}
-.proof-grid {display:grid;grid-template-columns:minmax(16rem,.9fr) minmax(0,1.5fr);gap:1rem}
+.proof-grid {display:grid;grid-template-columns:minmax(16rem,.9fr) minmax(0,1.5fr);grid-template-areas:"picker result";gap:1rem}
+.proof-picker {grid-area:picker}
 .proof-picker,.proof-result,.proof-record {padding:clamp(1.1rem,2.4vw,2rem);min-width:0}
 .proof-picker h2,.proof-record h2 {margin-top:0}
 .proof-picker>p {color:var(--muted)}
 .proof-picker>.action {width:100%;margin:.22rem 0}
 .proof-download {display:inline-flex;min-height:44px;align-items:center;font-weight:650}
-.proof-upload {border-top:1px solid var(--line);margin-top:.7rem;padding-top:1.1rem;display:grid;gap:.45rem}
+.proof-upload {border-top:1px solid var(--line);margin-top:.7rem}
+.proof-upload summary {padding-block:.65rem;min-height:44px;font-weight:650;cursor:pointer}
+.proof-upload label,.proof-upload small {display:block;margin-block:.45rem}
 .proof-upload input {max-width:100%;width:100%;font-size:.875rem}
 .proof-upload small {color:var(--muted)}
-.proof-result {border-top:4px solid #799a89;display:flex;flex-direction:column;justify-content:center}
+.proof-result {grid-area:result;border-top:4px solid #799a89;display:flex;flex-direction:column;justify-content:center}
 .proof-result[data-state="verified"] {border-top-color:#147751}
 .proof-result[data-state="rejected"] {border-top-color:#9c4a26}
 .proof-result h2 {font-size:clamp(2.15rem,4.6vw,4rem);letter-spacing:-.055em;line-height:1.06;margin:.4rem 0}
@@ -30,4 +33,4 @@
 .proof-record summary {font-weight:650;cursor:pointer}
 .proof-ids {display:grid;gap:.8rem;max-width:70ch}
 .proof-ids dd {font:500 .84rem/1.55 var(--mono)}
-@media(max-width:680px){.proof-grid{grid-template-columns:1fr}.proof-main{padding-block:1rem}.proof-hero{padding-block:1.75rem}.proof-result{grid-row:2}.proof-record ol{grid-template-columns:1fr}}
+@media(max-width:680px){.proof-grid{grid-template-columns:1fr;grid-template-areas:"result" "picker"}.proof-main{padding-block:1rem}.proof-hero{padding-block:1.75rem}.proof-record ol{grid-template-columns:1fr}}

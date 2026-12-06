@@ -6,6 +6,8 @@ The **45-second pitch** opens on the ambiguous $72.30 market. At 5 seconds it sh
 
 The **58-second technical demonstration** opens with the offline verifier. At 8 seconds it matches the signed creation to the GitHub commitment. At 21 seconds it compares the two Coinbase closes and the decisions. At 32 seconds it checks the signed instruction. At 40 seconds it re-executes all six original transactions and compares the token balances. At 50 seconds it changes NO to YES and shows the rejection. [Watch the technical recording with captions and transcript](https://xcapital-market-integrity.skyguyeth.chatgpt.site/technical)
 
+The December 5 recordings show the LiteSVM settlement and the separate Bitcoin case. The live Guard now also shows a historical position on the $72.30 market. Five finalized public devnet transactions trace the market’s creation, a buy, a partial sale, the NO resolution and the burn of 4.627804 remaining YES for zero test mUSDC. [Open the position](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard#original-position)
+
 ## The first 30 seconds of a live walkthrough
 
 | Time | Show | Say |
@@ -21,7 +23,7 @@ If a reviewer asks about equality, switch to a different proposed threshold of $
 
 ## Show the prospective settlement
 
-Open the proof of the separate December 5 Coinbase market. GitHub recorded its address, creation signature and $56.69 rule at 22:50:34 UTC. The named 22:53 UTC minute closed at $56.47. Show HOLD while the observation was open, then the signed READY · NO instruction and the redemption of 10.086819 locally issued test tokens. The six signed transactions executed in LiteSVM. Select **Try a changed proposal**, then restore the recorded settlement. [Signed proof](https://xcapital-market-integrity.skyguyeth.chatgpt.site/proof) · [Published rule](https://github.com/XCapital/XCapital-Market-Integrity/blob/ae698410a0e60e78ab92527495f9574512096469/docs/evidence/XCI2-PRECOMMIT-20261205-2253Z.json) · [GitHub workflow time](https://github.com/XCapital/XCapital-Market-Integrity/actions/runs/47579134954)
+Open the proof of the separate December 5 Coinbase market. GitHub recorded its address, creation signature and $56.69 rule at 22:50:34 UTC. The named 22:53 UTC minute closed at $56.47. Show HOLD while the observation was open, then the signed READY · NO instruction and the redemption of 10.086819 locally issued test tokens. The six signed transactions executed in LiteSVM. Select **Try a changed proposal**, then restore the recorded settlement. [Signed proof](https://xcapital-market-integrity.skyguyeth.chatgpt.site/proof?case=local) · [Published rule](https://github.com/XCapital/XCapital-Market-Integrity/blob/ae698410a0e60e78ab92527495f9574512096469/docs/evidence/XCI2-PRECOMMIT-20261205-2253Z.json) · [GitHub workflow time](https://github.com/XCapital/XCapital-Market-Integrity/actions/runs/47579134954)
 
 ## Show what a second reviewer can check
 

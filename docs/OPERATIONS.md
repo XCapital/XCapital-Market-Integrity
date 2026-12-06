@@ -31,7 +31,7 @@ The command prints JSON to standard output. Exit code 0 means the guard prepared
 
 For the December 5 test, GitHub recorded a commitment to the market address, creation signature and exact future rule at 22:50:34 UTC. The 22:53 UTC minute closed at $56.47, below the inclusive $56.69 threshold. The Guard’s early result was HOLD. After close it prepared a NO resolution, the operator signed that instruction and the winning position redeemed 10.086819 locally issued test tokens. All six transactions executed in LiteSVM with two pinned public devnet program binaries. The local slots, clock and collateral belong to that runtime. [Original commitment](https://github.com/XCapital/XCapital-Market-Integrity/blob/ae698410a0e60e78ab92527495f9574512096469/docs/evidence/XCI2-PRECOMMIT-20261205-2253Z.json) · [GitHub workflow time](https://github.com/XCapital/XCapital-Market-Integrity/actions/runs/47579134954)
 
-Open the proof viewer and select **Try a changed proposal**, then **Replay the recorded settlement**. For the offline evidence check, install the repository dependencies once and pass the downloaded packet to the verifier. It checks the signed transaction bytes, rule, price observations, resolution instruction and redemption. The archived HTTP responses describe a single venue. To corroborate the prices, open the two original source URLs printed by the verifier. [Proof viewer](https://xcapital-market-integrity.skyguyeth.chatgpt.site/proof) · [Original proof packet](../public/evidence/xci2-lifecycle.json)
+Open the proof viewer and select **Try a changed proposal**, then **Replay the recorded settlement**. For the offline evidence check, install the repository dependencies once and pass the downloaded packet to the verifier. It checks the signed transaction bytes, rule, price observations, resolution instruction and redemption. The archived HTTP responses describe a single venue. To corroborate the prices, open the two original source URLs printed by the verifier. [Proof viewer](https://xcapital-market-integrity.skyguyeth.chatgpt.site/proof?case=local) · [Original proof packet](../public/evidence/xci2-lifecycle.json)
 
 ```sh
 npm ci
@@ -110,3 +110,15 @@ The browser and server share a relay for Coinbase Advanced Trade. When this rela
 Download the ZIP at `/xcapital-market-integrity.zip` or clone the public source using the command on the [source page](https://xcapital-market-integrity.skyguyeth.chatgpt.site/source). The public artifact uses a fresh Git history, checks files against a distribution policy and omits credentials and workspace metadata. Static responses share that policy. Source responses are linked directly in each report. The service reads public records and exposes no signing or trading endpoint.
 
 [Technical audit](AUDIT.md) · [Judges’ assessment and competition](COMPETITION.md) · [Research lineage](LINEAGE.md) · [Hackathon requirements](https://hackathons.solana.com/hackathons/perps-and-prediction-markets) · [Protocol documentation](https://predict-pm-amm.dev/llms.txt)
+
+
+## Verify the original Coinbase holder’s position
+
+Five signed transactions trace creation of the December 2 $72.30 market, a purchase, a partial sale, the authority’s NO resolution and settlement of the remaining losing position. The final transaction burned 4.627804 YES. The recipient and vault test mUSDC balances stayed unchanged. This establishes what happened to that position. The original question omitted the rule for choosing a price within the minute. [Settlement transaction](https://explorer.solana.com/tx/4Yn6EFWf96AJtxeaS2d7PwAS6GGHLTeCbLePJ2XubVjnnAmbvxrPmfg848tGVTa31B163DR8TDFSNJWQwQzhTmbo?cluster=devnet) · [Archived transaction data](https://xcapital-market-integrity.skyguyeth.chatgpt.site/evidence/settlement-position.json)
+
+From a checkout with the locked dependencies installed, verify the signatures, market and amounts offline. Add `--live` to compare the archived transactions with a new read from finalized Solana devnet.
+
+```sh
+npm run verify:position
+npm run verify:position -- --live
+```

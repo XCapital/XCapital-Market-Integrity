@@ -9,21 +9,39 @@ import {browserModule} from './browser-registry.mjs';
 import {embedCases} from '../src/initial.js';
 import {verifyReceipt} from './verify.mjs';
 import {verifyGuardProof} from '../src/guard-proof.js';
+import {inspectProof as verifyBitcoinLifecycle} from './lifecycle/verify.mjs';
+import {verifySettlementPosition} from './verify-settlement-position.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const dist=resolve(root,'dist');
-const guardPacket = JSON.parse(await readFile(resolve(root,'public/evidence/xci2-lifecycle.json'),'utf8'));
+const guardPath = '/evidence/xci2-lifecycle.json';
+const guardBytes = await readFile(resolve(root,'public' + guardPath));
+const guardPacket = JSON.parse(guardBytes);
 const guardProof = await verifyGuardProof(guardPacket);
 if (!guardProof.signedCreation || !guardProof.signedMatch || !guardProof.signedClaim ||
     guardProof.earlySlot == null || guardProof.postSlot == null || BigInt(guardProof.claimRaw) <= 0n) {
   throw new Error('The featured proof requires signed market creation, a pre-close HOLD, signed resolution, post-state and a positive verified claim.');
 }
-if (guardProof.scope === 'local-validator') {
-  const prior = JSON.parse(await readFile(resolve(root,'docs/evidence/XCI2-PRECOMMIT-20261205-2253Z.json'),'utf8'));
-  if (guardProof.marketAddress !== prior.marketAddress || guardProof.ruleName !== prior.ruleName ||
-      guardProof.createSignature !== prior.localCreationSignature) {
-    throw new Error('The featured local run differs from its published pre-observation commitment.');
-  }
+const prior = JSON.parse(await readFile(resolve(root,'docs/evidence/XCI2-PRECOMMIT-20261205-2253Z.json'),'utf8'));
+if (guardProof.scope !== 'local-validator' || guardProof.marketAddress !== prior.marketAddress ||
+    guardProof.ruleName !== prior.ruleName || guardProof.createSignature !== prior.localCreationSignature) {
+  throw new Error('The archived local run differs from its published pre-observation commitment.');
 }
+
+function evidenceEntry(path, environment, bytes) {
+  return {path, environment, sha256:createHash('sha256').update(bytes).digest('hex')};
+}
+
+const bitcoinPath = '/evidence/lifecycle.json';
+const bitcoinBytes = await readFile(resolve(root, 'public' + bitcoinPath));
+await verifyBitcoinLifecycle(JSON.parse(bitcoinBytes));
+const positionPath = '/evidence/settlement-position.json';
+const positionBytes = await readFile(resolve(root, 'public' + positionPath));
+await verifySettlementPosition(JSON.parse(positionBytes));
+const evidence = [
+  evidenceEntry(guardPath, 'LiteSVM', guardBytes),
+  evidenceEntry(bitcoinPath, 'Solana devnet', bitcoinBytes),
+  evidenceEntry(positionPath, 'Solana devnet', positionBytes),
+];
 
 await rm(dist,{recursive:true,force:true});
 await mkdir(resolve(dist,'server'),{recursive:true});
@@ -31,7 +49,7 @@ const {commit: release}=await buildPublicSource(root,resolve(dist,'download'));
 const {version}=JSON.parse(await readFile(resolve(root,'package.json'),'utf8'));
 const archive=await readFile(resolve(dist,'download','xcapital-market-integrity.zip'));
 const manifest={version,publicCommit:release,archive:'/xcapital-market-integrity.zip',
-  bytes:archive.length,sha256:createHash('sha256').update(archive).digest('hex')};
+  bytes:archive.length,sha256:createHash('sha256').update(archive).digest('hex'),evidence};
 await writeFile(resolve(dist,'download','release.json'),JSON.stringify(manifest)+'\n');
 const assets={'/registry-client.js':(await browserModule(root,'registry-client.js')).toString('base64')},captures={};
 assets['/proof-review.js']=(await browserModule(root,'proof-review.js')).toString('base64');
@@ -53,6 +71,12 @@ for await(const {route,data} of readPublicAssets(root)) {
     await verifyReceipt(report);
     if(report.mode!=='captured') throw new Error(`Invalid evidence capture: ${route}`);
     captures[report.market.address]=report;
+  }
+}
+for (const entry of evidence) {
+  if (!Object.hasOwn(assets, entry.path) ||
+      createHash('sha256').update(Buffer.from(assets[entry.path], 'base64')).digest('hex') !== entry.sha256) {
+    throw new Error('Verified evidence missing or changed in public assets: ' + entry.path);
   }
 }
 for await(const {route,data} of readReviewerGuides(root)) assets[route]=data.toString('base64');

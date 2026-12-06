@@ -79,6 +79,7 @@ h2 {font-size: 1.62rem}
 .facts dd, .quotes dd {font: 650 1.02rem/1.4 var(--mono); margin: .15rem 0 0; overflow-wrap: anywhere}
 .result-actions {margin-top: .85rem; gap: .55rem 1rem}
 .result-actions a, .links a, .tool a, .tape a, footer a {font-size: .86rem; font-weight: 640}
+.result-actions a.action {display: inline-flex; align-items: center; text-decoration: none}
 .action {min-height: 44px; border: 1px solid #173b2e; border-radius: .32rem; background: #163f30; color: #fff; padding: .52rem .88rem; font-size: .88rem; font-weight: 640}
 .action:hover {background: #0c5036}
 .action.secondary {color: #163f30; background: white}

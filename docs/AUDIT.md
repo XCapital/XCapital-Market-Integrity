@@ -23,6 +23,12 @@ The GitHub repository preserves all 15 development revisions leading to the veri
 
 GitHub Actions runs the unit suite, build, offline receipt replay, signed lifecycle verification and a two-build ZIP comparison. The production smoke command below separately requires real external sources. No signing or transaction replay is part of CI. [GitHub Actions](https://github.com/XCapital/XCapital-Market-Integrity/actions/workflows/verify.yml)
 
+## Version 11.2.0 evidence
+
+The source ZIP and release manifest cover the files served with the Worker. Each verified packet in the manifest has its own environment label and SHA-256 digest. The build replays the original December 5 LiteSVM settlement against its advance commitment, verifies the separate Bitcoin devnet payout and checks the December 2 devnet position against its signed transaction bytes and archived RPC metadata. Run `npm run verify:position -- --live` for a new check of the public network’s genesis and five finalized transaction records.
+
+Version 11.1.0 remains reproducible from its December 5 GitHub source. Its synthetic public snapshot is `c18a60df5604b12cb7cec10226e5bbc4bc3c52e3`. Its 2,246,910-byte source ZIP has SHA-256 `8be7bf04c0d66293375309eef3037547ff013c713307ef4a3ebbeef5c253a0e2`. [Version 11.1.0 source](https://github.com/XCapital/XCapital-Market-Integrity/tree/720b467c9abc54a2deeac63e172f93323cfed231)
+
 ## Version 10.1.1 release materials
 
 The release checkout passed 96 automated tests. The dependency audit reported zero known advisories. The application brief follows the official public submission interface and supplies distinct pitch and technical video links. The technical recording presents four pieces of real verifier output, including rejection of an edited disposable copy. The packaging workflow compares the deployed source ZIP with a CI build from its tag before attaching the public files. [Release verification](https://github.com/XCapital/XCapital-Market-Integrity/releases/tag/v10.1.1)

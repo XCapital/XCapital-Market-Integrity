@@ -1,6 +1,6 @@
 {
   "name": "xcapital-market-integrity",
-  "version": "11.1.0",
+  "version": "11.2.0",
   "private": true,
   "type": "module",
   "description": "Pre-sign settlement checks and replayable evidence for prediction markets on Solana devnet",
@@ -14,6 +14,7 @@
     "test": "node --test tests/*.test.js",
     "verify": "node --use-env-proxy scripts/verify.mjs",
     "guard": "node --use-env-proxy scripts/guard.mjs",
+    "verify:position": "node --use-env-proxy scripts/verify-settlement-position.mjs",
     "verify:guard": "node scripts/verify-guard-proof.mjs",
     "smoke": "node --use-env-proxy scripts/smoke.mjs",
     "smoke:workbench": "node --use-env-proxy scripts/smoke.mjs --workbench",

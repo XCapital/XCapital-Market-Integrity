@@ -1,10 +1,10 @@
 # XCapital Market Integrity · Settlement Guard
 
-A Solana prediction market recorded **NO**. Its resolution block has an estimated time of **10:35:41 UTC**. The question asked whether SOL would be at least **$72.30** on Coinbase. During that minute the price touched **$72.30** and closed at **$72.24**. If you held the resolution key, when would you sign?
+A Solana devnet prediction market asked whether SOL would be at least **$72.30** on Coinbase. SOL touched **$72.30** and the minute closed at **$72.24**. The resolution block’s estimated time was **10:35:41 UTC**, with 19 seconds still on the clock. The market recorded **NO**. A subsequent transaction burned the position’s remaining **4.627804 YES** tokens for **zero test mUSDC**. Which price would you need before signing? [Inspect the position](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard#original-position) · [Finalized settlement transaction](https://explorer.solana.com/tx/4Yn6EFWf96AJtxeaS2d7PwAS6GGHLTeCbLePJ2XubVjnnAmbvxrPmfg848tGVTa31B163DR8TDFSNJWQwQzhTmbo?cluster=devnet)
 
 Settlement Guard lets a prediction-market operator check a proposed winner before signing. **HOLD** gives the reason to wait or correct the proposal. **READY** identifies the side supported by a specified rule and the evidence available at the time. The resolution authority controls the signature.
 
-[Try HOLD and READY](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard) · [Verify the signed settlement](https://xcapital-market-integrity.skyguyeth.chatgpt.site/proof) · [Watch the pitch](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [Technical video](https://xcapital-market-integrity.skyguyeth.chatgpt.site/technical)
+[Try HOLD and READY](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard) · [Replay the signed LiteSVM settlement](https://xcapital-market-integrity.skyguyeth.chatgpt.site/proof?case=local) · [Watch the pitch](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [Technical video](https://xcapital-market-integrity.skyguyeth.chatgpt.site/technical)
 
 [![Settlement Guard showing HOLD for a NO proposal at 10:35:41 UTC. The minute is still open, the rule outcome is pending and there is no instruction.](docs/media/settlement-guard.webp)](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard?scenario=early)
 
@@ -14,7 +14,7 @@ Would SOL close at or above **$56.69** in the 22:53 UTC minute on December 5? Be
 
 After the minute ended, Coinbase Exchange and Advanced Trade both reported **$56.47**. The Guard returned **READY · NO**. The authority signed the matching pm-AMM resolution, and the winning position redeemed **10.086819 locally issued test tokens**. The six signed transactions executed in **LiteSVM**, using copies of the pm-AMM and Metaplex programs fetched from public Solana devnet and checked by hash. All slots and token balances in this example belong to the local runtime. The separate Bitcoin case below has public devnet finality.
 
-Open the proof and select **Try a changed proposal** to see whether a different winner can pass the same signatures. Download the original JSON to check it locally. [Replay the settlement](https://xcapital-market-integrity.skyguyeth.chatgpt.site/proof) · [Proof packet](public/evidence/xci2-lifecycle.json) · [Verification commands](docs/OPERATIONS.md#replay-the-signed-coinbase-settlement)
+Open the proof and select **Try a changed proposal** to see whether a different winner can pass the same signatures. Download the original JSON to check it locally. [Replay the December 5 settlement](https://xcapital-market-integrity.skyguyeth.chatgpt.site/proof?case=local) · [Proof packet](public/evidence/xci2-lifecycle.json) · [Verification commands](docs/OPERATIONS.md#replay-the-signed-coinbase-settlement)
 
 ## Make the settlement decision
 
@@ -69,7 +69,7 @@ Our earlier Bitcoin demonstration ran a separate pm-AMM market on Solana devnet.
 
 ## Where an operator would use it
 
-A venue's resolution operator reviews the proposed side before authorizing a payout. The same venue's support team can use a saved note and receipt when a trader asks which price determined the winner. A pilot could measure how many proposals need clarification and whether a second reviewer can reproduce the decision from the exported evidence. External operator adoption and revenue remain unmeasured.
+A venue’s resolution operator decides when to release collateral to the winning side. FairLine, a separate pm-AMM project, illustrates the job in its public resolver. The script reads a Coinbase price, selects a side, checks the authority and calls the settlement instruction. An operator using Settlement Guard can check that decision before signing and give support a replayable record if a holder questions the result. Independent operator use and revenue remain unmeasured. [FairLine’s resolver](https://github.com/mohamedrabea104/fairline/blob/f2e1c43ad4cf869d8146b09fb07690dc81d06740/scripts/resolve-market.ts)
 
 PREDICT's authority selects the winning side. Its Solana program ties that choice to a market, collateral vault and two outcome mints. The workbench checks their identities and reads the recorded winner. The outcome adapters cover specified Coinbase SOL-USD minute questions and Bitcoin block transaction counts. At finalized slot 529,702,985, four of 7,964 discovered binary market accounts matched a supported rule format. [Protocol](https://predict-pm-amm.dev/) · [Architecture and operating details](docs/OPERATIONS.md)
 
@@ -92,6 +92,7 @@ Open `http://localhost:3000`. Replay the signed Coinbase settlement, the four pu
 npm run verify:guard -- public/evidence/xci2-lifecycle.json
 npm run verify:lifecycle
 node scripts/verify-trade-tape.mjs
+npm run verify:position
 npm run verify -- public/evidence/report-8mpnm6czUXK5onmAoV2tuzTqETc8QFcUqZyUoHBuq3dJ.json
 npm run verify:lifecycle -- --live
 npm run smoke -- https://xcapital-market-integrity.skyguyeth.chatgpt.site
