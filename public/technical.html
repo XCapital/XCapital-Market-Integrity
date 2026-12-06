@@ -1,23 +1,24 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verify the signed outcome. · XCapital Market Integrity</title><link rel="icon" href="/icon.ico"><link rel="stylesheet" href="/guide.css"></head>
+<title>Verify the public devnet settlement · XCapital Market Integrity</title><link rel="icon" href="/icon.ico"><link rel="stylesheet" href="/guide.css"></head>
 <body><header><div><a href="/"><strong>XCapital</strong> Market Integrity</a><a href="/guard">Settlement Guard</a></div></header>
-<main><h1>Verify the signed outcome.</h1><p>This 58-second walkthrough checks the rule, market accounts, closing price and signed resolution in one LiteSVM execution. The original signed transactions were also run in a second local runtime.</p>
-<video class="walkthrough" controls playsinline preload="metadata" aria-label="Verify the signed outcome. English narration" aria-describedby="demo-format">
+<main><h1>Verify the public devnet settlement</h1><p>Replay five signed Solana devnet transactions. Check the original market rule, closing price, proposed winner and the collateral paid to the winning position.</p>
+<video class="walkthrough" controls playsinline preload="metadata" aria-label="Verify the public devnet settlement English narration" aria-describedby="demo-format">
 <source src="/technical.mp4" type="video/mp4"><track kind="captions" src="/technical.vtt" srclang="en" label="English" default>
 <a href="/technical.mp4">Download the video</a></video>
-<p id="demo-format">English audio and selectable captions. <a href="/technical.mp4" download>Download MP4</a> · <a href="/technical.vtt" download>Download captions</a></p>
-<p><a href="/proof?case=local">Replay the December 5 LiteSVM settlement</a> · <a href="/guard">Try the Guard</a> · <a href="https://github.com/XCapital/XCapital-Market-Integrity/actions/runs/47579134954">Check the advance publication time</a> · <a href="/lifecycle">View the separate Bitcoin devnet claim</a></p>
-<p>The original $72.30 devnet market also has a traceable holder outcome. After NO was recorded, 4.627804 YES tokens burned for zero test mUSDC. <a href="/guard#original-position">Inspect the holder’s settlement</a>.</p>
+<p id="demo-format">55 seconds · English audio and captions. <a href="/technical.mp4" download>Download MP4</a> · <a href="/technical.vtt" download>Download captions</a></p>
+<p><a href="/proof?case=public">Replay the public settlement</a> · <a href="https://explorer.solana.com/tx/4vndPRUkYz44TF2LpEg44DpWWFkcFgXwFHmRjtbZDwxciaH2U2tE2gkEoRauLraW1bUpkT7Ycn4Fs6yDWCzwcw4B?cluster=devnet">Open the finalized claim</a> · <a href="/guard?scenario=early">Try the historical rehearsal</a></p>
 <section class="panel"><h2>English transcript</h2><ol id="transcript">
-<li><time>0:00</time> Start with the command on screen. It reconstructs the close rule, checks the authority signature, and compares the signed instruction with the guard output.</li>
-<li><time>0:08</time> The signed creation carries the exact rule. GitHub recorded the same rule, market, and creation signature before that Coinbase minute. The earlier snapshot shows the guard holding the proposal. Its account then advances to the completed observation.</li>
-<li><time>0:21</time> Before the close, the guard held the proposal. No instruction. Then both Coinbase interfaces returned $56.47, below $56.69. The Guard approved NO.</li>
-<li><time>0:32</time> Compare the program, signer, writable market, and instruction bytes. The verifier checks the digital signature over the submitted Solana message.</li>
-<li><time>0:40</time> A fresh local runtime executed all six original signed messages. The winning tokens burned, the wallet gained just over ten test tokens, and the vault lost the same amount.</li>
-<li><time>0:50</time> Change the proposed side from NO to YES. The verifier rejects the modified copy. The original still validates.</li>
+<li><time>0:00</time> These five public devnet transactions belong to a single market and operator. The authority created it, bought both sides, resolved once and claimed.</li>
+<li><time>0:09</time> Creation at 15:22:53 UTC bound the exact closing-minute rule. The Guard’s captured pre-close check returned HOLD without an instruction.</li>
+<li><time>0:18</time> Both Coinbase interfaces reported the same $61.85 close. The wrong-side check withheld an instruction. The matching YES proposal got READY.</li>
+<li><time>0:28</time> The submitted signature covers that exact instruction. Its recorded payout agrees with the vault decrease and the wallet credit of 9.510799 test mUSDC.</li>
+<li><time>0:39</time> Offline replay checks the supplied signatures and metadata. Add --live to compare the record with fresh finalized transaction reads.</li>
+<li><time>0:48</time> Change the winner in a copy. Verification rejects it. Restore the original to verify it again.</li>
 </ol></section>
-<section class="panel"><h2>Run the evidence check</h2><p>From the public checkout after <code>npm ci</code>, replay the recorded proof with this command.</p>
-<pre><code>node scripts/verify-guard-proof.mjs public/evidence/xci2-lifecycle.json</code></pre>
-<p>The packet records local slots and host times. Public GitHub Actions identifies when the rule, market address and local creation signature were published. The two Coinbase interfaces report one venue.</p><a href="/source">Get the release source</a></section>
+<section class="panel"><h2>Run the evidence check</h2><p>From a checkout with the locked dependencies installed, verify the signatures offline. Use the second command to compare the record with finalized public devnet data.</p>
+<pre><code>npm run verify:public -- public/evidence/xci2-public-lifecycle.json
+npm run verify:public -- public/evidence/xci2-public-lifecycle.json --live</code></pre>
+<p>Coinbase Exchange and Advanced Trade are two interfaces to one venue. Historical account snapshots and original price responses are replayed from the capture.</p>
+<a href="/source">Get the release source</a></section>
 </main></body></html>

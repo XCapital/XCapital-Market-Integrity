@@ -33,10 +33,10 @@ const binaryAssets = new Map([
   ['docs/media/bitcoin-review.webp', '510f8ea43f903e2f71dab3f55c16480b1da9dfbf05248b6b440eb50814062434'],
   ['docs/media/threshold-review.webp', 'ced6d33843a968c249040fcb55aa2c924b3f86742b9bec1ce9f1c05e093393b8'],
   ['public/icon.ico', '19043596cbc09bacec96708f0b6e86db47b79a36b2e88b3ce0d49e217d117ea8'],
-  ['public/technical.mp4', 'f694a9e18a353c6c50a635e4fbfacba48c0301253b9a7ca6606babf5a6f2a889'],
-  ['public/walkthrough.mp4', 'e71dcd516becec29bb30daa7d0f14aba97872f3216611fff3ef56a4c0d006102'],
+  ['public/technical.mp4', '71094f1d61356e9ba29cb0dce8de6a8964bfc38564f18516068f6ef75e3b4207'],
+  ['public/walkthrough.mp4', '0e9249ed6869348863c840e61365a88817366f4cd550f77ef37d80867f812ba8'],
 ]);
-const evidencePath = /^evidence\/(?:xci2-lifecycle|settlement-position|settlement-guard-tape|lifecycle|pm-amm-devnet-market|settlement-transaction|(?:raw|report)-[A-Za-z0-9][A-Za-z0-9-]{0,80})\.json$/;
+const evidencePath = /^evidence\/(?:xci2-lifecycle|xci2-public-lifecycle|settlement-position|settlement-guard-tape|lifecycle|pm-amm-devnet-market|settlement-transaction|(?:raw|report)-[A-Za-z0-9][A-Za-z0-9-]{0,80})\.json$/;
 
 const fixedDate = '2000-01-01T00:00:00Z';
 const gitEnvironment = {

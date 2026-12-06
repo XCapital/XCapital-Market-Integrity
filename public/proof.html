@@ -33,13 +33,15 @@
         <p id="proof-summary"></p>
         <a id="rehearsal-replay" href="/guard#replay" hidden>Open rehearsal replay</a>
         <dl id="proof-facts" class="proof-facts"></dl>
+        <a id="public-claim" class="proof-download" hidden>Open the redemption on Solana Explorer</a>
       </article>
       <div class="panel proof-picker">
         <h2>Test the recorded settlement</h2>
         <p>The original packet loads automatically. Try changing the proposed winner while keeping the signed transaction.</p>
         <button class="action" id="altered" type="button">Try a changed proposal</button>
         <button class="action secondary" id="example" type="button">Replay the recorded settlement</button>
-        <a class="proof-download" href="/evidence/xci2-lifecycle.json" download>Download the original JSON</a>
+        <a id="example-download" class="proof-download" href="/evidence/xci2-public-lifecycle.json" download>Download the original JSON</a>
+        <a id="alternate-example" class="proof-alternate" href="/proof?case=local">Open the earlier LiteSVM settlement</a>
         <details class="proof-upload"><summary>Check a saved file</summary>
           <label for="proof-file">Settlement proof or live Guard export</label>
           <input id="proof-file" type="file" accept=".json,application/json" aria-describedby="upload-help">
@@ -49,6 +51,7 @@
     </section>
     <section class="panel proof-record" id="proof-details" hidden>
       <h2>Evidence trail</h2><ol id="proof-trail"></ol>
+      <div id="public-transactions" hidden><h3>Signed transactions</h3><ul id="transaction-links"></ul></div>
       <details><summary>Inspect the account, rule and instruction</summary><dl id="proof-identifiers" class="proof-ids"></dl></details>
       <p id="proof-precommit" class="fine" hidden>GitHub recorded the push containing this market, rule and creation signature at 22:50:34 UTC. The observation minute began at 22:53:00 UTC. <a href="https://github.com/XCapital/XCapital-Market-Integrity/blob/ae698410a0e60e78ab92527495f9574512096469/docs/evidence/XCI2-PRECOMMIT-20261205-2253Z.json">Read the commitment</a> · <a href="https://github.com/XCapital/XCapital-Market-Integrity/actions/runs/47579134954">Check the push workflow</a></p>
       <p id="proof-trust" class="fine"></p>

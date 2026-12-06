@@ -11,6 +11,7 @@ import {verifyReceipt} from './verify.mjs';
 import {verifyGuardProof} from '../src/guard-proof.js';
 import {inspectProof as verifyBitcoinLifecycle} from './lifecycle/verify.mjs';
 import {verifySettlementPosition} from './verify-settlement-position.mjs';
+import {verifyPublicXci2Lifecycle} from '../src/public-xci2-proof.js';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const dist=resolve(root,'dist');
 const guardPath = '/evidence/xci2-lifecycle.json';
@@ -37,7 +38,11 @@ await verifyBitcoinLifecycle(JSON.parse(bitcoinBytes));
 const positionPath = '/evidence/settlement-position.json';
 const positionBytes = await readFile(resolve(root, 'public' + positionPath));
 await verifySettlementPosition(JSON.parse(positionBytes));
+const publicPath = '/evidence/xci2-public-lifecycle.json';
+const publicBytes = await readFile(resolve(root, 'public' + publicPath));
+await verifyPublicXci2Lifecycle(JSON.parse(publicBytes));
 const evidence = [
+  evidenceEntry(publicPath, 'Solana devnet', publicBytes),
   evidenceEntry(guardPath, 'LiteSVM', guardBytes),
   evidenceEntry(bitcoinPath, 'Solana devnet', bitcoinBytes),
   evidenceEntry(positionPath, 'Solana devnet', positionBytes),

@@ -30,6 +30,8 @@ jobs:
           for receipt in public/evidence/report-*.json; do
             npm run verify -- "$receipt"
           done
+      - name: Replay the prospective Solana devnet settlement offline
+        run: npm run verify:public -- public/evidence/xci2-public-lifecycle.json
       - name: Verify the original signed payout offline
         run: npm run verify:lifecycle
       - name: Check reproducible source bytes

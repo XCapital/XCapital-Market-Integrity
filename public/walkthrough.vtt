@@ -1,45 +1,19 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:01.728
-Solana recorded NO.
+00:00:00.000 --> 00:00:07.125
+A Solana market recorded NO after SOL touched its Coinbase price threshold. Would you sign before the minute had closed?
 
-00:00:01.728 --> 00:00:03.596
-Coinbase touched the threshold.
+00:00:07.125 --> 00:00:16.500
+We created a second market on public Solana devnet. Before the price was known, its signed rule set a $61.43 threshold for the close.
 
-00:00:03.596 --> 00:00:05.563
-Would you sign that outcome?
+00:00:16.500 --> 00:00:24.083
+The Guard held the early proposal. The minute closed at $61.85. It withheld the wrong side and approved YES.
 
-00:00:05.563 --> 00:00:10.490
-For a new local Solana market, we published the rule
-and its signed creation reference.
+00:00:24.083 --> 00:00:33.250
+The operator signed the matching instruction. The winning position redeemed 9.510799 test mUSDC on public devnet.
 
-00:00:10.490 --> 00:00:14.588
-GitHub recorded this commitment two minutes before the
-price window opened.
+00:00:33.250 --> 00:00:38.250
+Open the proof. Check the original decision and its transaction signatures.
 
-00:00:14.588 --> 00:00:18.567
-Before the close, the guard held the proposal. No
-instruction.
-
-00:00:18.567 --> 00:00:25.250
-Then both Coinbase interfaces returned $56.47, below
-$56.69. The Guard approved NO.
-
-00:00:25.250 --> 00:00:27.954
-The authority signed that exact instruction.
-
-00:00:27.954 --> 00:00:33.068
-The market recorded NO. Its winning tokens redeemed
-for just over ten local test tokens.
-
-00:00:33.068 --> 00:00:37.137
-For public devnet history, open the separate Bitcoin
-payout.
-
-00:00:37.137 --> 00:00:41.138
-Open the new price-market packet in a browser to
-verify the signature.
-
-00:00:41.138 --> 00:00:45.248
-Change the proposed winner and replay rejects it. Try
-it yourself.
+00:00:38.250 --> 00:00:42.583
+Change the proposed side. Replay rejects the altered record.

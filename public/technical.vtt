@@ -1,44 +1,19 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:08.384
-Start with the command on screen. It reconstructs the
-close rule, checks the authority signature, and
-compares the signed instruction with the guard output.
+00:00:00.000 --> 00:00:09.042
+These five public devnet transactions belong to a single market and operator. The authority created it, bought both sides, resolved once and claimed.
 
-00:00:08.384 --> 00:00:15.496
-The signed creation carries the exact rule. GitHub
-recorded the same rule, market, and creation signature
-before that Coinbase minute.
+00:00:09.042 --> 00:00:18.750
+Creation at 15:22:53 UTC bound the exact closing-minute rule. The Guard’s captured pre-close check returned HOLD without an instruction.
 
-00:00:15.496 --> 00:00:21.670
-The earlier snapshot shows the guard holding the
-proposal. Its account then advances to the completed
-observation.
+00:00:18.750 --> 00:00:28.500
+Both Coinbase interfaces reported the same $61.85 close. The wrong-side check withheld an instruction. The matching YES proposal got READY.
 
-00:00:21.670 --> 00:00:25.650
-Before the close, the guard held the proposal. No
-instruction.
+00:00:28.500 --> 00:00:39.750
+The submitted signature covers that exact instruction. Its recorded payout agrees with the vault decrease and the wallet credit of 9.510799 test mUSDC.
 
-00:00:25.650 --> 00:00:32.333
-Then both Coinbase interfaces returned $56.47, below
-$56.69. The Guard approved NO.
+00:00:39.750 --> 00:00:48.583
+Offline replay checks the supplied signatures and metadata. Add --live to compare the record with fresh finalized transaction reads.
 
-00:00:32.333 --> 00:00:40.911
-Compare the program, signer, writable market, and
-instruction bytes. The verifier checks the digital
-signature over the submitted Solana message.
-
-00:00:40.911 --> 00:00:44.990
-A fresh local runtime executed all six original signed
-messages.
-
-00:00:44.990 --> 00:00:50.946
-The winning tokens burned, the wallet gained just over
-ten test tokens, and the vault lost the same amount.
-
-00:00:50.946 --> 00:00:53.367
-Change the proposed side from NO to YES.
-
-00:00:53.367 --> 00:00:57.612
-The verifier rejects the modified copy. The original
-still validates.
+00:00:48.583 --> 00:00:54.667
+Change the winner in a copy. Verification rejects it. Restore the original to verify it again.

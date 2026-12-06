@@ -23,6 +23,10 @@ The GitHub repository preserves all 15 development revisions leading to the veri
 
 GitHub Actions runs the unit suite, build, offline receipt replay, signed lifecycle verification and a two-build ZIP comparison. The production smoke command below separately requires real external sources. No signing or transaction replay is part of CI. [GitHub Actions](https://github.com/XCapital/XCapital-Market-Integrity/actions/workflows/verify.yml)
 
+## Version 11.3.0 evidence
+
+The build verifies four separately labeled packets and includes their SHA-256 digests in the release manifest. The fourth case is the December 6 prospective Coinbase market on public Solana devnet, with five finalized transactions and a 9.510799 test mUSDC claim. CI verifies its signatures and replays its decisions offline. A separate live replay compared finalized transaction metadata and snapshot bank times with public devnet. [Public proof](https://xcapital-market-integrity.skyguyeth.chatgpt.site/proof) · [Live-verification commands](OPERATIONS.md#replay-the-public-solana-devnet-coinbase-settlement)
+
 ## Version 11.2.0 evidence
 
 The source ZIP and release manifest cover the files served with the Worker. Each verified packet in the manifest has its own environment label and SHA-256 digest. The build replays the original December 5 LiteSVM settlement against its advance commitment, verifies the separate Bitcoin devnet payout and checks the December 2 devnet position against its signed transaction bytes and archived RPC metadata. Run `npm run verify:position -- --live` for a new check of the public network’s genesis and five finalized transaction records.

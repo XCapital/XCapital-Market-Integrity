@@ -1,12 +1,8 @@
 # Settlement Guard demonstration
 
-## Watch the recorded demonstrations
+## Watch the December 6 recordings
 
-The **45-second pitch** opens on the ambiguous $72.30 market. At 5 seconds it shows the public commitment to a different, future Coinbase minute. At 14 seconds it follows that market from HOLD to READY · NO. At 25 seconds it shows the signed local resolution and redemption. At 33 seconds it opens the separate Bitcoin public devnet example. At 37 seconds a reviewer replays the original settlement and changes the proposed winner. [Watch the pitch with captions and transcript](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo)
-
-The **58-second technical demonstration** opens with the offline verifier. At 8 seconds it matches the signed creation to the GitHub commitment. At 21 seconds it compares the two Coinbase closes and the decisions. At 32 seconds it checks the signed instruction. At 40 seconds it re-executes all six original transactions and compares the token balances. At 50 seconds it changes NO to YES and shows the rejection. [Watch the technical recording with captions and transcript](https://xcapital-market-integrity.skyguyeth.chatgpt.site/technical)
-
-The December 5 recordings show the LiteSVM settlement and the separate Bitcoin case. The live Guard now also shows a historical position on the $72.30 market. Five finalized public devnet transactions trace the market’s creation, a buy, a partial sale, the NO resolution and the burn of 4.627804 remaining YES for zero test mUSDC. [Open the position](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard#original-position)
+The 43-second product pitch opens on the ambiguous $72.30 historical market. It follows the new market’s signed creation, early HOLD, post-close side check, YES resolution and 9.510799 test mUSDC redemption on public devnet. The 55-second technical recording follows the five signed transactions and shows what can be verified offline and through a fresh finalized RPC read. Both clips have English narration, selectable captions and a transcript. [Watch the pitch](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [Watch the technical recording](https://xcapital-market-integrity.skyguyeth.chatgpt.site/technical)
 
 ## The first 30 seconds of a live walkthrough
 
@@ -21,7 +17,11 @@ These are talking points for a live walkthrough. The original third-party market
 
 If a reviewer asks about equality, switch to a different proposed threshold of $72.24. At the $72.24 close, an inclusive comparison supports YES. This fourth case is available interactively. Use the prospective proof below to check how the operator acted on a separate, predeclared rule. [Rehearse equality](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard?scenario=equality)
 
-## Show the prospective settlement
+## Show the signed public decision
+
+At **15:22:53 UTC on December 6**, a signed Solana devnet creation bound the market to the **15:28 UTC Coinbase SOL-USD minute close, at or above $61.43**. An early proposal returned HOLD. The minute closed at **$61.85** on both Coinbase interfaces. A proposal for NO returned HOLD. The matching YES proposal returned READY. The operator signed that instruction and redeemed **9.510799 test mUSDC**. The five finalized transactions cover creation and funding, a purchase on each side, resolution and claim. One test wallet performed the run. [Replay the public settlement](https://xcapital-market-integrity.skyguyeth.chatgpt.site/proof) · [Signed creation](https://explorer.solana.com/tx/3R8rBiFXAq7QBZhHnfcGoPq5BFCgHecb46MFzQvHp3svR9CQMF4eniQ7KY9XPDpyWqcKVK2yLp2k3E5L5CHAkXN3?cluster=devnet) · [Finalized redemption](https://explorer.solana.com/tx/4vndPRUkYz44TF2LpEg44DpWWFkcFgXwFHmRjtbZDwxciaH2U2tE2gkEoRauLraW1bUpkT7Ycn4Fs6yDWCzwcw4B?cluster=devnet)
+
+## Show the earlier local experiment
 
 Open the proof of the separate December 5 Coinbase market. GitHub recorded its address, creation signature and $56.69 rule at 22:50:34 UTC. The named 22:53 UTC minute closed at $56.47. Show HOLD while the observation was open, then the signed READY · NO instruction and the redemption of 10.086819 locally issued test tokens. The six signed transactions executed in LiteSVM. Select **Try a changed proposal**, then restore the recorded settlement. [Signed proof](https://xcapital-market-integrity.skyguyeth.chatgpt.site/proof?case=local) · [Published rule](https://github.com/XCapital/XCapital-Market-Integrity/blob/ae698410a0e60e78ab92527495f9574512096469/docs/evidence/XCI2-PRECOMMIT-20261205-2253Z.json) · [GitHub workflow time](https://github.com/XCapital/XCapital-Market-Integrity/actions/runs/47579134954)
 

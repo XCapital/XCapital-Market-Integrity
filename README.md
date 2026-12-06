@@ -4,11 +4,17 @@ A Solana devnet prediction market asked whether SOL would be at least **$72.30**
 
 Settlement Guard lets a prediction-market operator check a proposed winner before signing. **HOLD** gives the reason to wait or correct the proposal. **READY** identifies the side supported by a specified rule and the evidence available at the time. The resolution authority controls the signature.
 
-[Try HOLD and READY](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard) · [Replay the signed LiteSVM settlement](https://xcapital-market-integrity.skyguyeth.chatgpt.site/proof?case=local) · [Watch the pitch](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [Technical video](https://xcapital-market-integrity.skyguyeth.chatgpt.site/technical)
+[Try HOLD and READY](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard) · [Verify the signed public settlement](https://xcapital-market-integrity.skyguyeth.chatgpt.site/proof) · [Watch the pitch](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [Technical video](https://xcapital-market-integrity.skyguyeth.chatgpt.site/technical)
 
 [![Settlement Guard showing HOLD for a NO proposal at 10:35:41 UTC. The minute is still open, the rule outcome is pending and there is no instruction.](docs/media/settlement-guard.webp)](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard?scenario=early)
 
-## From a rule published in advance to a signed payout
+## A settlement an operator can replay on public Solana devnet
+
+At **15:22:53 UTC on December 6**, a signed Solana devnet creation bound the market to the **15:28 UTC Coinbase SOL-USD minute close, at or above $61.43**. An early proposal returned HOLD. The minute closed at **$61.85** on both Coinbase interfaces. A proposal for NO returned HOLD. The matching YES proposal returned READY. The operator signed that instruction and redeemed **9.510799 test mUSDC**. The five finalized transactions cover creation and funding, a purchase on each side, resolution and claim. One test wallet performed the run. [Replay the public settlement](https://xcapital-market-integrity.skyguyeth.chatgpt.site/proof) · [Signed creation](https://explorer.solana.com/tx/3R8rBiFXAq7QBZhHnfcGoPq5BFCgHecb46MFzQvHp3svR9CQMF4eniQ7KY9XPDpyWqcKVK2yLp2k3E5L5CHAkXN3?cluster=devnet) · [Finalized redemption](https://explorer.solana.com/tx/4vndPRUkYz44TF2LpEg44DpWWFkcFgXwFHmRjtbZDwxciaH2U2tE2gkEoRauLraW1bUpkT7Ycn4Fs6yDWCzwcw4B?cluster=devnet)
+
+Select **Try a changed proposal** to check whether the other side would pass the same signatures. Add `--live` in the CLI for fresh finalized transaction and bank-time reads. Two Coinbase interfaces describe one venue. [Download the evidence](https://xcapital-market-integrity.skyguyeth.chatgpt.site/evidence/xci2-public-lifecycle.json) · [Verification commands](docs/OPERATIONS.md#replay-the-public-solana-devnet-coinbase-settlement)
+
+## Earlier Coinbase experiment in LiteSVM
 
 Would SOL close at or above **$56.69** in the 22:53 UTC minute on December 5? Before the minute began, we published the market address, exact rule and creation signature. GitHub recorded the matching workflow at **22:50:34 UTC**. The first proposed resolution returned **HOLD** while the observation window was open. [Read the original commitment](https://github.com/XCapital/XCapital-Market-Integrity/blob/ae698410a0e60e78ab92527495f9574512096469/docs/evidence/XCI2-PRECOMMIT-20261205-2253Z.json) · [Check GitHub’s timestamp](https://github.com/XCapital/XCapital-Market-Integrity/actions/runs/47579134954)
 
@@ -47,7 +53,7 @@ This saved review from v10.1.2 shows the authority's recorded NO beside the ambi
 
 The Guard also provides a read-only devnet integration. A creator can bind a rule in a new market's actual name. For example, `XCI2:CB:SOL-USD:1M:CLOSE:20261202T1035Z:GE:72.30` names the product, time, closing-price method and inclusive threshold. A compatible market must start before its observation minute and stop trading by the close.
 
-Open **Check a live devnet proposal** with the market address, the intended authority's public key and the proposed side. The Guard verifies the finalized account, authority, market timing and agreement between two post-close Coinbase responses. On a qualifying READY it can return an **unsigned** pm-AMM resolution instruction for the operator's signer. An unsupported market or a failed check returns HOLD with no instruction. The account read establishes the current name and timing fields. Historical proof of the name at creation would require its original transaction. Protocol tests exercise both YES and NO instruction layouts. The public devnet demo wallet received test mUSDC and had zero native SOL for fees and rent. The prospective Coinbase settlement above executed locally. Signing stays with the operator. [Operator check](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard#live) · [Integration source](src/settlement-guard.js)
+Open **Check a live devnet proposal** with the market address, the intended authority's public key and the proposed side. The Guard verifies the finalized account, authority, market timing and agreement between two post-close Coinbase responses. On a qualifying READY it can return an **unsigned** pm-AMM resolution instruction for the operator's signer. An unsupported market or a failed check returns HOLD with no instruction. The account read establishes the current name and timing fields. Historical proof of the name at creation would require its original transaction. Protocol tests exercise both YES and NO instruction layouts. The December 6 example above used a funded public devnet test wallet. Its creator signed the resolution separately and then claimed the winning tokens. Signing stays with the operator. [Operator check](https://xcapital-market-integrity.skyguyeth.chatgpt.site/guard#live) · [Integration source](src/settlement-guard.js)
 
 For a venue integration, the CLI takes the operator's expected rule as its fourth argument and compares it with the rule read from the finalized account. Exit status `0` means READY with an unsigned instruction, `2` means HOLD and `1` indicates invalid arguments. [CLI and operating details](docs/OPERATIONS.md)
 
@@ -89,6 +95,8 @@ npm start
 Open `http://localhost:3000`. Replay the signed Coinbase settlement, the four public devnet transactions and the original ambiguous price observation with these read-only commands.
 
 ```sh
+npm run verify:public -- public/evidence/xci2-public-lifecycle.json
+npm run verify:public -- public/evidence/xci2-public-lifecycle.json --live
 npm run verify:guard -- public/evidence/xci2-lifecycle.json
 npm run verify:lifecycle
 node scripts/verify-trade-tape.mjs

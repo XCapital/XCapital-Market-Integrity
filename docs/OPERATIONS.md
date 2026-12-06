@@ -122,3 +122,15 @@ From a checkout with the locked dependencies installed, verify the signatures, m
 npm run verify:position
 npm run verify:position -- --live
 ```
+
+
+## Replay the public Solana devnet Coinbase settlement
+
+The December 6 file contains the rule, five signed transactions, recorded accounts, early and wrong-side HOLD decisions, READY and token balance changes through redemption. The PM-AMM market address is `CRg9KBzdcNwbkTZHXRZQsZmj6xGeLfXZoZcNn3dWsu5T`. The winning side was YES and the raw claim was 9510799 six-decimal test mUSDC units.
+
+```sh
+npm run verify:public -- public/evidence/xci2-public-lifecycle.json
+npm run verify:public -- public/evidence/xci2-public-lifecycle.json --live
+```
+
+Offline replay authenticates the signed messages, checks the bound future rule, reruns the decisions from recorded evidence and checks reported token movements. The live option fetches the devnet genesis hash, five finalized transactions with their metadata, and the block times for the captured account slots. Historical account bytes and original Coinbase HTTP responses are replayed from the packet. [Signed creation](https://explorer.solana.com/tx/3R8rBiFXAq7QBZhHnfcGoPq5BFCgHecb46MFzQvHp3svR9CQMF4eniQ7KY9XPDpyWqcKVK2yLp2k3E5L5CHAkXN3?cluster=devnet) · [Signed claim](https://explorer.solana.com/tx/4vndPRUkYz44TF2LpEg44DpWWFkcFgXwFHmRjtbZDwxciaH2U2tE2gkEoRauLraW1bUpkT7Ycn4Fs6yDWCzwcw4B?cluster=devnet) · [Evidence packet](https://xcapital-market-integrity.skyguyeth.chatgpt.site/evidence/xci2-public-lifecycle.json)
