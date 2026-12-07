@@ -1,0 +1,16 @@
+{
+  "registry_slot": 529702985,
+  "registry_observed_at_utc": "2026-12-05T09:46:24.230Z",
+  "binary_accounts_in_snapshot": 7964,
+  "matching_distinct_accounts": 263,
+  "matching_distinct_titles": 250,
+  "resolved_at_snapshot": 260,
+  "unresolved_at_snapshot": 3,
+  "accounts_with_named_minute_completed_at_snapshot": 262,
+  "authority_read_slots_on_december_7": [
+    530528395,
+    530528412,
+    530528423
+  ],
+  "distinct_authority_keys_in_later_read": 1
+}

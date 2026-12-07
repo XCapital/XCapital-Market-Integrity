@@ -1,5 +1,7 @@
 # XCapital Market Integrity · Hackathon submission
 
+This page preserves the 6 December 2026 application materials for Studio Edition v11.4.0. The short and full descriptions in the submitted application were updated on 7 December. [7 December post-release research supplement on GitHub](https://github.com/XCapital/XCapital-Market-Integrity/blob/main/docs/research/2026-12-07-sol-threshold-sensitivity/README.md)
+
 ## Project Name
 
 XCapital Market Integrity

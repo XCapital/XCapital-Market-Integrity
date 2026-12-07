@@ -1,0 +1,15 @@
+{
+  "registry": {
+    "url": "https://raw.githubusercontent.com/XCapital/XCapital-Market-Integrity/42806315c646556d0afb5a43173c42a4e8e71ee6/src/directory-release.json",
+    "sha256": "6e18d86286645b0d34f4ed088071f35d0f4a3afee32f5c77506724a643ec9674",
+    "slot": 529702985,
+    "file": "directory-release.json"
+  },
+  "authority_check": {
+    "public_rpc": "https://api.devnet.solana.com",
+    "commitment": "finalized",
+    "methods": ["getGenesisHash", "getMultipleAccounts"],
+    "files_and_digests": "authority-check/SHA256SUMS",
+    "captured_at_utc": "2026-12-07T16:52Z"
+  }
+}

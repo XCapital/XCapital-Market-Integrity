@@ -2,7 +2,9 @@
 
 Settlement Guard checks a prediction-market winner before the operator signs. **HOLD** explains which evidence is missing or which side conflicts with the market rule. **READY** supplies an unsigned PREDICT pm-AMM resolution instruction for the market authority.
 
-**Studio Edition v11.4.0** · [Watch the 54-second pitch](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [Watch the 82-second technical film](https://xcapital-market-integrity.skyguyeth.chatgpt.site/technical) · [Replay the signed payout](https://xcapital-market-integrity.skyguyeth.chatgpt.site/proof)
+**Studio Edition v11.4.0 · 6 December 2026** · [Watch the 54-second pitch](https://xcapital-market-integrity.skyguyeth.chatgpt.site/demo) · [Watch the 82-second technical film](https://xcapital-market-integrity.skyguyeth.chatgpt.site/technical) · [Replay the signed payout](https://xcapital-market-integrity.skyguyeth.chatgpt.site/proof)
+
+Of 7,964 binary Solana devnet accounts in the 5 December snapshot, 263 used the same SOL threshold title format and 260 of those were marked resolved. The titles name a threshold and time but leave the price venue and observation method open. On 7 December, all 263 accounts shared one resolution authority key. The post-release supplement shows how to verify the counts and compare minute highs and closes locally using price data you have permission to use. [7 December research supplement on GitHub](https://github.com/XCapital/XCapital-Market-Integrity/blob/main/docs/research/2026-12-07-sol-threshold-sensitivity/README.md)
 
 [![A winning Solana devnet position redeemed 9.510799 test mUSDC. Its signed rule required a close of at least $61.43. Coinbase closed at $61.85 and the operator signed YES.](docs/media/settlement-proof.svg)](https://xcapital-market-integrity.skyguyeth.chatgpt.site/proof)
 
@@ -61,7 +63,7 @@ node --use-env-proxy scripts/guard.mjs check "$MARKET_ADDRESS" "$AUTHORITY_PUBLI
 
 ## Studio Edition and evidence provenance
 
-Studio Edition v11.4.0 adds two narrated films, English captions and transcripts, a guided home page and a visual walkthrough of the settled market. The signed market record and verifier come from v11.3.0 at commit `7b9f6c49`. [Edition notes](docs/STUDIO-EDITION.md) · [Evidence baseline](https://github.com/XCapital/XCapital-Market-Integrity/commit/7b9f6c49b1606f5da006b87745ff88e972559573) · [Current release manifest](https://xcapital-market-integrity.skyguyeth.chatgpt.site/release.json) · [Media credits](docs/THIRD-PARTY.md#studio-edition-media)
+Studio Edition v11.4.0 adds two narrated films, English captions and transcripts, a guided home page and a visual walkthrough of the settled market. The signed market record and verifier come from v11.3.0 at commit `7b9f6c49`. The v11.4.0 source ZIP contains the 6 December release. [Edition notes](docs/STUDIO-EDITION.md) · [Evidence baseline](https://github.com/XCapital/XCapital-Market-Integrity/commit/7b9f6c49b1606f5da006b87745ff88e972559573) · [Current release manifest](https://xcapital-market-integrity.skyguyeth.chatgpt.site/release.json) · [Media credits](docs/THIRD-PARTY.md#studio-edition-media)
 
 ## Evidence and project history
 
@@ -70,6 +72,6 @@ Studio Edition v11.4.0 adds two narrated films, English captions and transcripts
 | **Earlier Coinbase experiment in LiteSVM** | A timestamped rule commitment, six locally executed signed transactions and **10.086819 locally issued test tokens** redeemed. [Original commitment](docs/evidence/XCI2-PRECOMMIT-20261205-2253Z.json) · [GitHub workflow timestamp](https://github.com/XCapital/XCapital-Market-Integrity/actions/runs/47579134954) · [Replay](https://xcapital-market-integrity.skyguyeth.chatgpt.site/proof?case=local) |
 | **Bitcoin block-count demonstration** | A separate public devnet market used Bitcoin block 840,000’s **3,050 transactions**. The result was known at creation. [Signed transaction timeline](https://xcapital-market-integrity.skyguyeth.chatgpt.site/lifecycle) · [Protocol and accounts](docs/LIFECYCLE.md) |
 | **Technical and source review** | [Architecture and operating details](docs/OPERATIONS.md#architecture-and-evidence-boundaries) · [Technical audit](docs/AUDIT.md) · [Devnet receipts](docs/DEVNET-RECEIPTS.md) · [CI workflow](.github/workflows/verify.yml) |
-| **Hackathon and research provenance** | [Project submission](docs/APPLICATION.md) · [Judging criteria](docs/COMPETITION.md) · [Research lineage](docs/LINEAGE.md) · [Third-party notices](docs/THIRD-PARTY.md) |
+| **Hackathon and research provenance** | [6 December submission copy](docs/APPLICATION.md) · [Judging criteria](docs/COMPETITION.md) · [Research lineage](docs/LINEAGE.md) · [Third-party notices](docs/THIRD-PARTY.md) |
 
 [Security policy](SECURITY.md) · [MIT license](LICENSE)

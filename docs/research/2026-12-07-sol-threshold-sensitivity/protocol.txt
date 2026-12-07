@@ -1,0 +1,11 @@
+Archival Solana title cohort and optional reader-run sensitivity comparison
+
+Use the binary market directory from XCapital v11.4.0, SHA-256 6e18d86286645b0d34f4ed088071f35d0f4a3afee32f5c77506724a643ec9674. Its finalized devnet slot is 529702985 and its observation time is 2026-12-05T09:46:24.230Z. Select every unique market address whose full, case-sensitive title matches the following expression.
+
+SOL > \$([0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?) at ([0-9]{2}):([0-9]{2}) UTC
+
+Parse the threshold as a positive decimal. Validate the UTC clock in the title against the hour and minute of the account's endTs. Use the calendar date of endTs. Ignore identical duplicate records and reject conflicting descriptions at the same address. Keep distinct accounts at the same minute separate. Select the cohort before consulting any venue data. Resolve status refers to the registry snapshot. The actual winning side plays no part in selecting records or comparing price conventions.
+
+The later public authority check decodes the same cohort from Solana devnet accounts in three finalized reads on 7 December. See authority-check/README.txt for its inputs, slots and layout. An authority key identifies an on-chain role. It does not identify a natural person.
+
+For an optional local comparison, the reader selects a venue and supplies authorized observations with one row per UTC minute. Compare high > threshold with close > threshold for the same minute. Equality gives NO in both comparisons. Use decimals and exact UTC bucket matches. Unavailable observations remain missing. Report the full cohort and the resolved-at-snapshot subset separately. Trade times inside a minute can follow market expiry. Neither the price venue nor the observation convention is established by the title. Differences between these hypothetical outcomes cannot establish an operator error or an incorrect payout.

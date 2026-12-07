@@ -1,0 +1,13 @@
+{
+  "registrySlot": 529702985,
+  "authorityReadSlots": [
+    530528395,
+    530528412,
+    530528423
+  ],
+  "records": 263,
+  "authorityPublicKeys": {
+    "BZ84abazb7czwgtYScxMkGKTvHsxszjvD8d6Ar1NWTDT": 263
+  },
+  "uniqueAuthorityKeys": 1
+}
